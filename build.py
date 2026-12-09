@@ -177,7 +177,7 @@ LINK_GROUPS = [
    L("♨️","丸駒温泉 官网", SITES["marukoma"]),
    L("🚐","丸駒 接送车 预约表单", SITES["marukoma_shuttle"]),
    L("🗺","丸駒 交通・接送说明", SITES["marukoma_access"]),
-   L("📞","打给丸駒温泉（0123-25-2341）", "tel:0123252341", "tel"),
+   L("📞","丸駒温泉 前台 <b>0123-25-2341</b>", "tel:0123252341", "tel"),
  ]),
  ("飞机", [
    L("✈️","JAL 官网", SITES["jal"]),
@@ -190,7 +190,7 @@ LINK_GROUPS = [
    L("🀄","JR 北海道（中文）", SITES["jr_cn"]),
    L("🚌","北海道中央バス 官网", SITES["chuo"]),
    L("🕘","千歳线 时刻表（PDF）", SITES["chuo_pdf"]),
-   L("📞","中央バス 千歳営業所（0123-23-2171）", "tel:0123232171", "tel"),
+   L("📞","中央バス 千歳営業所 <b>0123-23-2171</b>", "tel:0123232171", "tel"),
  ]),
  ("12/25 用", [
    L("📍","新千歳空港", mp("新千歳空港")),
@@ -236,7 +236,7 @@ LINK_GROUPS = [
    L("🌤","北海道 天气（気象庁）", SITES["jma"]),
    L("🏙","千歳市 官网", SITES["chitose_city"]),
    L("🇨🇳","中国驻札幌总领事馆", SITES["consulate"]),
-   L("📞","打给我（+81 70-1258-8158）", "tel:+817012588158", "tel"),
+   L("📞","打给我 <b>+81 70-1258-8158</b>", "tel:+817012588158", "tel"),
    L("🚑","急救 119", "tel:119", "tel"),
    L("🚓","报警 110", "tel:110", "tel"),
  ]),
@@ -467,7 +467,7 @@ def build_links():
 """ + "\n".join(parts) + """
 <div class="btnrow"><a class="btn primary" href="./">回到总览</a><a class="btn" href="day-4.html">12/28 怎么走</a></div>
 <div class="foot">链接核对时间 2026-12-09 22:50 ／ 打不开的话告诉我，我换一个。</div>"""
-    return shell("全部链接", body, sub="按类别")
+    return shell("全部链接", body, sub="53 个")
 
 def build_index():
     def key_html(k):
