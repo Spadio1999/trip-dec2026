@@ -10,7 +10,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------------------------------------------------------- 数据
 DAYS = [
-    dict(n=1, date="12/25", wd="周五", title="到札幌", tag="落地日，不赶",
+    dict(n=1, img=("assets/img/d1_station.jpg", "雪中的札幌站（资料图）"), date="12/25", wd="周五", title="到札幌", tag="落地日，不赶",
          key="13:10 落地新千歳",
          rows=[
              ("11:30", "羽田机场起飞 <b>JL513</b>", "从羽田 T1 出发，A350"),
@@ -22,20 +22,20 @@ DAYS = [
          tips=["夜里零下 5 度上下，室外别久站", "第一晚不排景点，先把超市、地铁口认清"],
          maps=[("新千歳机场", "新千歳空港"), ("札幌站", "札幌駅"), ("大通公园", "大通公園 札幌")],
          next_hint="明天去小樽，只带随身包"),
-    dict(n=2, date="12/26", wd="周六", title="小樽 当天往返", tag="住札幌不动",
+    dict(n=2, img=("assets/img/d2_otaru.jpg", "小樽運河（资料图）"), date="12/26", wd="周六", title="小樽当天往返", tag="住札幌，不搬行李",
          key="09:30 出发，海边坐右侧",
          rows=[
              ("09:30", "札幌站 → 小樽站，JR 快速列车", "32–40 分钟 / 800 日元／人 / 坐右边靠海"),
              ("10:20", "小樽运河（走 10 分钟）→ 堺町通", "沿运河慢慢走，风大就进店"),
              ("12:30", "午饭：寿司屋通り 或 堺町的海鲜丼", "人多的话往运河方向退一条街"),
              ("14:00", "堺町通：玻璃店、LeTAO、音乐盒堂", "全在室内，暖和"),
-             ("16:30", "回札幌，晚饭在すすきの", "晚上回程车少，回站时先看时刻表"),
+             ("16:30", "回札幌，晚饭在すすきの", "晚上回程车少，回站前先看时刻表"),
          ],
          tips=["箱子留在民宿，只带随身包", "小樽比札幌冷、风大，帽子和手套别忘"],
          maps=[("小樽運河", "小樽運河"), ("堺町通り", "小樽 堺町通り"), ("小樽駅", "小樽駅")],
          next_hint="明天札幌市内，可以晚点出门"),
-    dict(n=3, date="12/27", wd="周日", title="札幌市内 慢慢逛", tag="缓冲日",
-         key="全天在室内为主",
+    dict(n=3, img=("assets/img/d3_clock.jpg", "札幌市時計台"), date="12/27", wd="周日", title="札幌市内慢慢逛", tag="缓冲日",
+         key="08:30 二条市場早饭",
          rows=[
              ("08:30", "二条市場 吃早饭", "海鲜丼、烤鱼；从民宿走过去不远"),
              ("10:00", "大通公园、札幌市時計台 拍照", "室外 20 分钟就够"),
@@ -46,7 +46,7 @@ DAYS = [
          tips=["这天故意留松，累了就回民宿歇着", "明天要带着箱子坐车，今晚把行李整理好"],
          maps=[("二条市場", "二条市場 札幌"), ("札幌市時計台", "札幌市時計台"), ("白い恋人パーク", "白い恋人パーク")],
          next_hint="明天换住处，10:00 退房"),
-    dict(n=4, date="12/28", wd="周一", title="去支笏湖温泉", tag="唯一换住处",
+    dict(n=4, img=("assets/img/hero_shikotsu.jpg", "丸駒温泉 露天風呂（旅馆官网）"), date="12/28", wd="周一", title="去支笏湖温泉", tag="唯一换住处",
          key="14:43 那班巴士，别错过",
          rows=[
              ("10:00", "退民宿，行李带上", "二条市場早饭，再逛大通・狸小路"),
@@ -61,7 +61,7 @@ DAYS = [
          maps=[("千歳駅", "千歳駅"), ("支笏湖バスターミナル", "支笏湖バスターミナル"), ("丸駒温泉", "丸駒温泉旅館")],
          taxi="北海道千歳市支笏湖幌美内７番地",
          next_hint="明天 17:10 的飞机，早上不赶"),
-    dict(n=5, date="12/29", wd="周二", title="温泉早晨 → 回东京", tag="17:10 起飞，不赶",
+    dict(n=5, img=("assets/img/d5_jal.jpg", "新千歳空港的 JAL A350（资料图）"), date="12/29", wd="周二", title="温泉早晨 → 回东京", tag="17:10 起飞，不赶",
          key="12:50 从温泉出发",
          rows=[
              ("06:30", "泡早汤", "露天风吕和湖水一样高，天没亮时湖面起雾"),
@@ -70,9 +70,9 @@ DAYS = [
              ("10:00", "旅馆接送车 → 支笏湖巴士站", "办入住时约好了这班"),
              ("10:20", "温泉街午饭、湖边走走", "冷就进游客中心（免费，室内）"),
              ("12:50", "巴士 → 新千歳机场 13:39 到", "52 分钟 / 1,260 日元／人"),
-             ("17:10", "JL518 起飞 → 19:00 到羽田", "到机场后还有 3.5 小时，够买土产"),
+             ("17:10", "JL518 起飞 → 19:00 到羽田", "办好手续还能逛 3 小时，土产慢慢买"),
          ],
-         tips=["雪天车会晚点，13:39 到机场、17:10 起飞，缓冲够", "土产别留到最后一刻买"],
+         tips=["雪天车会晚点，不过仍留 3.5 小时", "土产别留到最后一刻买"],
          maps=[("支笏湖温泉", "支笏湖温泉"), ("新千歳空港", "新千歳空港")],
          next_hint="回东京，19:00 落地"),
 ]
@@ -135,7 +135,7 @@ a.daycard .go{font-size:15px;font-weight:700;color:#fff;background:var(--accent)
 .note{font-size:14.5px;color:var(--ink2);margin-top:8px;padding-left:10px;border-left:3px solid var(--line)}
 .warn{background:var(--warmSoft);border-left:4px solid var(--warm);border-radius:12px;padding:12px 14px;font-size:15.5px;margin:12px 0}
 .warn h4{margin:0 0 5px;font-size:15.5px;color:var(--warm)}
-.ok{background:var(--accentSoft);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:15.5px;margin:12px 0}
+.ok{background:var(--accentSoft);border-left:3px solid var(--accent);border-radius:10px;padding:9px 12px;font-size:14.5px;margin:10px 0;line-height:1.6}
 .ok h4{margin:0 0 5px;font-size:15.5px;color:var(--accent)}
 /* 时间轴（可勾） */
 .tl{list-style:none;margin:0;padding:0}
@@ -159,10 +159,11 @@ background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(
 border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .dock a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;
 font-size:15.5px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.dock a.mid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dock a.mid{background:var(--accentSoft);color:var(--accent);border-color:#c7ded9;font-weight:700}
+.dock a:not(.off):active{background:var(--tap)}
 .dock a:active{transform:scale(.98)}
-.dock a.off{opacity:.35;pointer-events:none}
-.hasdock{padding-bottom:130px}
+.dock a.off{opacity:.3;pointer-events:none;color:var(--ink2);background:transparent;border-style:dashed;box-shadow:none}
+.hasdock{padding-bottom:230px}
 /* 出租车卡 */
 .taxi{background:var(--card);border:2px dashed var(--accent);border-radius:14px;padding:14px;margin:12px 0;text-align:center}
 .taxi .jp{font-size:19px;font-weight:700;letter-spacing:.02em}
@@ -172,11 +173,31 @@ font-size:15.5px;font-weight:600;background:var(--card);border:1px solid var(--l
 .row:last-child{border-bottom:0}
 .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink2)}
 .foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.daytitle{font-size:19px;font-weight:700;color:var(--ink2);margin:2px 0 0;letter-spacing:.01em}
 .tagline{font-size:13px;color:var(--accent);background:var(--accentSoft);border-radius:99px;padding:2px 10px;font-weight:700}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .quick .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .quick .q b{display:block;font-size:14px;color:var(--accent)}
 .quick .q span{font-size:13px;color:var(--ink2)}
+/* 图片 */
+.hero{position:relative;border-radius:18px;overflow:hidden;margin:4px 0 18px;background:#0e151c}
+.hero img{width:100%;height:clamp(200px,50vw,285px);object-fit:cover;object-position:center;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,17,.34) 0%,rgba(8,12,17,.12) 30%,rgba(8,12,17,.62) 62%,rgba(8,12,17,.94) 100%)}
+.hero .in{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;z-index:2}
+.hero .in .eb{display:inline-block;font-size:11.5px;letter-spacing:.16em;font-weight:700;opacity:.98;background:rgba(10,16,22,.34);border-radius:99px;padding:2px 9px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.hero .in h1{font-size:clamp(23px,6.2vw,30px);font-weight:700;letter-spacing:.01em;margin:5px 0 3px;line-height:1.3;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.hero .in p{margin:0;font-size:15px;font-weight:500;opacity:.97;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.banner{position:relative;border-radius:16px;overflow:hidden;margin:0 0 14px;background:#0e151c}
+.banner img{width:100%;height:clamp(150px,38vw,215px);object-fit:cover;display:block}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,20,.06) 55%,rgba(10,16,20,.42) 100%)}
+.banner .bcap{position:absolute;left:12px;bottom:10px;z-index:2;color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.02em;
+background:rgba(10,15,20,.62);backdrop-filter:blur(4px);border-radius:99px;padding:4px 10px;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.thumb{flex:0 0 72px;height:64px;border-radius:12px;overflow:hidden;background:#e9e6df}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.stay{display:flex;gap:12px;align-items:flex-start}
+.stay .sx{flex:1;min-width:0}
+.credit{font-size:11.5px;color:var(--ink2);line-height:1.6}
+
 /* 关键行强调 */
 .tl li.key{background:var(--warmSoft);border-radius:12px;border-bottom-color:transparent;padding-left:8px;padding-right:8px;margin:4px 0}
 .tl li.key.done{background:transparent}
@@ -224,8 +245,9 @@ JS_CHECK = """
 
 def esc(s): return html.escape(s, quote=True)
 
-def shell(title, body, back="./", day=None, dock="", cls=""):
-    bar = f'<div class="bar"><a class="back" href="{back}">‹ 返回</a><div class="ttl">{title}</div></div>'
+def shell(title, body, back="./", day=None, dock="", cls="", sub="5 天 4 晚"):
+    backhtml = f'<a class="back" href="{back}">‹ 返回</a>' if back else ''
+    bar = f'<div class="bar">{backhtml}<div class="ttl">{title}</div><div class="sub">{sub}</div></div>'
     script = f"<script>{JS_CHECK}</script>" if day else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head>
@@ -254,29 +276,34 @@ def build_index():
         f"""<a class="daycard" href="day-{d['n']}.html">
   <div class="d"><b>{d['date']}</b><span>{d['wd']}</span></div>
   <div class="tx"><b>{d['title']}</b><span>{key_html(d['key'])}</span></div>
-  <div class="go">看这天</div>
+  <div class="thumb"><img src="{d.get('thumb', d['img'][0])}" alt=""></div>
 </a>""" for d in DAYS)
-    body = f"""<header class="top">
-  <div class="eyebrow">爸妈日本行 · 北海道</div>
-  <h1>12月25日 – 12月29日<br>札幌 3 晚 ＋ 支笏湖温泉 1 晚</h1>
-  <p style="color:var(--ink2);font-size:15px;margin:8px 0 0;line-height:1.6">爸爸・妈妈・我，三个人<br>不开车 ／ 只换一次住处</p>
-</header>
+    body = f"""<section class="hero">
+  <img src="assets/img/hero_shikotsu.jpg" alt="支笏湖的冬天">
+  <div class="in">
+    <div class="eb">爸妈日本行 · 北海道</div>
+    <h1>12月25日 – 12月29日</h1>
+    <p>札幌 3 晚 ＋ 支笏湖温泉 1 晚 · 三人</p>
+  </div>
+</section>
 
-<div class="ok"><h4>点日期看每天安排</h4>每天那页可以勾掉做过的事，勾完会自己记住。</div>
+<div class="ok">点日期看每天；勾掉做过的事会自动记住。</div>
 
 <div class="daylist">
 {cards}
 </div>
 
 <h2>住哪儿</h2>
-<div class="stay"><b>① 札幌・中央区 民宿（12/25 – 12/28）</b>
-<div class="meta">大通・すすきの 附近，走路能到地铁和超市。没有早餐，楼下便利店解决；门牌和钥匙方式出发前另发。</div></div>
-<div class="stay"><b>② 支笏湖・丸駒温泉旅馆（12/28 – 12/29）</b>
+<div class="stay"><div class="thumb"><img src="assets/img/d3_clock.jpg" alt=""></div><div class="sx">
+<b>① 札幌・中央区 民宿（12/25 – 12/28）</b>
+<div class="meta">大通・すすきの 附近，走路能到地铁和超市。没有早餐，楼下便利店解决；门牌和钥匙方式出发前另发。</div></div></div>
+<div class="stay"><div class="thumb"><img src="assets/img/d4_onsen.jpg" alt=""></div><div class="sx">
+<b>② 支笏湖・丸駒温泉旅馆（12/28 – 12/29）</b>
 <div class="meta">国家公园里、湖边，湖侧和室、睡布团。一晚含早晚饭；露天温泉和湖水一样高。<br>预约号 <b>9661</b>（办入住时报名字即可）</div>
-<div class="btnrow" style="margin-top:10px">
+<div class="btnrow" style="margin-top:10px;grid-template-columns:1fr 1fr">
   <a class="btn" href="tel:{HOTEL[2]}">📞 打给旅馆</a>
   <a class="btn" href="https://maps.google.com/?q={esc('丸駒温泉旅館')}" target="_blank">📍 看地图</a>
-</div></div>
+</div></div></div>
 
 <div class="warn"><h4>12/28 这天请按时间走</h4>
 去支笏湖的巴士一天只有 4 班，旅馆接送车只有 15:27 和 17:30 两班。<b>千歳站 14:43 那班是唯一能接上接送车的</b>，早到或晚到都会卡在巴士站（离旅馆还有 12 公里山路）。</div>
@@ -297,8 +324,9 @@ def build_index():
   <a class="btn" href="day-4.html">📅 12/28 怎么走</a>
 </div>
 
-<div class="foot">更新 2026-12-09 ／ 行程以这里为准，出发前有变动我会改，链接不变。</div>"""
-    return shell("总览", body)
+<div class="foot">更新 2026-12-09 ／ 行程以这里为准，出发前有变动我会改，链接不变。<br>
+<span class="credit">图片来源：支笏湖 Prosperosity (CC BY-SA 3.0)／札幌站 スミス1919 (CC BY-SA 4.0)／小樽運河 663highland (CC BY 2.5)／時計台 MiNe (CC BY 2.0)／JAL S5A-0043 (CC BY 4.0)，均来自 Wikimedia Commons；丸駒温泉露天風呂为旅馆官网照片。</span></div>"""
+    return shell("总览", body, back="", sub="5 天 4 晚")
 
 def build_day(d):
     rows = []
@@ -321,9 +349,11 @@ def build_day(d):
     prev_a = f'<a href="day-{d["n"]-1}.html">‹ 前一天</a>' if d["n"]>1 else '<a class="off">‹ 前一天</a>'
     next_a = f'<a href="day-{d["n"]+1}.html">后一天 ›</a>' if d["n"]<len(DAYS) else '<a class="off">后一天 ›</a>'
     dock = f'<div class="dock">{prev_a}<a class="mid" href="./">总览</a>{next_a}</div>'
-    body = f"""<header class="top">
+    body = f"""<div class="banner"><img src="{d['img'][0]}" alt=""><div class="bcap">{d['img'][1]}</div></div>
+<header class="top" style="border-bottom-width:2px">
   <div class="eyebrow">第 {d['n']} 天 · {d['tag']}</div>
-  <h1>{d['date'].replace('/', '月')}日 {d['wd']}<br>{d['title']}</h1>
+  <h1>{d['date'].replace('/', '月')}日 {d['wd']}</h1>
+  <div class="daytitle">{d['title']}</div>
 </header>
 
 <div class="progress"><span>已完成 <b id="pcnt">0/0</b></span><div class="bar2"><i id="pfill"></i></div></div>
@@ -345,7 +375,7 @@ def build_day(d):
   <a class="btn" href="#" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false;">↑ 回到开头</a>
 </div>
 <div class="clearline" style="display:none"><a id="preset" href="#">清空今天的勾选</a></div>"""
-    return shell(f"{d['date']} {d['title']}", body, day=f"d{d['n']}", dock=dock)
+    return shell(f"{d['date']}", body, day=f"d{d['n']}", dock=dock, sub=f"{d['wd']}")
 
 def main():
     os.makedirs(f"{OUT}/assets", exist_ok=True)
