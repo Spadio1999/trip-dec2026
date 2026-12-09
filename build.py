@@ -255,7 +255,7 @@ def shell(title, body, back="./", day=None, dock="", cls="", sub="5 天 4 晚"):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fbfaf7">
 <title>{title} · 爸妈北海道 12/25–12/29</title>
-<link rel="stylesheet" href="assets/style.css?v=20261209c">
+<link rel="stylesheet" href="assets/style.css?v=20261209d">
 </head>
 <body class="{cls}" data-day="{day or ''}">
 {bar}
