@@ -55,9 +55,9 @@ DAYS = [
              ("15:27", "支笏湖站 → 丸駒温泉 免费接送", "20 分钟，免费，我们已经预约"),
              ("15:50", "到旅馆办入住 → 泡温泉", "晚饭 18:00，有毛蟹和牛"),
          ],
-         tips=["巴士一天只有 4 班，接送车只有 15:27／17:30 两班，时间别改",
+         tips=["巴士一天只有 4 班（千歳駅前 8:38 / 11:48 / 14:43 / 16:45），接送车只有 15:27／17:30，时间别改",
               "行李要带上 JR 和巴士：一个箱子＋背包最省事",
-              "到旅馆先约明早 10:00 的接送车"],
+              "到旅馆先把第二天 10:00 的接送车约好"],
          maps=[("千歳駅", "千歳駅"), ("支笏湖バスターミナル", "支笏湖バスターミナル"), ("丸駒温泉", "丸駒温泉旅館")],
          taxi="北海道千歳市支笏湖幌美内７番地",
          next_hint="明天 17:10 的飞机，早上不赶"),
@@ -75,6 +75,171 @@ DAYS = [
          tips=["雪天车会晚点，不过仍留 3.5 小时", "土产别留到最后一刻买"],
          maps=[("支笏湖温泉", "支笏湖温泉"), ("新千歳空港", "新千歳空港")],
          next_hint="回东京，19:00 落地"),
+]
+
+# ---------------------------------------------------------------- 链接
+from urllib.parse import quote as _q
+def gmap(q):  return "https://www.google.com/maps/search/?api=1&query=" + _q(q)
+def gdir(o,d,mode="transit"):
+    return "https://www.google.com/maps/dir/?api=1&origin=" + _q(o) + "&destination=" + _q(d) + "&travelmode=" + mode
+
+COORD = {
+ "新千歳空港": "42.786787,141.682960",
+ "札幌駅": "43.068656,141.350787",
+ "大通公園": "43.059902,141.347510",
+ "二条市場": "43.058247,141.358460",
+ "札幌市時計台": "43.062554,141.353645",
+ "白い恋人パーク": "43.088690,141.271680",
+ "小樽駅": "43.197344,140.994151",
+ "小樽運河": "43.202023,141.000601",
+ "堺町通り": "43.194351,141.006072",
+ "千歳駅": "42.828257,141.651856",
+}
+def mp(name):
+    return gmap(COORD.get(name, name))
+
+SITES = {
+ "airbnb_trips": "https://www.airbnb.jp/trips/v2/upcoming",
+ "airbnb_cancel": "https://www.airbnb.jp/help/article/2867",
+ "marukoma": "https://www.marukoma.co.jp/",
+ "marukoma_access": "https://www.marukoma.co.jp/access/",
+ "marukoma_shuttle": "https://inquiry2.talkappi.com/inquiry/input?id=93fb704f932f99b3&member_id=ffbcf4c4-0e92-c303-5cc7-6efac4ece858&facility_cd=marukoma-hp&lang_cd=ja&channel=wb&line_id=",
+ "jal": "https://www.jal.co.jp/",
+ "cts": "https://www.hokkaido-airports.com/ja/new-chitose/",
+ "hnd": "https://www.tokyo-airport-bldg.co.jp/",
+ "jr": "https://www.jrhokkaido.co.jp/",
+ "jr_cn": "https://www.jrhokkaido.co.jp/global/chinese/",
+ "chuo": "https://www.chuo-bus.co.jp/",
+ "chuo_pdf": "https://www.chuo-bus.co.jp/city_route/pdf/chitose.pdf",
+ "otaru": "https://otaru.gr.jp/",
+ "letao": "https://www.letao.jp/",
+ "kitaichi": "https://kitaichiglass.co.jp/",
+ "orgel": "https://www.otaru-orgel.jp/",
+ "nijo": "https://nijomarket.com/",
+ "tokeidai": "https://sapporoshi-tokeidai.jp/",
+ "odori": "https://odori-park.jp/",
+ "shiroikoibito": "https://www.shiroikoibitopark.jp/",
+ "shikotsuko": "https://www.shikotsuko.com/",
+ "shikotsuko_access": "https://www.shikotsuko.com/access/",
+ "jma": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=016000",
+ "chitose_city": "https://www.city.chitose.lg.jp/",
+ "consulate": "https://sapporo.china-consulate.gov.cn/",
+}
+
+def L(icon, label, url, kind=""):
+    return (icon, label, url, kind)
+
+# 每天页面里的链接（按 地图 → 路线 → 官网 排）
+DAY_LINKS = {
+ 1: [L("📍","新千歳空港 地图", mp("新千歳空港")),
+     L("📍","札幌駅 地图", mp("札幌駅")),
+     L("🚉","空港 → 札幌駅 路线", gdir("新千歳空港","札幌駅")),
+     L("🌐","新千歳空港 官网", SITES["cts"]),
+     L("🌐","JR 北海道", SITES["jr"])],
+ 2: [L("📍","小樽駅 地图", mp("小樽駅")),
+     L("📍","小樽運河 地图", mp("小樽運河")),
+     L("📍","堺町通り 地图", mp("堺町通り")),
+     L("🚉","札幌駅 → 小樽駅 路线", gdir("札幌駅","小樽駅")),
+     L("🌐","小樽観光協会", SITES["otaru"]),
+     L("🌐","LeTAO 官网", SITES["letao"]),
+     L("🌐","北一硝子", SITES["kitaichi"]),
+     L("🌐","小樽オルゴール堂", SITES["orgel"])],
+ 3: [L("📍","二条市場 地图", mp("二条市場")),
+     L("📍","札幌市時計台 地图", mp("札幌市時計台")),
+     L("📍","大通公園 地图", mp("大通公園")),
+     L("📍","白い恋人パーク 地图", mp("白い恋人パーク")),
+     L("🌐","二条市場 官网", SITES["nijo"]),
+     L("🌐","札幌市時計台", SITES["tokeidai"]),
+     L("🌐","大通公園", SITES["odori"]),
+     L("🌐","白い恋人パーク", SITES["shiroikoibito"])],
+ 4: [L("📍","千歳駅 地图", mp("千歳駅")),
+     L("📍","支笏湖バスターミナル 地图", mp("支笏湖温泉バスターミナル")),
+     L("📍","丸駒温泉 地图", mp("丸駒温泉旅館 千歳市")),
+     L("🚉","札幌駅 → 千歳駅 路线", gdir("札幌駅","千歳駅")),
+     L("🚌","千歳駅 → 支笏湖 路线", gdir("千歳駅","支笏湖温泉バスターミナル")),
+     L("🕘","中央バス 时刻表（PDF）", SITES["chuo_pdf"]),
+     L("🚐","丸駒 接送车 预约", SITES["marukoma_shuttle"]),
+     L("🌐","丸駒温泉 官网", SITES["marukoma"])],
+ 5: [L("📍","支笏湖温泉 地图", mp("支笏湖温泉")),
+     L("📍","新千歳空港 地图", mp("新千歳空港")),
+     L("🌐","支笏湖观光官网", SITES["shikotsuko"]),
+     L("🚌","支笏湖 → 空港 路线", gdir("支笏湖温泉バスターミナル","新千歳空港")),
+     L("🕘","中央バス 时刻表（PDF）", SITES["chuo_pdf"]),
+     L("✈️","JAL 官网（查航班）", SITES["jal"]),
+     L("🌤","北海道 天气", SITES["jma"])],
+}
+
+# 链接总表的分类
+LINK_GROUPS = [
+ ("住宿", [
+   L("🔒","Airbnb 我的行程（需登录）", SITES["airbnb_trips"]),
+   L("📄","Airbnb 取消政策说明", SITES["airbnb_cancel"]),
+   L("♨️","丸駒温泉 官网", SITES["marukoma"]),
+   L("🚐","丸駒 接送车 预约表单", SITES["marukoma_shuttle"]),
+   L("🗺","丸駒 交通・接送说明", SITES["marukoma_access"]),
+   L("📞","打给丸駒温泉（0123-25-2341）", "tel:0123252341", "tel"),
+ ]),
+ ("飞机", [
+   L("✈️","JAL 官网", SITES["jal"]),
+   L("🛫","新千岁机场（新千歳空港）", SITES["cts"]),
+   L("🛬","羽田机场（HND）", SITES["hnd"]),
+   L("💺","JAL 国内线 航班动态", "https://www.jal.co.jp/dom/"),
+ ]),
+ ("铁道・巴士", [
+   L("🚄","JR 北海道 官网", SITES["jr"]),
+   L("🀄","JR 北海道（中文）", SITES["jr_cn"]),
+   L("🚌","北海道中央バス 官网", SITES["chuo"]),
+   L("🕘","千歳线 时刻表（PDF）", SITES["chuo_pdf"]),
+   L("📞","中央バス 千歳営業所（0123-23-2171）", "tel:0123232171", "tel"),
+ ]),
+ ("12/25 用", [
+   L("📍","新千歳空港", mp("新千歳空港")),
+   L("📍","札幌駅", mp("札幌駅")),
+   L("🚉","空港 → 札幌駅 路线", gdir("新千歳空港","札幌駅")),
+ ]),
+ ("12/26 用", [
+   L("📍","小樽駅", mp("小樽駅")),
+   L("📍","小樽運河", mp("小樽運河")),
+   L("📍","堺町通り", mp("堺町通り")),
+   L("🚉","札幌駅 → 小樽駅 路线", gdir("札幌駅","小樽駅")),
+   L("🌐","小樽観光協会", SITES["otaru"]),
+ ]),
+ ("12/27 用", [
+   L("📍","二条市場", mp("二条市場")),
+   L("📍","札幌市時計台", mp("札幌市時計台")),
+   L("📍","大通公園", mp("大通公園")),
+   L("📍","白い恋人パーク", mp("白い恋人パーク")),
+ ]),
+ ("12/28 用", [
+   L("📍","千歳駅", mp("千歳駅")),
+   L("📍","支笏湖バスターミナル", mp("支笏湖温泉バスターミナル")),
+   L("📍","丸駒温泉旅館", mp("丸駒温泉旅館 千歳市")),
+   L("🚌","千歳駅 → 支笏湖 路线", gdir("千歳駅","支笏湖温泉バスターミナル")),
+ ]),
+ ("12/29 用", [
+   L("📍","支笏湖温泉", mp("支笏湖温泉")),
+   L("📍","新千歳空港", mp("新千歳空港")),
+   L("🚌","支笏湖 → 空港 路线", gdir("支笏湖温泉バスターミナル","新千歳空港")),
+   L("✈️","JAL 官网", SITES["jal"]),
+ ]),
+ ("吃・逛的官网", [
+   L("🌐","二条市場", SITES["nijo"]),
+   L("🌐","札幌市時計台", SITES["tokeidai"]),
+   L("🌐","大通公園", SITES["odori"]),
+   L("🌐","白い恋人パーク", SITES["shiroikoibito"]),
+   L("🌐","LeTAO", SITES["letao"]),
+   L("🌐","北一硝子", SITES["kitaichi"]),
+   L("🌐","小樽オルゴール堂", SITES["orgel"]),
+   L("🌐","支笏湖观光", SITES["shikotsuko"]),
+ ]),
+ ("实用", [
+   L("🌤","北海道 天气（気象庁）", SITES["jma"]),
+   L("🏙","千歳市 官网", SITES["chitose_city"]),
+   L("🇨🇳","中国驻札幌总领事馆", SITES["consulate"]),
+   L("📞","打给我（+81 70-1258-8158）", "tel:+817012588158", "tel"),
+   L("🚑","急救 119", "tel:119", "tel"),
+   L("🚓","报警 110", "tel:110", "tel"),
+ ]),
 ]
 
 HOTEL = ("丸駒温泉旅館", "0123-25-2341", "0123252341")
@@ -197,6 +362,21 @@ background:rgba(10,15,20,.62);backdrop-filter:blur(4px);border-radius:99px;paddi
 .stay{display:flex;gap:12px;align-items:flex-start}
 .stay .sx{flex:1;min-width:0}
 .credit{font-size:11.5px;color:var(--ink2);line-height:1.6}
+.linklist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}
+.linklist a{display:flex;align-items:center;gap:11px;min-height:50px;padding:10px 14px;border-bottom:1px solid var(--line);
+color:var(--ink);font-size:15.5px;text-decoration:none}
+.linklist a:last-child{border-bottom:0}
+.linklist a:active{background:var(--tap)}
+.linklist .ic{flex:0 0 22px;text-align:center;font-size:16px}
+.linklist .lb{flex:1;min-width:0}
+.linklist .ch{color:var(--ink2);font-size:15px}
+.telrow{display:flex;align-items:center;gap:11px;min-height:50px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15.5px}
+.telrow:last-child{border-bottom:0}
+.telrow .ch{background:var(--accentSoft);color:var(--accent);border:1px solid #c7ded9;border-radius:99px;padding:4px 12px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.linkgroup h3{font-size:16px;font-weight:700;margin:22px 0 8px;color:var(--accent);letter-spacing:.02em;padding:6px 0 6px 9px;
+border-left:4px solid var(--accent);position:sticky;top:56px;background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(6px);z-index:5}
+.linkgroup h3 span{font-weight:400;color:var(--ink2);font-size:13px;margin-left:6px}
+.maplink{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--accent);border-bottom:1px solid #cfe0dc}
 
 /* 关键行强调 */
 .tl li.key{background:var(--warmSoft);border-radius:12px;border-bottom-color:transparent;padding-left:8px;padding-right:8px;margin:4px 0}
@@ -266,6 +446,29 @@ def shell(title, body, back="./", day=None, dock="", cls="", sub="5 天 4 晚"):
 {script}
 </body></html>"""
 
+def render_links(items):
+    rows = "\n".join(
+        f'<a href="{u}" target="_blank" rel="noopener"><span class="ic">{ic}</span><span class="lb">{lb}</span><span class="ch">›</span></a>'
+        if kind != "tel" else
+        f'<div class="telrow"><span class="ic">{ic}</span><span class="lb">{lb}</span><a class="ch" href="{u}">拨号</a></div>'
+        for ic, lb, u, kind in items)
+    return f'<div class="linklist">\n{rows}\n</div>'
+
+def build_links():
+    parts = []
+    for title, items in LINK_GROUPS:
+        parts.append(f'<div class="linkgroup"><h3>{title}</h3>{render_links(items)}</div>')
+    body = """<header class="top">
+  <div class="eyebrow">12/25 – 12/29 用得到的</div>
+  <h1>全部链接</h1>
+  <div class="daytitle">点一下就能打开；电话可以直接拨</div>
+</header>
+<div class="ok">🔒 那一行要先登录 Airbnb 账号；日本官网在国内偶尔慢，打不开就换个网络。</div>
+""" + "\n".join(parts) + """
+<div class="btnrow"><a class="btn primary" href="./">回到总览</a><a class="btn" href="day-4.html">12/28 怎么走</a></div>
+<div class="foot">链接核对时间 2026-12-09 22:50 ／ 打不开的话告诉我，我换一个。</div>"""
+    return shell("全部链接", body, sub="按类别")
+
 def build_index():
     def key_html(k):
         parts = k.split(" ", 1)
@@ -296,13 +499,21 @@ def build_index():
 <h2>住哪儿</h2>
 <div class="stay"><div class="thumb"><img src="assets/img/d3_clock.jpg" alt=""></div><div class="sx">
 <b>① 札幌・中央区 民宿（12/25 – 12/28）</b>
-<div class="meta">大通・すすきの 附近，走路能到地铁和超市。没有早餐，楼下便利店解决；门牌和钥匙方式出发前另发。</div></div></div>
+<div class="meta">大通・すすきの 附近，走路能到地铁和超市。没有早餐，楼下便利店解决；门牌和钥匙方式出发前另发。</div>
+<div class="btnrow" style="margin-top:10px;grid-template-columns:1fr 1fr">
+  <a class="btn ghost" href="{SITES['airbnb_trips']}" target="_blank">🏠 Airbnb 行程</a>
+  <a class="btn ghost" href="{SITES['airbnb_cancel']}" target="_blank">📄 取消政策</a>
+</div></div></div>
 <div class="stay"><div class="thumb"><img src="assets/img/d4_onsen.jpg" alt=""></div><div class="sx">
 <b>② 支笏湖・丸駒温泉旅馆（12/28 – 12/29）</b>
 <div class="meta">国家公园里、湖边，湖侧和室、睡布团。一晚含早晚饭；露天温泉和湖水一样高。<br>预约号 <b>9661</b>（办入住时报名字即可）</div>
 <div class="btnrow" style="margin-top:10px;grid-template-columns:1fr 1fr">
   <a class="btn" href="tel:{HOTEL[2]}">📞 打给旅馆</a>
-  <a class="btn" href="https://maps.google.com/?q={esc('丸駒温泉旅館')}" target="_blank">📍 看地图</a>
+  <a class="btn" href="{mp('丸駒温泉旅館 千歳市')}" target="_blank">📍 看地图</a>
+</div>
+<div class="btnrow" style="grid-template-columns:1fr 1fr">
+  <a class="btn ghost" href="{SITES['marukoma_access']}" target="_blank">🚐 接送说明</a>
+  <a class="btn ghost" href="{SITES['marukoma_shuttle']}" target="_blank">🕘 预约接送</a>
 </div></div></div>
 
 <div class="warn"><h4>12/28 这天请按时间走</h4>
@@ -310,18 +521,22 @@ def build_index():
 
 <h2>交通速查</h2>
 <div class="stay">
-<div class="row"><span>新千歳空港 → 札幌</span><span>JR 40 分 1,230 円</span></div>
-<div class="row"><span>札幌 ⇄ 小樽</span><span>JR 32–40 分 800 円</span></div>
-<div class="row"><span>札幌 → 千歳</span><span>JR 31 分 1,040 円</span></div>
-<div class="row"><span>千歳 → 支笏湖</span><span>巴士 44 分 1,140 円</span></div>
-<div class="row"><span>支笏湖 → 新千歳空港</span><span>巴士 52 分 1,260 円</span></div>
-<div class="row"><span>支笏湖 ⇄ 丸駒</span><span>旅馆接送车 20 分 免费</span></div>
+<div class="row"><span><a href="{SITES['jr']}" target="_blank">新千歳空港 → 札幌</a></span><span>JR 40 分 1,230 円</span></div>
+<div class="row"><span><a href="{SITES['jr']}" target="_blank">札幌 ⇄ 小樽</a></span><span>JR 32–40 分 800 円</span></div>
+<div class="row"><span><a href="{SITES['jr']}" target="_blank">札幌 → 千歳</a></span><span>JR 31 分 1,040 円</span></div>
+<div class="row"><span><a href="{SITES['chuo_pdf']}" target="_blank">千歳 → 支笏湖</a></span><span>巴士 44 分 1,140 円</span></div>
+<div class="row"><span><a href="{SITES['chuo_pdf']}" target="_blank">支笏湖 → 新千歳空港</a></span><span>巴士 52 分 1,260 円</span></div>
+<div class="row"><span><a href="{SITES['marukoma_shuttle']}" target="_blank">支笏湖 ⇄ 丸駒</a></span><span>旅馆接送车 20 分 免费</span></div>
+<div class="row"><span><a href="links.html">全部链接 ›</a></span><span>官网・预约・电话</span></div>
 </div>
 
 <h2>有事打给我</h2>
 <div class="btnrow">
-  <a class="btn primary" href="tel:{ME[2]}">📞 {ME[1]}</a>
-  <a class="btn" href="day-4.html">📅 12/28 怎么走</a>
+  <a class="btn primary" href="links.html">🔗 全部链接（地图・官网・预约）</a>
+  <a class="btn" href="tel:{ME[2]}">📞 {ME[1]}</a>
+</div>
+<div class="btnrow" style="grid-template-columns:1fr">
+  <a class="btn" href="day-4.html">📅 12/28 怎么走（最容易出错的一天）</a>
 </div>
 
 <div class="foot">更新 2026-12-09 ／ 行程以这里为准，出发前有变动我会改，链接不变。<br>
@@ -338,9 +553,7 @@ def build_day(d):
         n = f'<span class="n">{note2}</span>' if note2 else ''
         rows.append(f'<li data-i="{i}"{cls}><div class="t">{t}</div><div class="c"><b>{badge}{c}</b>{n}</div><div class="ck">✓</div></li>')
     rows = "\n".join(rows)
-    maps = "\n".join(
-        f'<a class="btn ghost" href="https://maps.google.com/?q={esc(html.unescape(q))}" target="_blank">📍 {esc(lbl)}</a>'
-        for lbl,q in d["maps"])
+    links = render_links(DAY_LINKS.get(d["n"], []))
     tips = "".join(f"<li>{t}</li>" for t in d["tips"])
     taxi = ""
     if d.get("taxi"):
@@ -362,16 +575,16 @@ def build_day(d):
 <ul class="tl">
 {rows}
 </ul>
-<div class="btnrow">
-{maps}
-</div>
+<div class="ok" style="margin-top:16px"><h4>这一天的提醒</h4><ul style="margin:6px 0 0;padding-left:20px">{tips}</ul></div>
+<div class="note" style="margin-top:10px"><b>下一步：</b>{d['next_hint']}</div>
 {taxi}
 
-<div class="ok"><h4>这一天的提醒</h4><ul style="margin:6px 0 0;padding-left:20px">{tips}</ul></div>
-<p class="note">{d['next_hint']}</p>
+<h2 style="font-size:16px;margin-top:22px">这一天的链接</h2>
+{links}
+<div class="btnrow" style="grid-template-columns:1fr;margin-top:10px"><a class="btn ghost" href="links.html">🔗 全部链接（官网・预约・电话）</a></div>
 
 <div class="btnrow">
-  <a class="btn" href="tel:{ME[2]}">📞 打给我</a>
+  <a class="btn" href="tel:{ME[2]}">📞 打给我（我的日本号）</a>
   <a class="btn" href="#" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false;">↑ 回到开头</a>
 </div>
 <div class="clearline" style="display:none"><a id="preset" href="#">清空今天的勾选</a></div>"""
@@ -383,6 +596,7 @@ def main():
     open(f"{OUT}/index.html","w").write(build_index())
     for d in DAYS:
         open(f"{OUT}/day-{d['n']}.html","w").write(build_day(d))
+    open(f"{OUT}/links.html","w").write(build_links())
     for f in ("self.html","full-x7q4.html"):
         fp=f"{OUT}/{f}"
         if os.path.exists(fp): os.remove(fp)
