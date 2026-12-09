@@ -180,13 +180,13 @@ font-size:15.5px;font-weight:600;background:var(--card);border:1px solid var(--l
 .quick .q b{display:block;font-size:14px;color:var(--accent)}
 .quick .q span{font-size:13px;color:var(--ink2)}
 /* 图片 */
-.hero{position:relative;border-radius:18px;overflow:hidden;margin:4px 0 18px;background:#0e151c}
-.hero img{width:100%;height:clamp(200px,50vw,285px);object-fit:cover;object-position:center;display:block}
+.hero{position:relative;border-radius:18px;overflow:hidden;margin:2px 0 12px;background:#0e151c}
+.hero img{width:100%;height:clamp(168px,43vw,250px);object-fit:cover;object-position:center;display:block}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,17,.34) 0%,rgba(8,12,17,.12) 30%,rgba(8,12,17,.62) 62%,rgba(8,12,17,.94) 100%)}
-.hero .in{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;z-index:2}
+.hero .in{position:absolute;left:16px;right:16px;bottom:13px;color:#fff;z-index:2}
 .hero .in .eb{display:inline-block;font-size:11.5px;letter-spacing:.16em;font-weight:700;opacity:.98;background:rgba(10,16,22,.34);border-radius:99px;padding:2px 9px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .hero .in h1{font-size:clamp(23px,6.2vw,30px);font-weight:700;letter-spacing:.01em;margin:5px 0 3px;line-height:1.3;text-shadow:0 1px 14px rgba(0,0,0,.7)}
-.hero .in p{margin:0;font-size:15px;font-weight:500;opacity:.97;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero .in p{margin:2px 0 0;font-size:15.5px;font-weight:500;opacity:.97;line-height:1.5;text-shadow:0 1px 12px rgba(0,0,0,.65)}
 .banner{position:relative;border-radius:16px;overflow:hidden;margin:0 0 14px;background:#0e151c}
 .banner img{width:100%;height:clamp(150px,38vw,215px);object-fit:cover;display:block}
 .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,20,.06) 55%,rgba(10,16,20,.42) 100%)}
