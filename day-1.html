@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>12/25 到札幌 · 爸妈北海道 12/25–12/29</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="" data-day="d1">
+<div class="bar"><a class="back" href="./">‹ 返回</a><div class="ttl">12/25 到札幌</div></div>
+<div class="wrap hasdock">
+<header class="top">
+  <div class="eyebrow">第 1 天 · 落地日，不赶</div>
+  <h1>12月25日 周五<br>到札幌</h1>
+</header>
+
+<div class="progress"><span>已完成 <b id="pcnt">0/0</b></span><div class="bar2"><i id="pfill"></i></div></div>
+<div class="hint">点一下整行就打勾（关掉再开还在）</div>
+
+<ul class="tl">
+<li data-i="0"><div class="t">11:30</div><div class="c"><b>羽田机场起飞 <b>JL513</b></b><span class="n">从羽田 T1 出发，A350</span></div><div class="ck">✓</div></li>
+<li data-i="1"><div class="t">13:10</div><div class="c"><b>到新千歳机场 → 取行李</b><span class="n">国际转国内的话，先在到达口会合</span></div><div class="ck">✓</div></li>
+<li data-i="2"><div class="t">14:00</div><div class="c"><b>JR「快速エアポート」→ 札幌站</b><span class="n">约 40 分钟 / 1,230 日元／人 / 每 12–15 分一班，不用买指定席</span></div><div class="ck">✓</div></li>
+<li data-i="3"><div class="t">15:00</div><div class="c"><b>到民宿、放行李</b><span class="n">楼下超市买水和第二天的早饭</span></div><div class="ck">✓</div></li>
+<li data-i="4"><div class="t">18:30</div><div class="c"><b>晚饭：大通・すすきの 一带</b><span class="n">想看灯饰就在大通公园走一圈</span></div><div class="ck">✓</div></li>
+</ul>
+<div class="btnrow">
+<a class="btn ghost" href="https://maps.google.com/?q=新千歳空港" target="_blank">📍 新千歳机场</a>
+<a class="btn ghost" href="https://maps.google.com/?q=札幌駅" target="_blank">📍 札幌站</a>
+<a class="btn ghost" href="https://maps.google.com/?q=大通公園 札幌" target="_blank">📍 大通公园</a>
+</div>
+
+
+<div class="ok"><h4>这一天的提醒</h4><ul style="margin:6px 0 0;padding-left:20px"><li>夜里零下 5 度上下，室外别久站</li><li>第一晚不排景点，先把超市、地铁口认清</li></ul></div>
+<p class="note">明天去小樽，只带随身包</p>
+
+<div class="btnrow">
+  <a class="btn" href="tel:+817012588158">📞 打给我</a>
+  <a class="btn" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 回到开头</a>
+</div>
+<div class="clearline" style="display:none"><a id="preset" href="#">清空今天的勾选</a></div>
+</div>
+<div class="dock"><a class="off">‹ 前一天</a><a class="mid" href="./">总览</a><a href="day-2.html">后一天 ›</a></div>
+<script>
+(function(){
+  var key='hk2026-'+document.body.dataset.day;
+  var items=[].slice.call(document.querySelectorAll('.tl li'));
+  var fill=document.getElementById('pfill'), cnt=document.getElementById('pcnt');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  function paint(){
+    var n=0;
+    items.forEach(function(li,i){
+      if(state[i]){li.classList.add('done');n++}else{li.classList.remove('done')}
+    });
+    if(reset){reset.parentNode.style.display = n? 'block':'none'}
+    if(fill){fill.style.width=(items.length?Math.round(n/items.length*100):0)+'%'}
+    if(cnt){cnt.textContent=n+'/'+items.length}
+  }
+  items.forEach(function(li,i){
+    li.addEventListener('click',function(){
+      state[i]=!state[i];
+      try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}
+      paint();
+    });
+  });
+  var reset=document.getElementById('preset');
+  if(reset){reset.addEventListener('click',function(ev){
+    ev.preventDefault();
+    if(confirm('要清空这一天的勾选吗？')){state={};try{localStorage.removeItem(key)}catch(e){};paint();}
+  });}
+  paint();
+})();
+</script>
+</body></html>

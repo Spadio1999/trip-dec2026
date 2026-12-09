@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>12/26 小樽 当天往返 · 爸妈北海道 12/25–12/29</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="" data-day="d2">
+<div class="bar"><a class="back" href="./">‹ 返回</a><div class="ttl">12/26 小樽 当天往返</div></div>
+<div class="wrap hasdock">
+<header class="top">
+  <div class="eyebrow">第 2 天 · 住札幌不动</div>
+  <h1>12月26日 周六<br>小樽 当天往返</h1>
+</header>
+
+<div class="progress"><span>已完成 <b id="pcnt">0/0</b></span><div class="bar2"><i id="pfill"></i></div></div>
+<div class="hint">点一下整行就打勾（关掉再开还在）</div>
+
+<ul class="tl">
+<li data-i="0"><div class="t">09:30</div><div class="c"><b>札幌站 → 小樽站，JR 快速列车</b><span class="n">32–40 分钟 / 800 日元／人 / 坐右边靠海</span></div><div class="ck">✓</div></li>
+<li data-i="1"><div class="t">10:20</div><div class="c"><b>小樽运河（走 10 分钟）→ 堺町通</b><span class="n">沿运河慢慢走，风大就进店</span></div><div class="ck">✓</div></li>
+<li data-i="2"><div class="t">12:30</div><div class="c"><b>午饭：寿司屋通り 或 堺町的海鲜丼</b><span class="n">人多的话往运河方向退一条街</span></div><div class="ck">✓</div></li>
+<li data-i="3"><div class="t">14:00</div><div class="c"><b>堺町通：玻璃店、LeTAO、音乐盒堂</b><span class="n">全在室内，暖和</span></div><div class="ck">✓</div></li>
+<li data-i="4"><div class="t">16:30</div><div class="c"><b>回札幌，晚饭在すすきの</b><span class="n">晚上回程车少，回站时先看时刻表</span></div><div class="ck">✓</div></li>
+</ul>
+<div class="btnrow">
+<a class="btn ghost" href="https://maps.google.com/?q=小樽運河" target="_blank">📍 小樽運河</a>
+<a class="btn ghost" href="https://maps.google.com/?q=小樽 堺町通り" target="_blank">📍 堺町通り</a>
+<a class="btn ghost" href="https://maps.google.com/?q=小樽駅" target="_blank">📍 小樽駅</a>
+</div>
+
+
+<div class="ok"><h4>这一天的提醒</h4><ul style="margin:6px 0 0;padding-left:20px"><li>箱子留在民宿，只带随身包</li><li>小樽比札幌冷、风大，帽子和手套别忘</li></ul></div>
+<p class="note">明天札幌市内，可以晚点出门</p>
+
+<div class="btnrow">
+  <a class="btn" href="tel:+817012588158">📞 打给我</a>
+  <a class="btn" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 回到开头</a>
+</div>
+<div class="clearline" style="display:none"><a id="preset" href="#">清空今天的勾选</a></div>
+</div>
+<div class="dock"><a href="day-1.html">‹ 前一天</a><a class="mid" href="./">总览</a><a href="day-3.html">后一天 ›</a></div>
+<script>
+(function(){
+  var key='hk2026-'+document.body.dataset.day;
+  var items=[].slice.call(document.querySelectorAll('.tl li'));
+  var fill=document.getElementById('pfill'), cnt=document.getElementById('pcnt');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  function paint(){
+    var n=0;
+    items.forEach(function(li,i){
+      if(state[i]){li.classList.add('done');n++}else{li.classList.remove('done')}
+    });
+    if(reset){reset.parentNode.style.display = n? 'block':'none'}
+    if(fill){fill.style.width=(items.length?Math.round(n/items.length*100):0)+'%'}
+    if(cnt){cnt.textContent=n+'/'+items.length}
+  }
+  items.forEach(function(li,i){
+    li.addEventListener('click',function(){
+      state[i]=!state[i];
+      try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}
+      paint();
+    });
+  });
+  var reset=document.getElementById('preset');
+  if(reset){reset.addEventListener('click',function(ev){
+    ev.preventDefault();
+    if(confirm('要清空这一天的勾选吗？')){state={};try{localStorage.removeItem(key)}catch(e){};paint();}
+  });}
+  paint();
+})();
+</script>
+</body></html>

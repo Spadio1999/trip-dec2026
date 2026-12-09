@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>12/28 去支笏湖温泉 · 爸妈北海道 12/25–12/29</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="" data-day="d4">
+<div class="bar"><a class="back" href="./">‹ 返回</a><div class="ttl">12/28 去支笏湖温泉</div></div>
+<div class="wrap hasdock">
+<header class="top">
+  <div class="eyebrow">第 4 天 · 唯一换住处</div>
+  <h1>12月28日 周一<br>去支笏湖温泉</h1>
+</header>
+
+<div class="progress"><span>已完成 <b id="pcnt">0/0</b></span><div class="bar2"><i id="pfill"></i></div></div>
+<div class="hint">点一下整行就打勾（关掉再开还在）</div>
+
+<ul class="tl">
+<li data-i="0"><div class="t">10:00</div><div class="c"><b>退民宿，行李带上</b><span class="n">二条市場早饭，再逛大通・狸小路</span></div><div class="ck">✓</div></li>
+<li data-i="1"><div class="t">13:00</div><div class="c"><b>札幌站 → 千歳站，JR 快速列车</b><span class="n">约 31 分钟 / 1,040 日元／人</span></div><div class="ck">✓</div></li>
+<li data-i="2" class="key"><div class="t">14:43</div><div class="c"><b><span class="badge">别错过</span>千歳站前 3 号站台 → 支笏湖（巴士）</b><span class="n">44 分钟 / 1,140 日元／人  只有这一班能接上旅馆的车</span></div><div class="ck">✓</div></li>
+<li data-i="3"><div class="t">15:27</div><div class="c"><b>支笏湖站 → 丸駒温泉 免费接送</b><span class="n">20 分钟，免费，我们已经预约</span></div><div class="ck">✓</div></li>
+<li data-i="4"><div class="t">15:50</div><div class="c"><b>到旅馆办入住 → 泡温泉</b><span class="n">晚饭 18:00，有毛蟹和牛</span></div><div class="ck">✓</div></li>
+</ul>
+<div class="btnrow">
+<a class="btn ghost" href="https://maps.google.com/?q=千歳駅" target="_blank">📍 千歳駅</a>
+<a class="btn ghost" href="https://maps.google.com/?q=支笏湖バスターミナル" target="_blank">📍 支笏湖バスターミナル</a>
+<a class="btn ghost" href="https://maps.google.com/?q=丸駒温泉旅館" target="_blank">📍 丸駒温泉</a>
+</div>
+<div class="taxi"><div class="lbl">给出租车司机看</div><div class="jp">北海道千歳市支笏湖幌美内７番地</div>
+<div class="lbl" style="margin-top:6px">丸駒温泉旅館 ／ 0123-25-2341</div></div>
+
+<div class="ok"><h4>这一天的提醒</h4><ul style="margin:6px 0 0;padding-left:20px"><li>巴士一天只有 4 班，接送车只有 15:27／17:30 两班，时间别改</li><li>行李要带上 JR 和巴士：一个箱子＋背包最省事</li><li>到旅馆先约明早 10:00 的接送车</li></ul></div>
+<p class="note">明天 17:10 的飞机，早上不赶</p>
+
+<div class="btnrow">
+  <a class="btn" href="tel:+817012588158">📞 打给我</a>
+  <a class="btn" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 回到开头</a>
+</div>
+<div class="clearline" style="display:none"><a id="preset" href="#">清空今天的勾选</a></div>
+</div>
+<div class="dock"><a href="day-3.html">‹ 前一天</a><a class="mid" href="./">总览</a><a href="day-5.html">后一天 ›</a></div>
+<script>
+(function(){
+  var key='hk2026-'+document.body.dataset.day;
+  var items=[].slice.call(document.querySelectorAll('.tl li'));
+  var fill=document.getElementById('pfill'), cnt=document.getElementById('pcnt');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  function paint(){
+    var n=0;
+    items.forEach(function(li,i){
+      if(state[i]){li.classList.add('done');n++}else{li.classList.remove('done')}
+    });
+    if(reset){reset.parentNode.style.display = n? 'block':'none'}
+    if(fill){fill.style.width=(items.length?Math.round(n/items.length*100):0)+'%'}
+    if(cnt){cnt.textContent=n+'/'+items.length}
+  }
+  items.forEach(function(li,i){
+    li.addEventListener('click',function(){
+      state[i]=!state[i];
+      try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}
+      paint();
+    });
+  });
+  var reset=document.getElementById('preset');
+  if(reset){reset.addEventListener('click',function(ev){
+    ev.preventDefault();
+    if(confirm('要清空这一天的勾选吗？')){state={};try{localStorage.removeItem(key)}catch(e){};paint();}
+  });}
+  paint();
+})();
+</script>
+</body></html>

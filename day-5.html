@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>12/29 温泉早晨 → 回东京 · 爸妈北海道 12/25–12/29</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="" data-day="d5">
+<div class="bar"><a class="back" href="./">‹ 返回</a><div class="ttl">12/29 温泉早晨 → 回东京</div></div>
+<div class="wrap hasdock">
+<header class="top">
+  <div class="eyebrow">第 5 天 · 17:10 起飞，不赶</div>
+  <h1>12月29日 周二<br>温泉早晨 → 回东京</h1>
+</header>
+
+<div class="progress"><span>已完成 <b id="pcnt">0/0</b></span><div class="bar2"><i id="pfill"></i></div></div>
+<div class="hint">点一下整行就打勾（关掉再开还在）</div>
+
+<ul class="tl">
+<li data-i="0"><div class="t">06:30</div><div class="c"><b>泡早汤</b><span class="n">露天风吕和湖水一样高，天没亮时湖面起雾</span></div><div class="ck">✓</div></li>
+<li data-i="1"><div class="t">07:30</div><div class="c"><b>早饭</b></div><div class="ck">✓</div></li>
+<li data-i="2"><div class="t">09:30</div><div class="c"><b>结账</b><span class="n">到店付，现金或卡都行</span></div><div class="ck">✓</div></li>
+<li data-i="3"><div class="t">10:00</div><div class="c"><b>旅馆接送车 → 支笏湖巴士站</b><span class="n">办入住时约好了这班</span></div><div class="ck">✓</div></li>
+<li data-i="4"><div class="t">10:20</div><div class="c"><b>温泉街午饭、湖边走走</b><span class="n">冷就进游客中心（免费，室内）</span></div><div class="ck">✓</div></li>
+<li data-i="5"><div class="t">12:50</div><div class="c"><b>巴士 → 新千歳机场 13:39 到</b><span class="n">52 分钟 / 1,260 日元／人</span></div><div class="ck">✓</div></li>
+<li data-i="6"><div class="t">17:10</div><div class="c"><b>JL518 起飞 → 19:00 到羽田</b><span class="n">到机场后还有 3.5 小时，够买土产</span></div><div class="ck">✓</div></li>
+</ul>
+<div class="btnrow">
+<a class="btn ghost" href="https://maps.google.com/?q=支笏湖温泉" target="_blank">📍 支笏湖温泉</a>
+<a class="btn ghost" href="https://maps.google.com/?q=新千歳空港" target="_blank">📍 新千歳空港</a>
+</div>
+
+
+<div class="ok"><h4>这一天的提醒</h4><ul style="margin:6px 0 0;padding-left:20px"><li>雪天车会晚点，13:39 到机场、17:10 起飞，缓冲够</li><li>土产别留到最后一刻买</li></ul></div>
+<p class="note">回东京，19:00 落地</p>
+
+<div class="btnrow">
+  <a class="btn" href="tel:+817012588158">📞 打给我</a>
+  <a class="btn" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 回到开头</a>
+</div>
+<div class="clearline" style="display:none"><a id="preset" href="#">清空今天的勾选</a></div>
+</div>
+<div class="dock"><a href="day-4.html">‹ 前一天</a><a class="mid" href="./">总览</a><a class="off">后一天 ›</a></div>
+<script>
+(function(){
+  var key='hk2026-'+document.body.dataset.day;
+  var items=[].slice.call(document.querySelectorAll('.tl li'));
+  var fill=document.getElementById('pfill'), cnt=document.getElementById('pcnt');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  function paint(){
+    var n=0;
+    items.forEach(function(li,i){
+      if(state[i]){li.classList.add('done');n++}else{li.classList.remove('done')}
+    });
+    if(reset){reset.parentNode.style.display = n? 'block':'none'}
+    if(fill){fill.style.width=(items.length?Math.round(n/items.length*100):0)+'%'}
+    if(cnt){cnt.textContent=n+'/'+items.length}
+  }
+  items.forEach(function(li,i){
+    li.addEventListener('click',function(){
+      state[i]=!state[i];
+      try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}
+      paint();
+    });
+  });
+  var reset=document.getElementById('preset');
+  if(reset){reset.addEventListener('click',function(ev){
+    ev.preventDefault();
+    if(confirm('要清空这一天的勾选吗？')){state={};try{localStorage.removeItem(key)}catch(e){};paint();}
+  });}
+  paint();
+})();
+</script>
+</body></html>
