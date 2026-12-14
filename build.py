@@ -259,26 +259,26 @@ CSS = r"""
    collapse onto a frosted bar, bottom sheets with drag-to-dismiss.
    ============================================================ */
 :root{
-  --bg:#f2f2f7; --card:#ffffff; --cardGrad:linear-gradient(180deg,#ffffff 0%,#fbfbfd 100%);
+  --bg:#f2f2f7; --card:#ffffff; --cardGrad:linear-gradient(180deg,#ffffff 0%,#fcfcfd 100%);
   --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
-  --hair:rgba(0,0,0,.13); --hair2:rgba(0,0,0,.08);
-  --edge:rgba(0,0,0,.12); --hi:rgba(255,255,255,.95);
-  --accent:#0071e3; --accentSoft:rgba(0,113,227,.10);
-  --orange:#c2410c; --orangeSoft:rgba(255,149,0,.13);
-  --green:#248a3d; --greenSoft:rgba(52,199,89,.14);
-  --bar:rgba(249,249,251,.72); --sheet:#f2f2f7;
-  --ease:cubic-bezier(.2,0,0,1); --spring:cubic-bezier(.32,1.28,.46,1); --sheetEase:cubic-bezier(.32,.72,0,1);
+  --hair:rgba(0,0,0,.11); --hair2:rgba(0,0,0,.06);
+  --edge:rgba(0,0,0,.10); --hi:rgba(255,255,255,.9);
+  --accent:#0d6e7a; --accentSoft:rgba(13,110,122,.09); --accentOn:#ffffff;
+  --orange:#c2410c; --orangeSoft:rgba(194,65,12,.09);
+  --bar:rgba(249,249,251,.74); --sheet:#f2f2f7;
+  --shadow:0 0.5px 1px rgba(0,0,0,.05),0 6px 20px -12px rgba(0,0,0,.12);
+  --ease:cubic-bezier(.32,.72,0,1); --spring:var(--ease); --sheetEase:var(--ease);
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#000000; --card:#1c1c1e; --cardGrad:linear-gradient(180deg,#202022 0%,#19191b 100%);
     --ink:#f5f5f7; --ink2:#a1a1a6; --ink3:#8e8e93;
-    --hair:rgba(255,255,255,.15); --hair2:rgba(255,255,255,.09);
-    --edge:rgba(255,255,255,.13); --hi:rgba(255,255,255,.08);
-    --accent:#2997ff; --accentSoft:rgba(41,151,255,.17);
-    --orange:#ff9f0a; --orangeSoft:rgba(255,159,10,.17);
-    --green:#30d158; --greenSoft:rgba(48,209,88,.16);
-    --bar:rgba(24,24,26,.76); --sheet:#1c1c1e;
+    --hair:rgba(255,255,255,.14); --hair2:rgba(255,255,255,.08);
+    --edge:rgba(255,255,255,.12); --hi:rgba(255,255,255,.07);
+    --accent:#5cc3cf; --accentSoft:rgba(92,195,207,.14); --accentOn:#051518;
+    --orange:#ff9f0a; --orangeSoft:rgba(255,159,10,.14);
+    --bar:rgba(24,24,26,.78); --sheet:#1c1c1e;
+    --shadow:0 0.5px 1px rgba(0,0,0,.4),0 6px 20px -12px rgba(0,0,0,.6);
   }
 }
 *{box-sizing:border-box;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -293,8 +293,8 @@ a{color:var(--accent);text-decoration:none}
 a.pl{color:var(--accent);text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:2.5px;
   text-decoration-color:color-mix(in srgb,var(--accent) 50%,transparent);
   padding:4px 1px;margin:-4px -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px}
-a.pl::after{content:"↗";font-size:.62em;opacity:.6;margin-left:1px;vertical-align:.35em;text-decoration:none;display:inline-block}
 a.pl:active{background:var(--accentSoft)}
+.num,.tnum,.price,.tm,.fn,.dnum,.dprog,.ring-num b,.cd-sub,.date{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{max-width:600px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .pad{padding-left:16px;padding-right:16px}
@@ -312,18 +312,16 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:cu
 .topbar .ns{font-size:12px;color:var(--ink3);letter-spacing:.02em;font-variant-numeric:tabular-nums}
 
 /* ---------- 通用：大标题页头 ---------- */
-.largehead{padding:calc(56px + env(safe-area-inset-top)) 16px 20px}
+.largehead{padding:calc(56px + env(safe-area-inset-top)) 16px 24px}
 .largehead .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ink3)}
 .largehead h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
   font-size:clamp(2.5rem,11.5vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.04;margin:8px 0 6px}
-.largehead .sub{font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--ink2);line-height:1.35}
+.largehead .sub{font-size:17px;font-weight:400;letter-spacing:-.02em;color:var(--ink2);line-height:1.35}
 
 /* ---------- 卡片材质 ---------- */
 .card{background:var(--cardGrad);border-radius:16px;
-  box-shadow:inset 0 1px 0 var(--hi),0 0 0 .5px var(--edge),0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.10);
+  box-shadow:inset 0 1px 0 var(--hi),0 0 0 .5px var(--edge),var(--shadow);
   overflow:hidden;margin:0 0 16px}
-.glass{background:color-mix(in srgb,var(--card) 74%,transparent);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
 .cardpad{padding:14px 16px}
 .rowline{display:flex;gap:12px;padding:12px 16px;position:relative}
 .rowline + .rowline::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
@@ -336,87 +334,51 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:cu
 @keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* ---------- 行程 Hero ---------- */
-.hero{position:relative;height:286px;overflow:hidden;background:#1d1d1f}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:36% 50%;display:block;filter:saturate(.82) contrast(1.04)}
+.hero{position:relative;height:340px;overflow:hidden;background:#1d1d1f}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:36% 50%;display:block;filter:saturate(.78) contrast(1.04)}
 .hero .scrim{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,.04) 32%,rgba(0,0,0,.08) 55%,rgba(0,0,0,.8) 100%)}
+  linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.04) 30%,rgba(0,0,0,.08) 55%,rgba(0,0,0,.8) 100%)}
 .hero .ht{position:absolute;left:20px;right:20px;top:calc(20px + env(safe-area-inset-top));
   font-size:11px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.85)}
 .hero .hf{position:absolute;left:20px;right:20px;bottom:44px;color:#fff}
 .hero h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
   font-size:clamp(2.6rem,12vw,3.2rem);font-weight:700;letter-spacing:-.045em;line-height:1.02;margin:0 0 6px}
-.hero .hsub{font-size:15px;font-weight:500;letter-spacing:-.015em;color:rgba(255,255,255,.86)}
+.hero .hsub{font-size:15px;font-weight:400;letter-spacing:-.015em;color:rgba(255,255,255,.86)}
 
-/* ---------- 签名体验：时间刻度尺 Time Ruler ---------- */
-.instr{margin:-22px 12px 20px;padding:0;border-radius:22px;position:relative;z-index:2;overflow:hidden}
-.instr .ihead{display:flex;align-items:center;justify-content:space-between;padding:13px 16px 2px}
-.cdline{font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--ink2);font-variant-numeric:tabular-nums}
-.cdline b{color:var(--ink);font-weight:700;font-size:15px}
-.instr .range{font-size:11px;color:var(--ink3);letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.livetime{font-size:11px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .15s;letter-spacing:.01em}
-.livetime.on{opacity:1}
-.ruler{position:relative;height:104px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%);
-  mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%)}
-.ruler.grabbing{cursor:grabbing}
-.ruler:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
-.rtrack{position:absolute;left:0;top:0;height:100%;will-change:transform}
-.rtrack .base{position:absolute;left:0;top:58px;height:.5px;background:var(--hair)}
-.tick{position:absolute;top:58px;width:.5px;background:var(--ink3);opacity:.3}
-.tick.t15{height:4px;margin-top:-4px;opacity:.22}
-.tick.hour{height:8px;margin-top:-8px;opacity:.45}
-.tick.h6{height:14px;margin-top:-14px;opacity:.75}
-.tick.h0{height:24px;margin-top:-24px;width:1px;opacity:.92;background:var(--ink2)}
-.h6lab{position:absolute;top:65px;transform:translateX(-50%);font-size:9px;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.rday{position:absolute;left:14px;top:11px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--ink2);font-variant-numeric:tabular-nums;z-index:4;pointer-events:none}
-.rhint{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:9.5px;font-weight:600;color:var(--ink3);letter-spacing:.08em;opacity:.85;pointer-events:none;transition:opacity .3s}
-.rhint.hide{opacity:0}
-.daylab{position:absolute;top:13px;font-size:11px;font-weight:650;letter-spacing:.04em;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.daylab small{font-weight:500;color:var(--ink3);margin-left:4px;letter-spacing:.02em}
-.evdot{position:absolute;top:58px;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:transparent;padding:0;cursor:pointer;z-index:2}
-.evdot i{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ink3);opacity:.85;
-  transition:transform .32s var(--spring),background-color .2s,opacity .2s}
-.evdot.on i{background:var(--accent);opacity:1;transform:scale(1.7)}
-.evdot .evt{position:absolute;left:50%;top:2px;transform:translate(-50%,0) scale(.7);opacity:0;font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;
-  color:var(--accent);white-space:nowrap;pointer-events:none;transition:opacity .18s,transform .32s var(--spring)}
-.evdot.on .evt{opacity:1;transform:translate(-50%,0) scale(1)}
-.playhead{position:absolute;left:50%;top:36px;bottom:14px;width:1px;background:var(--accent);transform:translateX(-.5px);pointer-events:none;z-index:3}
-.playhead::before{content:"";position:absolute;left:50%;top:-7px;width:9px;height:9px;margin-left:-4.5px;background:var(--accent);border-radius:2px;transform:rotate(45deg)}
-.readout{position:relative;padding:2px 16px 2px;min-height:88px}
-.readout .evcard{display:none}
-.readout .evcard.on{display:block;animation:evIn .26s var(--ease)}
-@keyframes evIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.evcard .emeta{font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--ink3);font-variant-numeric:tabular-nums}
-.evcard .etitle{font-size:17px;font-weight:600;letter-spacing:-.022em;line-height:1.32;margin-top:3px}
-.evcard .esub{font-size:13px;color:var(--ink2);line-height:1.45;margin-top:2px}
-.iactions{display:flex;gap:8px;padding:10px 16px 14px}
-.iactions .ibtn{flex:1;min-height:44px;border-radius:12px;border:0;display:flex;align-items:center;justify-content:center;gap:6px;
-  font-size:14px;font-weight:600;letter-spacing:-.015em;cursor:pointer;transition:transform .12s ease-out,opacity .12s}
-.iactions .ibtn.primary{background:var(--accent);color:#fff}
-.iactions .ibtn.tinted{background:var(--accentSoft);color:var(--accent)}
-.iactions .ibtn:active{transform:scale(.97);opacity:.85}
-.iactions .ibtn svg{width:15px;height:15px;stroke-width:2}
+/* ---------- 倒数卡 ---------- */
+.countdown{display:flex;align-items:center;gap:16px;margin:-26px 16px 24px;padding:14px 16px;border-radius:20px;position:relative;z-index:2}
+.ringwrap{position:relative;width:68px;height:68px;flex:none}
+.ringwrap svg{width:68px;height:68px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--hair);stroke-width:6}
+.ring-fg{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .8s var(--sheetEase)}
+.ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring-num b{font-size:22px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ring-num span{font-size:9px;font-weight:600;color:var(--ink3);margin-top:2px;letter-spacing:.02em}
+.cd-info{min-width:0;flex:1}
+.cd-title{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.cd-sub{font-size:13px;color:var(--ink2);letter-spacing:-.005em;margin-top:2px;font-variant-numeric:tabular-nums}
+.cd-meta{font-size:11.5px;color:var(--ink3);margin-top:5px;letter-spacing:-.002em}
 
 /* ---------- 章节 ---------- */
 .section{padding:0 16px}
 .sechead{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 8px}
 .sechead h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
   font-size:22px;font-weight:700;letter-spacing:-.028em;margin:0;line-height:1.2}
-.sechead .cap{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3)}
+.sechead .cap{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase}
 
 /* ---------- 行程列表 ---------- */
 .daylist{padding:0}
-.dayrow{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;border:0;background:transparent;text-align:left;
-  cursor:pointer;position:relative;min-height:60px;transition:background-color .12s linear}
+.dayrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;background:transparent;text-align:left;
+  cursor:pointer;position:relative;min-height:72px;transition:background-color .12s linear}
 .dayrow + .dayrow::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
-.dayrow:active{background:var(--accentSoft)}
-.dayrow .dnum{flex:none;width:38px;font-size:22px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink3);line-height:1}
+.dayrow:active{background:transparent;opacity:.6}
+.dayrow .dnum{flex:none;width:44px;font-size:26px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink3);line-height:1}
 .dayrow.cur .dnum{color:var(--accent)}
 .dayrow .dmid{flex:1;min-width:0}
 .dayrow .ddate,.dayrow .dtitle,.dayrow .dsub{display:block}
 .dayrow .ddate{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink3);font-variant-numeric:tabular-nums}
 .dayrow .dtitle{font-size:17px;font-weight:600;letter-spacing:-.022em;line-height:1.3;margin-top:1px}
-.dayrow .dsub{font-size:13px;color:var(--ink2);letter-spacing:-.005em;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.dayrow .dsub{font-size:13px;color:var(--ink2);letter-spacing:-.005em;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;text-wrap:balance}
 .dayrow .dtitle a.pl{color:inherit;text-decoration:none;pointer-events:none}
 .dayrow .dtitle a.pl::after{content:""}
 .dayrow .dsub a.pl{color:var(--ink2);text-decoration:none}
@@ -427,7 +389,7 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:cu
 .footnote{font-size:12px;color:var(--ink3);padding:4px 20px 20px;line-height:1.55;letter-spacing:-.005em}
 
 /* ---------- 预订卡片 ---------- */
-.brow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 16px 2px}
+.brow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:16px 16px 4px}
 .brow .bt{font-size:17px;font-weight:600;letter-spacing:-.022em;line-height:1.3}
 .brow .bt a.pl{white-space:nowrap}
 .brow .price{font-size:18px;font-weight:600;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -436,10 +398,10 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:cu
 .badge{font-size:10.5px;font-weight:600;letter-spacing:.02em;padding:3px 8px;border-radius:999px;background:var(--accentSoft);color:var(--accent);white-space:nowrap}
 .badge.warn{background:var(--orangeSoft);color:var(--orange)}
 .badge.gray{background:var(--hair2);color:var(--ink2)}
-.badge.ok{background:var(--greenSoft);color:var(--green)}
+.badge.ok{background:var(--accentSoft);color:var(--accent)}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:0 12px;font-size:14px;padding:2px 0 6px;margin:0}
-.meta dt{font-size:12px;color:var(--ink3);padding:7px 0 7px 16px;letter-spacing:-.005em}
-.meta dd{margin:0;padding:7px 16px 7px 0;min-width:0;letter-spacing:-.01em;line-height:1.4}
+.meta dt{font-size:12px;color:var(--ink3);padding:8px 0 8px 16px;letter-spacing:-.005em}
+.meta dd{margin:0;padding:8px 16px 8px 0;min-width:0;letter-spacing:-.01em;line-height:1.4}
 .meta dt,.meta dd{position:relative}
 .meta dt::before,.meta dd::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair2)}
 .meta dt:first-of-type::before,.meta dd:first-of-type::before{display:none}
@@ -449,19 +411,19 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:cu
 .flight .rt{font-size:13px;color:var(--ink2);min-width:0}
 .flight .tm{font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--ink2);margin-left:auto;white-space:nowrap}
 .acopy{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--accentSoft);color:var(--accent);border-radius:999px;
-  min-height:34px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;margin-left:6px;vertical-align:1px;
+  min-height:44px;padding:0 14px;font-size:12px;font-weight:600;cursor:pointer;margin-left:6px;vertical-align:middle;
   transition:transform .12s ease-out,background-color .2s}
-.acopy:active{transform:scale(.94)}
-.acopy.copied{background:var(--greenSoft);color:var(--green)}
-.btnrows{padding:10px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.acopy:active{transform:scale(.96);opacity:.85}
+.acopy.copied{background:var(--accentSoft);color:var(--accent)}
+.btnrows{padding:8px 16px 16px;display:flex;flex-direction:column;gap:8px}
 .bigbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-size:15px;font-weight:600;
   letter-spacing:-.015em;cursor:pointer;border:0;width:100%;transition:transform .12s ease-out,opacity .12s;text-decoration:none}
 .bigbtn svg{width:17px;height:17px;stroke-width:2}
-.bigbtn.primary{background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-size:15px;font-weight:600;letter-spacing:-.015em;cursor:pointer;border:0;width:100%}
+.bigbtn.primary{background:var(--accent);color:var(--accentOn);display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-size:15px;font-weight:600;letter-spacing:-.015em;cursor:pointer;border:0;width:100%}
 .bigbtn.tinted{background:var(--accentSoft);color:var(--accent)}
 .bigbtn.gray{background:var(--hair2);color:var(--ink)}
-.bigbtn:active{transform:scale(.975);opacity:.85}
-.btnrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px 14px}
+.bigbtn:active{transform:scale(.98);opacity:.85}
+.btnrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px 16px}
 .btnrows .btnrow2{padding:0}
 
 /* ---------- 待确认 ---------- */
@@ -486,7 +448,7 @@ tr:last-child td{border-bottom:0}
 details.disc{position:relative}
 details.disc + details.disc::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
 details.disc summary{display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:48px;cursor:pointer;list-style:none;
-  font-size:15px;font-weight:500;letter-spacing:-.015em}
+  font-size:15px;font-weight:400;letter-spacing:-.015em}
 details.disc summary::-webkit-details-marker{display:none}
 details.disc summary .chev{margin-left:auto;color:var(--ink3);transition:transform .3s var(--spring)}
 details.disc summary .cnt{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
@@ -505,12 +467,11 @@ details.disc .body a.linkrow + a.linkrow{box-shadow:0 -.5px 0 var(--hair2)}
 .tabbar .inner{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:600px;height:54px}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;
   color:var(--ink3);cursor:pointer;padding:4px 0 2px;position:relative;-webkit-appearance:none;min-width:0}
-.tab svg{width:24px;height:24px;stroke-width:1.7;transition:transform .34s var(--spring)}
-.tab .tl{font-size:10px;font-weight:600;letter-spacing:.01em;transition:color .2s}
+.tab svg{width:24px;height:24px;stroke-width:1.7;transition:opacity .2s var(--ease),color .2s var(--ease)}
+.tab .tl{font-size:10px;font-weight:600;letter-spacing:.02em;transition:color .2s var(--ease)}
 .tab.on{color:var(--accent)}
-.tab.on svg{transform:translateY(-1px) scale(1.06)}
-.tab.on .tl{font-weight:650}
-.tab:active svg{transform:scale(.88)}
+.tab.on .tl{font-weight:600}
+.tab:active svg{opacity:.55}
 .lgroups .items a{display:flex;align-items:center;gap:8px;padding:10px 0;font-size:14px;color:var(--accent);letter-spacing:-.01em}
 .lgroups .items a + a::before{content:"";}
 .lgroups .items a + a{margin-top:0;box-shadow:0 -.5px 0 var(--hair2)}
@@ -523,7 +484,7 @@ details.disc .body a.linkrow + a.linkrow{box-shadow:0 -.5px 0 var(--hair2)}
 .backdrop.show{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;max-width:600px;margin:0 auto;height:min(92vh,780px);
   background:var(--sheet);border-radius:20px 20px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.22),0 0 0 .5px var(--edge);
-  transform:translateY(100%);transition:transform .52s var(--sheetEase);display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .42s var(--ease);display:flex;flex-direction:column;
   padding-bottom:env(safe-area-inset-bottom);will-change:transform;visibility:hidden}
 .sheet.open{transform:translateY(0);visibility:visible}
 .sheet.dragging{transition:none}
@@ -533,18 +494,18 @@ details.disc .body a.linkrow + a.linkrow{box-shadow:0 -.5px 0 var(--hair2)}
 .sheet .seyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);font-variant-numeric:tabular-nums}
 .sheet h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
   font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.12;margin:3px 0 0}
-.sheet .sclose{position:absolute;right:14px;top:0;width:36px;height:36px;border-radius:50%;border:0;background:var(--hair2);
+.sheet .sclose{position:absolute;right:12px;top:0;width:44px;height:44px;border-radius:50%;border:0;background:var(--hair2);
   color:var(--ink2);display:grid;place-items:center;cursor:pointer;transition:transform .12s ease-out,background-color .15s}
 .sheet .sclose:active{transform:scale(.9);background:var(--hair)}
 .sheet .sclose svg{width:15px;height:15px;stroke-width:2.2}
 .sheet .sscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 24px;overscroll-behavior:contain}
 .quickacts{display:flex;gap:8px;padding:0 0 12px}
-.qbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:12px;border:0;background:var(--accentSoft);
+.qbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;border:0;background:var(--accentSoft);
   color:var(--accent);font-size:13px;font-weight:600;letter-spacing:-.01em;cursor:pointer;transition:transform .12s ease-out}
-.qbtn:active{transform:scale(.96)}
+.qbtn:active{transform:scale(.97);opacity:.85}
 .qbtn svg{width:15px;height:15px;stroke-width:2}
-.shot{position:relative;border-radius:16px;overflow:hidden;margin:0 0 14px;box-shadow:0 0 0 .5px var(--edge)}
-.shot img{width:100%;height:150px;object-fit:cover;display:block}
+.shot{position:relative;border-radius:16px;overflow:hidden;margin:0 0 16px;box-shadow:0 0 0 .5px var(--edge),var(--shadow)}
+.shot img{width:100%;height:152px;object-fit:cover;display:block;filter:saturate(.78) contrast(1.04)}
 .shot .cap{position:absolute;right:10px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:3px 8px;border-radius:6px}
 .shot .cap a.pl{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
@@ -563,10 +524,10 @@ details.disc .body a.linkrow + a.linkrow{box-shadow:0 -.5px 0 var(--hair2)}
 .tl li{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;position:relative;cursor:pointer;min-height:56px;
   transition:background-color .12s linear}
 .tl li + li::before{content:"";position:absolute;left:78px;right:0;top:0;height:.5px;background:var(--hair)}
-.tl li:active{background:var(--accentSoft)}
+.tl li:active{background:transparent;opacity:.65;transform:scale(.995)}
 .tl .tm{flex:none;width:48px;font-size:15px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;padding-top:1px}
 .tl .bd{flex:1;min-width:0}
-.tl .t1{font-size:15.5px;font-weight:500;letter-spacing:-.02em;line-height:1.4}
+.tl .t1{font-size:15.5px;font-weight:400;letter-spacing:-.02em;line-height:1.4}
 .tl .t2{font-size:12.5px;color:var(--ink2);letter-spacing:-.005em;line-height:1.45;margin-top:2px}
 .tl .ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--hair);margin-top:1px;display:grid;place-items:center;color:#fff;
   transition:background-color .24s var(--ease),border-color .24s var(--ease),transform .34s var(--spring)}
@@ -584,10 +545,10 @@ details.disc .body a.linkrow + a.linkrow{box-shadow:0 -.5px 0 var(--hair2)}
 .warncard li + li{box-shadow:0 -.5px 0 var(--hair2)}
 .mapcard{margin:0 0 14px}
 .maps{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
-.mapbtn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;min-height:38px;border-radius:999px;
+.mapbtn{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;min-height:44px;border-radius:999px;
   background:var(--accentSoft);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:-.01em;transition:transform .12s ease-out,opacity .12s}
 .mapbtn svg{width:13px;height:13px;stroke-width:2}
-.mapbtn:active{transform:scale(.96);opacity:.7}
+.mapbtn:active{transform:scale(.97);opacity:.8}
 .mapnote{font-size:11px;color:var(--ink3);padding:0 16px 12px;letter-spacing:.01em}
 .taxi{padding:12px 16px;text-align:center;position:relative}
 .taxi::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
@@ -740,55 +701,12 @@ def build():
         5: ("assets/img/d5_jal.jpg", "新千歳空港 JAL A350（资料图）"),
     }
 
-    PPM = 1.25  # px per minute on the time ruler
-    TOTAL_MIN = 4 * 1440 + 21 * 60  # 12/25 00:00 -> 12/29 21:00 JST
-    TOTAL_PX = TOTAL_MIN * PPM
-    EVENTS = []
-    for d in DAYS:
-        for j, (t, t1, t2) in enumerate(d["rows"]):
-            hh, mm = map(int, t.split(":"))
-            mins = (d["n"] - 1) * 1440 + hh * 60 + mm
-            EVENTS.append(dict(i=len(EVENTS), n=d["n"], date=d["date"], wd=d["wd"], time=t,
-                               mins=mins, px=mins * PPM, t1=t1, t2=t2))
-    ticks_list = []
-    for m in range(0, TOTAL_MIN + 1, 15):
-        x = m * PPM
-        if m % 1440 == 0:
-            ticks_list.append(f'<span class="tick h0" style="left:{x:.1f}px"></span>')
-        elif m % 360 == 0:
-            ticks_list.append(f'<span class="tick h6" style="left:{x:.1f}px"></span>')
-            hh6 = (m % 1440) // 60
-            ticks_list.append(f'<span class="h6lab" style="left:{x:.1f}px">{hh6:02d}</span>')
-        elif m % 60 == 0:
-            ticks_list.append(f'<span class="tick hour" style="left:{x:.1f}px"></span>')
-        else:
-            ticks_list.append(f'<span class="tick t15" style="left:{x:.1f}px"></span>')
-    ticks_html = "".join(ticks_list)
-    daylabs_html = "".join(
-        f'<span class="daylab" style="left:{(d["n"]-1)*1440*PPM:.1f}px">{esc(d["date"])}<small>{esc(d["wd"])}</small></span>'
-        for d in DAYS
-    )
-    evdots_html = "".join(
-        f'<button class="evdot" type="button" data-ev="{e["i"]}" style="left:{e["px"]:.1f}px" aria-label="{esc(e["date"])} {esc(e["time"])}">'
-        f'<span class="evt">{esc(e["time"])}</span><i></i></button>'
-        for e in EVENTS
-    )
-    evcards_html = "".join(
-        f'<div class="evcard" data-evcard="{e["i"]}">'
-        f'<div class="emeta">DAY 0{e["n"]} · {esc(e["date"])} {esc(e["wd"])} · {esc(e["time"])}</div>'
-        f'<div class="etitle">{_linkify_text(e["t1"])}</div>'
-        + (f'<div class="esub">{_linkify_text(e["t2"])}</div>' if e["t2"] else '')
-        + '</div>'
-        for e in EVENTS
-    )
-    ev_json = "[" + ",".join(
-        '{"i":%d,"n":%d,"px":%.1f,"mins":%d,"date":"%s","wd":"%s"}' % (e["i"], e["n"], e["px"], e["mins"], e["date"], e["wd"]) for e in EVENTS
-    ) + "]"
     dayrows = "".join(
         f'<button class="dayrow" type="button" data-day="{d["n"]}">'
         f'<span class="dnum">0{d["n"]}</span>'
         f'<span class="dmid"><span class="ddate">{esc(d["date"])} · {esc(d["wd"])}</span>'
-        f'<span class="dtitle">{esc(d["title"])}</span></span>'
+        f'<span class="dtitle">{esc(d["title"])}</span>'
+        f'<span class="dsub">{esc(d["key"])}</span></span>'
         f'<span class="dright"><span class="dprog" data-prog="{d["n"]}">0/0</span>{CHEV}</span></button>'
         for d in DAYS
     )
@@ -881,12 +799,12 @@ def build():
     </div>
     <div class="card">
       <div class="brow"><span class="bt">湖畔の宿 支笏湖 丸駒温泉旅館</span><span class="price">92,850 円</span></div>
-      <div class="chips"><span class="badge gray">現地決済</span><span class="badge warn">禁煙未写明</span></div>
+      <div class="chips"><span class="badge gray">現地決済</span></div>
       <div class="bsub">12/28 – 12/29 ・ 1 晚 ・ 男 2・女 1 ・ 湖側和室・朝夕食付<br>预约号 <b style="font-variant-numeric:tabular-nums">9661</b><button class="acopy" type="button" data-copy="9661"><span class="clabel">{COPYI}复制</span></button></div>
       <dl class="meta">
         <dt>入住／退房</dt><dd>15:00 入 ・ 10:00 出</dd>
         <dt>付款</dt><dd>現地決済 ＋ 宿泊税</dd>
-        <dt>禁煙</dt><dd><span class="badge warn">未写明 → 电话确认</span></dd>
+        <dt>禁煙</dt><dd><span style="color:var(--orange);font-weight:600">未写明 → 电话确认</span></dd>
       </dl>
       <div class="btnrows">
         <div class="btnrow2">
@@ -1005,116 +923,29 @@ def build():
   });
   [1,2,3,4,5].forEach(refreshProgress);
 
-  /* ---------- 倒数（文字） ---------- */
+  /* ---------- 倒数环 ---------- */
   (function(){
-    var start=Date.UTC(2026,11,24,15,0,0), end=Date.UTC(2026,11,29,14,59,0), dayMs=86400000, now=Date.now();
-    var pre=$('#cdPre'), num=$('#cdNum'), unit=$('#cdUnit');
-    if(!pre) return;
-    if(now<start){ pre.textContent='距出发'; num.textContent=Math.ceil((start-now)/dayMs); unit.textContent='天'; }
-    else if(now<=end){ var d=Math.floor((now-start)/dayMs)+1; pre.textContent='行程第'; num.textContent=d; unit.textContent='天 / 共 5 天'; }
-    else { pre.textContent='行程已结束'; num.textContent='5'; unit.textContent='天'; }
-  })();
-
-  /* ---------- 签名体验：可拖拽的时间刻度尺（1:1 跟随 + 动量投影 + 可中断弹簧吸附） ---------- */
-  (function(){
-    var EVENTS=__EVENTS_JSON__;
-    var ruler=$('#ruler'), rtrack=$('#rtrack'), live=$('#liveTime'), openBtn=$('#openDayBtn');
-    if(!ruler) return;
-    var PPM=1.25, TOTAL_PX=__TOTAL_PX__, N=EVENTS.length;
-    var PAD=ruler.clientWidth/2;
-    var s=EVENTS[0].px, v=0, active=0, dragging=false, anim=null;
-    var startX=0, startS=0, lastX=0, lastT=0, vel=0;
-
-    function clampIdx(px){ var best=0,bd=Infinity; for(var i=0;i<N;i++){var d=Math.abs(EVENTS[i].px-px); if(d<bd){bd=d;best=i;}} return best; }
-    function setActive(i){
-      active=i;
-      $$('.evdot').forEach(function(d){ d.classList.toggle('on', +d.dataset.ev===i); });
-      $$('.evcard').forEach(function(c){ c.classList.toggle('on', +c.dataset.evcard===i); });
-      var e=EVENTS[i];
-      if(openBtn) openBtn.textContent='打开 DAY 0'+e.n+' 详情';
-      var rd=$('#rDay'); if(rd) rd.textContent=e.date+' '+e.wd;
-      ruler.setAttribute('aria-valuenow', String(i));
-      ruler.setAttribute('aria-valuetext', e.date+' '+e.time);
+    var start=Date.UTC(2026,11,24,15,0,0); /* 12/25 00:00 JST */
+    var end=Date.UTC(2026,11,29,14,59,0);   /* 12/29 23:59 JST */
+    var dayMs=86400000, now=Date.now();
+    var num=$('#cdNum'), unit=$('#cdUnit'), title=$('#cdTitle'), sub=$('#cdSub');
+    var C=2*Math.PI*52, ring=$('#ringFg');
+    if(!ring) return;
+    ring.style.strokeDasharray=C.toFixed(1);
+    var n, frac, t, u, s;
+    if(now<start){
+      n=Math.ceil((start-now)/dayMs);
+      frac=Math.max(.06,Math.min(1,1-n/60));
+      t='距出发'; u='天'; s='2026年12月25日 · 羽田 11:30 起飞';
+    }else if(now<=end){
+      n=Math.floor((now-start)/dayMs)+1;
+      frac=Math.min(1,n/5);
+      t='行程进行中'; u='/ 5 天'; s='第 '+n+' 天 · 12月'+(24+n)+'日';
+    }else{
+      n=5; frac=1; t='行程已结束'; u='天'; s='2026年12月25日 – 29日';
     }
-    function render(){
-      rtrack.style.transform='translate3d('+(PAD - s)+'px,0,0)';
-      var idx=clampIdx(s);
-      if(!dragging && idx!==active) setActive(idx);
-      if(dragging){
-        var mins=s/PPM; var day=Math.max(0,Math.min(4,Math.floor(mins/1440)));
-        var rem=mins-day*1440; var hh=Math.floor(rem/60), mm=Math.floor(rem%60);
-        var lab=EVENTS.filter(function(e){return e.n===day+1;})[0];
-        var dlabels=['12/25','12/26','12/27','12/28','12/29'], wlabels=['周五','周六','周日','周一','周二'];
-        live.textContent=dlabels[day]+' '+('0'+hh).slice(-2)+':'+('0'+mm).slice(-2);
-        var rd=$('#rDay'); if(rd) rd.textContent=dlabels[day]+' '+wlabels[day];
-      }
-    }
-    function project(vpx){ var d=0.998; return (vpx/1000)*d/(1-d); } /* Apple momentum projection, v px/ms */
-    function stopAnim(){ if(anim){ cancelAnimationFrame(anim); anim=null; } }
-    function springTo(t, v0){
-      stopAnim();
-      if(reduce){ s=t; v=0; render(); return; }
-      var k=190, c=2*Math.sqrt(k), pos=s, vel=(v0||0)*1000, last=performance.now();
-      function step(now){
-        var dt=Math.min(0.032,(now-last)/1000); last=now;
-        var a=-k*(pos-t)-c*vel; vel+=a*dt; pos+=vel*dt;
-        s=pos; v=vel/1000; render();
-        if(Math.abs(pos-t)>0.25 || Math.abs(vel)>6){ anim=requestAnimationFrame(step); }
-        else { anim=null; s=t; v=0; render(); if(navigator.vibrate){ try{navigator.vibrate(6)}catch(err){} } }
-      }
-      anim=requestAnimationFrame(step);
-    }
-    function onDown(e){
-      if(e.button!==undefined && e.button!==0) return;
-      stopAnim(); dragging=true;
-      try{ ruler.setPointerCapture(e.pointerId); }catch(err){}
-      ruler.classList.add('grabbing'); live.classList.add('on');
-      var rh=$('#rHint'); if(rh) rh.classList.add('hide');
-      startX=e.clientX; startS=s; lastX=e.clientX; lastT=performance.now(); vel=0;
-    }
-    function onMove(e){
-      if(!dragging) return;
-      var dx=e.clientX-startX;
-      var raw=startS - dx;
-      if(raw<0) raw = -Math.min(56, -raw*0.35);
-      else if(raw>TOTAL_PX) raw = TOTAL_PX + Math.min(56,(raw-TOTAL_PX)*0.35);
-      s=raw;
-      var now=performance.now();
-      if(now-lastT>0){ vel=-(e.clientX-lastX)/(now-lastT); lastX=e.clientX; lastT=now; }
-      render();
-    }
-    function onUp(){
-      if(!dragging) return; dragging=false;
-      ruler.classList.remove('grabbing'); live.classList.remove('on');
-      if(!reduce){
-        var projected=s+project(vel);
-        projected=Math.max(0,Math.min(TOTAL_PX,projected));
-        var idx=clampIdx(projected);
-        setActive(idx);
-        springTo(EVENTS[idx].px, vel);
-      }else{
-        var i2=clampIdx(s); setActive(i2); s=EVENTS[i2].px; render();
-      }
-    }
-    function goTo(i){
-      i=Math.max(0,Math.min(N-1,i));
-      setActive(i); springTo(EVENTS[i].px,0);
-    }
-    ruler.addEventListener('pointerdown',onDown);
-    ruler.addEventListener('pointermove',onMove);
-    ruler.addEventListener('pointerup',onUp);
-    ruler.addEventListener('pointercancel',onUp);
-    ruler.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-        e.preventDefault(); goTo(active+(e.key==='ArrowLeft'?-1:1));
-      }
-    });
-    $$('.evdot').forEach(function(b){
-      b.addEventListener('click',function(ev){ ev.stopPropagation(); goTo(+b.dataset.ev); });
-    });
-    if(openBtn) openBtn.addEventListener('click',function(){ var e=EVENTS[active]; if(e) openSheet(e.n); });
-    window.addEventListener('resize',function(){ PAD=ruler.clientWidth/2; render(); });
-    setActive(0); render();
+    num.textContent=n; unit.textContent=u; title.textContent=t; sub.textContent=s;
+    ring.style.strokeDashoffset=(C*(1-frac)).toFixed(1);
   })();
 
   /* ---------- Tab 切换 ---------- */
@@ -1291,7 +1122,7 @@ def build():
 }
 """
     sw = """/* 北海道 · 2026 冬 — offline-first service worker */
-const CACHE = 'trip-dec2026-v8';
+const CACHE = 'trip-dec2026-v9';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './assets/img/hero_app.jpg',
@@ -1334,7 +1165,6 @@ self.addEventListener('fetch', function(event){
 });
 """
 
-    js = js.replace("__EVENTS_JSON__", ev_json).replace("__TOTAL_PX__", "%.1f" % TOTAL_PX)
     html_doc = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -1372,25 +1202,14 @@ self.addEventListener('fetch', function(event){
       </div>
     </header>
 
-    <div class="instr card glass" id="instr">
-      <div class="ihead">
-        <span class="cdline"><span id="cdPre">距出发</span> <b id="cdNum">--</b> <span id="cdUnit">天</span></span>
-        <span class="livetime" id="liveTime">12/25 11:30</span>
-        <span class="range">12.25 – 12.29</span>
+    <div class="countdown card">
+      <div class="ringwrap">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
+        <div class="ring-num"><b id="cdNum">--</b><span id="cdUnit">天</span></div>
       </div>
-      <div class="ruler" id="ruler" tabindex="0" role="slider" aria-label="五日行程时间刻度尺" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
-        <div class="rtrack" id="rtrack">
-          <span class="base" style="width:{TOTAL_PX:.1f}px"></span>
-          {ticks_html}
-          {evdots_html}
-        </div>
-        <div class="playhead" aria-hidden="true"></div>
-        <span class="rday" id="rDay">12/25 周五</span>
-        <span class="rhint" id="rHint">← 拖动 →</span>
-      </div>
-      <div class="readout" id="readout">{evcards_html}</div>
-      <div class="iactions">
-        <button class="ibtn primary" type="button" id="openDayBtn">打开 DAY 01 详情</button>
+      <div class="cd-info">
+        <div class="cd-title" id="cdTitle">距出发</div>
+        <div class="cd-sub" id="cdSub">2026年12月25日 · 羽田 11:30 起飞</div>
       </div>
     </div>
 
@@ -1398,7 +1217,7 @@ self.addEventListener('fetch', function(event){
       <div class="sechead"><h2>行程</h2><span class="cap">5 DAYS</span></div>
       <div class="card daylist">{dayrows}</div>
     </section>
-    <div class="footnote">左右拖动刻度尺：松手会惯性滑到最近的时间点；点「打开详情」看整天行程、地图与链接，勾选保存在本机。</div>
+    <div class="footnote">点任意一天打开详情；蓝字地名可点开谷歌地图；时间轴勾选保存在本机。</div>
   </section>
 
   <!-- TAB 2 · 预订 -->
