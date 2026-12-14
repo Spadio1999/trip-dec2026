@@ -1,99 +1,356 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fbfaf7">
-<title>总览 · 爸妈北海道 12/25–12/29</title>
-<link rel="stylesheet" href="assets/style.css?v=20261209d">
+<meta name="theme-color" content="#15324e">
+<title>和爸妈的北海道 5 天 4 晚 · 2026.12.25–12.29</title>
+<meta name="description" content="2026年12月25–29日 和爸妈的北海道行程：札幌 3 晚 + 支笏湖丸駒温泉 1 晚。已订住宿与航班、每天时间轴、交通速查、待确认清单。">
+<style>
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#16202c; --muted:#5c6878; --line:#dfe4eb;
+  --navy:#15324e; --navySoft:#e7eef5; --amber:#9a4a0f; --amberSoft:#fff3e2; --amberLine:#f0cf9f;
+  --ok:#0d655d; --okSoft:#e6f2f0; --done:#9aa5b1;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Songti SC","Noto Serif CJK JP",serif;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans JP","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto}
+a{color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(21,50,78,.25)}
+.hero{position:relative;height:min(46vh,340px);min-height:240px;overflow:hidden;background:var(--navy)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,36,.15) 0%,rgba(10,22,36,.25) 45%,rgba(10,22,36,.86) 100%)}
+.hero .txt{position:absolute;left:18px;right:18px;bottom:16px;color:#fff}
+.hero .eye{font-size:11.5px;letter-spacing:.18em;opacity:.85;font-weight:600}
+.hero h1{font-family:var(--serif);font-size:30px;line-height:1.25;margin:6px 0 4px;font-weight:700;letter-spacing:.02em}
+.hero .sub{font-size:14.5px;opacity:.92}
+.hero .stamp{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.92);color:var(--navy);
+  font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 14px 4px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;display:flex;gap:10px;align-items:baseline}
+.fact .k{font-size:12.5px;color:var(--muted);width:64px;flex:none;font-weight:600}
+.fact .v{font-size:15px;line-height:1.5}
+.fact .v b{font-weight:700}
+/* 日期导航 */
+.daynav{position:sticky;top:0;z-index:30;background:rgba(238,241,245,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:8px 12px calc(8px);padding-top:calc(8px + env(safe-area-inset-top));}
+.daynav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.daynav .row::-webkit-scrollbar{display:none}
+.dtab{flex:1 0 auto;min-width:60px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:12px;padding:7px 8px 6px;text-align:center;font:inherit;line-height:1.2;cursor:pointer;position:relative}
+.dtab .d{display:block;font-weight:700;font-size:15.5px;font-variant-numeric:tabular-nums}
+.dtab .w{display:block;font-size:11px;color:var(--muted)}
+.dtab .dot{position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:#c2571a}
+.dtab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.dtab.on .w{color:rgba(255,255,255,.75)}
+.dtab.hide,.panel.hide{display:none}
+/* 当天卡片 */
+.panel{padding:12px 14px 0}
+.daycard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(16,32,48,.04)}
+.daycard .pic{position:relative;height:132px;background:#dfe4ea}
+.daycard .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.daycard .pic .cap{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;font-size:10.5px;padding:2px 7px;border-radius:6px}
+.dayhead{display:flex;align-items:flex-end;gap:12px;padding:12px 16px 4px}
+.dayhead .big{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.dayhead .meta{padding-bottom:3px}
+.dayhead .wd{font-size:12.5px;color:var(--muted);font-weight:600}
+.dayhead .ti{font-size:19px;font-weight:700;line-height:1.3}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;padding:2px 16px 10px}
+.chip{font-size:12px;background:var(--navySoft);color:var(--navy);padding:3px 9px;border-radius:999px;font-weight:600}
+.chip.amber{background:var(--amberSoft);color:var(--amber);border:1px solid var(--amberLine)}
+.keybox{margin:0 16px 10px;background:var(--navySoft);border-left:4px solid var(--navy);border-radius:8px;
+  padding:9px 12px;font-size:15.5px;font-weight:700;color:var(--navy);line-height:1.45}
+.keybox .lab{display:block;font-size:11px;letter-spacing:.08em;font-weight:600;opacity:.7;margin-bottom:1px}
+/* 时间轴 */
+.tl{list-style:none;margin:0;padding:4px 16px 6px}
+.tl li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;position:relative}
+.tl li:first-child{border-top:0}
+.tl .tm{flex:none;width:52px;font-weight:700;font-size:15.5px;color:var(--navy);font-variant-numeric:tabular-nums;padding-top:1px}
+.tl .bd{flex:1;min-width:0}
+.tl .t1{font-size:16px;font-weight:600;line-height:1.45}
+.tl .t2{font-size:13px;color:var(--muted);line-height:1.5;margin-top:1px}
+.tl li.done .t1,.tl li.done .tm{color:var(--done);text-decoration:line-through}
+.tl li.done .t1::after{content:" ✓";color:var(--ok);text-decoration:none;font-weight:700}
+.pend{margin:0 16px 10px;background:var(--amberSoft);border:1px solid var(--amberLine);border-radius:10px;padding:9px 12px}
+.pend .h{font-size:12.5px;font-weight:700;color:var(--amber);letter-spacing:.04em;margin-bottom:3px}
+.pend ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:#5c3410}
+details.more{margin:0 16px 8px}
+details.more summary{font-size:13.5px;color:var(--navy);font-weight:600;padding:8px 0;cursor:pointer;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"▸ ";color:var(--muted)}
+details.more[open] summary::before{content:"▾ "}
+details.more ul{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.6;color:#3a4553}
+.taxi{margin:0 16px 10px;border:1.5px dashed var(--navy);border-radius:10px;padding:8px 12px;text-align:center}
+.taxi .l{font-size:11.5px;color:var(--muted)}
+.taxi .jp{font-size:16.5px;font-weight:700;letter-spacing:.02em}
+.maprow{display:flex;flex-wrap:wrap;gap:6px;padding:2px 16px 10px}
+.mbtn{display:inline-flex;align-items:center;gap:4px;background:#f4f6f9;border:1px solid var(--line);border-radius:999px;
+  padding:6px 11px;font-size:13px;color:var(--ink);border-bottom:1px solid var(--line)}
+.daylinks{margin:0 16px 8px;padding:0}
+.daylinks .grid{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:4px}
+.daylinks a{font-size:14px;padding:7px 2px;display:block;border-bottom:1px solid var(--line);color:var(--navy)}
+.daylinks a:last-child{border-bottom:0}
+.pager{display:flex;gap:8px;padding:4px 16px 14px;border-top:1px solid var(--line);margin-top:2px;padding-top:10px}
+.pager button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#f7f9fb;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.pager button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.pager button:disabled{opacity:.35}
+.note{font-size:12px;color:var(--muted);padding:8px 16px 12px}
+/* 下方区段 */
+.sec{padding:18px 14px 0}
+.sec h2{font-family:var(--serif);font-size:20px;margin:0 0 10px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.sec h2 .num{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.block h3{font-size:15px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.block h3 .price{font-size:15px;font-weight:700;white-space:nowrap}
+.bsub{font-size:13px;color:var(--muted);line-height:1.55}
+.metaGrid{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13.5px;margin-top:7px}
+.metaGrid dt{color:var(--muted)}
+.metaGrid dd{margin:0}
+.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--okSoft);color:var(--ok);white-space:nowrap}
+.badge.amber{background:var(--amberSoft);color:var(--amber)}
+.flight{display:flex;align-items:center;gap:10px;font-size:14px;flex-wrap:wrap}
+.flight .no{font-weight:800;font-size:16px;color:var(--navy);font-variant-numeric:tabular-nums}
+.flight .ar{color:var(--muted)}
+.pendlist{background:var(--card);border:1px solid var(--amberLine);border-radius:16px;padding:4px 14px}
+.pendlist ol{margin:0;padding:10px 0 10px 22px}
+.pendlist li{font-size:14.5px;line-height:1.55;padding:5px 0;border-bottom:1px solid #f3e6d3}
+.pendlist li:last-child{border-bottom:0}
+.pendlist li b{color:#7a380b}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#f7f9fb}
+td.num{font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.swipe{font-size:11.5px;color:var(--muted);margin:6px 2px 0}
+.lgroups details{border-bottom:1px solid var(--line)}
+.lgroups details:last-child{border-bottom:0}
+.lgroups summary{font-size:15px;font-weight:700;padding:12px 14px 12px 32px;cursor:pointer;position:relative;list-style:none}
+.lgroups summary::-webkit-details-marker{display:none}
+.lgroups summary::before{content:"+";position:absolute;left:13px;top:11px;color:var(--muted);font-weight:400}
+.lgroups details[open] summary::before{content:"–"}
+.lgroups .items{padding:0 14px 10px}
+.lgroups a,.lgroups .tel{display:flex;align-items:center;gap:8px;font-size:14.5px;padding:8px 0;border-bottom:1px solid var(--line)}
+.lgroups a:last-child,.lgroups .tel:last-child{border-bottom:0}
+.lgroups a{border-bottom:1px solid var(--line)}
+footer{font-size:11.5px;color:var(--muted);line-height:1.7;padding:20px 18px 10px;text-align:center}
+footer .src{opacity:.85}
+@media (min-width:600px){
+  body{font-size:17px}
+  .hero h1{font-size:36px}
+  .daynav .row{justify-content:center}
+}
+</style>
 </head>
-<body class="" data-day="">
-<div class="bar"><div class="ttl">总览</div><div class="sub">5 天 4 晚</div></div>
-<div class="wrap ">
-<section class="hero">
-  <img src="assets/img/hero_shikotsu.jpg" alt="支笏湖的冬天">
-  <div class="in">
-    <div class="eb">爸妈日本行 · 北海道</div>
-    <h1>12月25日 – 12月29日</h1>
-    <p>札幌 3 晚 ＋ 支笏湖温泉 1 晚 · 三人</p>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img src="assets/img/hero_shikotsu.jpg" alt="支笏湖冬景" width="1200" height="800">
+  <div class="shade"></div>
+  <div class="stamp">住宿已订 ✓</div>
+  <div class="txt">
+    <div class="eye">2026 WINTER · HOKKAIDO</div>
+    <h1>和爸妈的北海道<br>5 天 4 晚</h1>
+    <div class="sub">12.25 周五 — 12.29 周二 · 札幌 3 晚 + 支笏湖温泉 1 晚 · 3 人</div>
+  </div>
+</header>
+<div class="facts">
+  <div class="fact"><span class="k">去程</span><span class="v"><b>JL513</b>　12/25 羽田 11:30 → 新千歳 13:10</span></div>
+  <div class="fact"><span class="k">回程</span><span class="v"><b>JL518</b>　12/29 新千歳 17:10 → 羽田 19:00</span></div>
+  <div class="fact"><span class="k">住宿</span><span class="v">Airbnb 札幌市中央区 3 晚（已付）＋ 丸駒温泉旅館 1 晚（現地決済）</span></div>
+</div>
+
+
+<nav class="daynav" aria-label="日期切换">
+  <div class="row"><button class="dtab on" data-d="1" type="button"><span class="d">12/25</span><span class="w">周五</span><span class="dot"></span></button><button class="dtab" data-d="2" type="button"><span class="d">12/26</span><span class="w">周六</span></button><button class="dtab" data-d="3" type="button"><span class="d">12/27</span><span class="w">周日</span></button><button class="dtab" data-d="4" type="button"><span class="d">12/28</span><span class="w">周一</span><span class="dot"></span></button><button class="dtab" data-d="5" type="button"><span class="d">12/29</span><span class="w">周二</span><span class="dot"></span></button></div>
+</nav>
+
+
+<section class="panel" id="day-1">
+  <article class="daycard">
+    <div class="pic"><img src="assets/img/d1_station.jpg" alt="雪中的札幌站（资料图）" loading="lazy" decoding="async" width="900" height="600"><span class="cap">雪中的札幌站（资料图）</span></div>
+    <div class="dayhead">
+      <div class="big">12/25</div>
+      <div class="meta"><div class="wd">周五 · DAY 1/5</div><div class="ti">到札幌</div></div>
+    </div>
+    <div class="tagline"><span class="chip">落地日，不赶</span><span class="chip amber">有 2 项待确认</span></div>
+    <div class="keybox"><span class="lab">今天的关键</span>13:10 落地新千歳 · JL513 11:30 羽田起飞</div>
+    <ul class="tl"><li data-k="d1-0"><div class="tm">11:30</div><div class="bd"><div class="t1">羽田机场起飞 <b>JL513</b></div><div class="t2">从羽田 T1 出发，A350</div></div></li><li data-k="d1-1"><div class="tm">13:10</div><div class="bd"><div class="t1">到新千歳机场 → 取行李</div><div class="t2">国际转国内的话，先在到达口会合</div></div></li><li data-k="d1-2"><div class="tm">14:00</div><div class="bd"><div class="t1">JR「快速エアポート」→ 札幌站</div><div class="t2">约 40 分钟 / 1,230 日元／人 / 每 12–15 分一班，不用买指定席</div></div></li><li data-k="d1-3"><div class="tm">15:00</div><div class="bd"><div class="t1">到 Airbnb、放行李</div><div class="t2">地址・入住方式・退房时间还没确认 → 看 Airbnb App</div></div></li><li data-k="d1-4"><div class="tm">18:30</div><div class="bd"><div class="t1">晚饭：大通・すすきの 一带</div><div class="t2">想看灯饰就在大通公园走一圈</div></div></li></ul>
+    <div class="pend"><div class="h">⚠ 待确认（还没定的事实，别当已定）</div><ul><li>Airbnb 地址・入住方式・退房时间未知（从 Airbnb App 取）</li><li>12/25 羽田国际转国内时间够不够</li></ul></div>
+    <details class="more"><summary>这天要注意（2 条）</summary><ul><li>夜里零下 5 度上下，室外别久站</li><li>第一晚不排景点，先把超市、地铁口认清</li></ul></details>
+    
+    <div class="maprow"><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=42.786787%2C141.682960" target="_blank" rel="noopener">📍 新千歳机场</a><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=43.068656%2C141.350787" target="_blank" rel="noopener">📍 札幌站</a><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">📍 大通公园</a></div>
+    <details class="more daylinks"><summary>这一天的链接（地图・路线・官网）</summary><div class="grid"><a href="https://www.google.com/maps/search/?api=1&amp;query=42.786787%2C141.682960" target="_blank" rel="noopener">📍 <span>新千歳空港 地图</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.068656%2C141.350787" target="_blank" rel="noopener">📍 <span>札幌駅 地图</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF&amp;destination=%E6%9C%AD%E5%B9%8C%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">🚉 <span>空港 → 札幌駅 路线</span></a><a href="https://www.hokkaido-airports.com/ja/new-chitose/" target="_blank" rel="noopener">🌐 <span>新千歳空港 官网</span></a><a href="https://www.jrhokkaido.co.jp/" target="_blank" rel="noopener">🌐 <span>JR 北海道</span></a></div></details>
+    <div class="note">点时间轴可打勾，记录存在本机；明天去小樽，只带随身包</div>
+    <div class="pager"><button type="button" disabled>← 前一天</button><button type="button" class="primary" data-go="2">后一天 →</button></div>
+  </article>
+</section>
+<section class="panel hide" id="day-2">
+  <article class="daycard">
+    <div class="pic"><img src="assets/img/d2_otaru.jpg" alt="小樽運河（资料图）" loading="lazy" decoding="async" width="900" height="600"><span class="cap">小樽運河（资料图）</span></div>
+    <div class="dayhead">
+      <div class="big">12/26</div>
+      <div class="meta"><div class="wd">周六 · DAY 2/5</div><div class="ti">小樽当天往返</div></div>
+    </div>
+    <div class="tagline"><span class="chip">住札幌，不搬行李</span></div>
+    <div class="keybox"><span class="lab">今天的关键</span>09:30 出发，海边坐右侧</div>
+    <ul class="tl"><li data-k="d2-0"><div class="tm">09:30</div><div class="bd"><div class="t1">札幌站 → 小樽站，JR 快速列车</div><div class="t2">32–40 分钟 / 800 日元／人 / 坐右边靠海</div></div></li><li data-k="d2-1"><div class="tm">10:20</div><div class="bd"><div class="t1">小樽运河（走 10 分钟）→ 堺町通</div><div class="t2">沿运河慢慢走，风大就进店</div></div></li><li data-k="d2-2"><div class="tm">12:30</div><div class="bd"><div class="t1">午饭：寿司屋通り 或 堺町的海鲜丼</div><div class="t2">人多的话往运河方向退一条街</div></div></li><li data-k="d2-3"><div class="tm">14:00</div><div class="bd"><div class="t1">堺町通：玻璃店、LeTAO、音乐盒堂</div><div class="t2">全在室内，暖和</div></div></li><li data-k="d2-4"><div class="tm">16:30</div><div class="bd"><div class="t1">回札幌，晚饭在すすきの</div><div class="t2">晚上回程车少，回站前先看时刻表</div></div></li></ul>
+    
+    <details class="more"><summary>这天要注意（2 条）</summary><ul><li>箱子留在民宿，只带随身包</li><li>小樽比札幌冷、风大，帽子和手套别忘</li></ul></details>
+    
+    <div class="maprow"><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=43.202023%2C141.000601" target="_blank" rel="noopener">📍 小樽運河</a><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%20%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A" target="_blank" rel="noopener">📍 堺町通り</a><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=43.197344%2C140.994151" target="_blank" rel="noopener">📍 小樽駅</a></div>
+    <details class="more daylinks"><summary>这一天的链接（地图・路线・官网）</summary><div class="grid"><a href="https://www.google.com/maps/search/?api=1&amp;query=43.197344%2C140.994151" target="_blank" rel="noopener">📍 <span>小樽駅 地图</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.202023%2C141.000601" target="_blank" rel="noopener">📍 <span>小樽運河 地图</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.194351%2C141.006072" target="_blank" rel="noopener">📍 <span>堺町通り 地图</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%9C%AD%E5%B9%8C%E9%A7%85&amp;destination=%E5%B0%8F%E6%A8%BD%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">🚉 <span>札幌駅 → 小樽駅 路线</span></a><a href="https://otaru.gr.jp/" target="_blank" rel="noopener">🌐 <span>小樽観光協会</span></a><a href="https://www.letao.jp/" target="_blank" rel="noopener">🌐 <span>LeTAO 官网</span></a><a href="https://kitaichiglass.co.jp/" target="_blank" rel="noopener">🌐 <span>北一硝子</span></a><a href="https://www.otaru-orgel.jp/" target="_blank" rel="noopener">🌐 <span>小樽オルゴール堂</span></a></div></details>
+    <div class="note">点时间轴可打勾，记录存在本机；明天札幌市内，可以晚点出门</div>
+    <div class="pager"><button type="button" data-go="1">← 前一天</button><button type="button" class="primary" data-go="3">后一天 →</button></div>
+  </article>
+</section>
+<section class="panel hide" id="day-3">
+  <article class="daycard">
+    <div class="pic"><img src="assets/img/d3_clock.jpg" alt="札幌市時計台" loading="lazy" decoding="async" width="900" height="600"><span class="cap">札幌市時計台</span></div>
+    <div class="dayhead">
+      <div class="big">12/27</div>
+      <div class="meta"><div class="wd">周日 · DAY 3/5</div><div class="ti">札幌市内慢慢逛</div></div>
+    </div>
+    <div class="tagline"><span class="chip">缓冲日</span></div>
+    <div class="keybox"><span class="lab">今天的关键</span>08:30 二条市場早饭</div>
+    <ul class="tl"><li data-k="d3-0"><div class="tm">08:30</div><div class="bd"><div class="t1">二条市場 吃早饭</div><div class="t2">海鲜丼、烤鱼；从民宿走过去不远</div></div></li><li data-k="d3-1"><div class="tm">10:00</div><div class="bd"><div class="t1">大通公园、札幌市時計台 拍照</div><div class="t2">室外 20 分钟就够</div></div></li><li data-k="d3-2"><div class="tm">11:30</div><div class="bd"><div class="t1">大丸・PARCO・狸小路</div><div class="t2">全程室内／地下街，不冷</div></div></li><li data-k="d3-3"><div class="tm">14:00</div><div class="bd"><div class="t1">可选：白い恋人パーク</div><div class="t2">室内参观＋点心体验，地铁＋巴士 25 分钟</div></div></li><li data-k="d3-4"><div class="tm">18:00</div><div class="bd"><div class="t1">晚饭：汤咖喱 或 成吉思汗</div><div class="t2">回民宿收行李，明天要搬一次家</div></div></li></ul>
+    
+    <details class="more"><summary>这天要注意（2 条）</summary><ul><li>这天故意留松，累了就回民宿歇着</li><li>明天要带着箱子坐车，今晚把行李整理好</li></ul></details>
+    
+    <div class="maprow"><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%8C%E6%9D%A1%E5%B8%82%E5%A0%B4%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">📍 二条市場</a><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=43.062554%2C141.353645" target="_blank" rel="noopener">📍 札幌市時計台</a><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=43.088690%2C141.271680" target="_blank" rel="noopener">📍 白い恋人パーク</a></div>
+    <details class="more daylinks"><summary>这一天的链接（地图・路线・官网）</summary><div class="grid"><a href="https://www.google.com/maps/search/?api=1&amp;query=43.058247%2C141.358460" target="_blank" rel="noopener">📍 <span>二条市場 地图</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.062554%2C141.353645" target="_blank" rel="noopener">📍 <span>札幌市時計台 地图</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.059902%2C141.347510" target="_blank" rel="noopener">📍 <span>大通公園 地图</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.088690%2C141.271680" target="_blank" rel="noopener">📍 <span>白い恋人パーク 地图</span></a><a href="https://nijomarket.com/" target="_blank" rel="noopener">🌐 <span>二条市場 官网</span></a><a href="https://sapporoshi-tokeidai.jp/" target="_blank" rel="noopener">🌐 <span>札幌市時計台</span></a><a href="https://odori-park.jp/" target="_blank" rel="noopener">🌐 <span>大通公園</span></a><a href="https://www.shiroikoibitopark.jp/" target="_blank" rel="noopener">🌐 <span>白い恋人パーク</span></a></div></details>
+    <div class="note">点时间轴可打勾，记录存在本机；明天换住处，10:00 退房（退房时间待确认）</div>
+    <div class="pager"><button type="button" data-go="2">← 前一天</button><button type="button" class="primary" data-go="4">后一天 →</button></div>
+  </article>
+</section>
+<section class="panel hide" id="day-4">
+  <article class="daycard">
+    <div class="pic"><img src="assets/img/d4_onsen.jpg" alt="露天風呂（资料图）" loading="lazy" decoding="async" width="900" height="600"><span class="cap">露天風呂（资料图）</span></div>
+    <div class="dayhead">
+      <div class="big">12/28</div>
+      <div class="meta"><div class="wd">周一 · DAY 4/5</div><div class="ti">去支笏湖温泉</div></div>
+    </div>
+    <div class="tagline"><span class="chip">唯一换住处</span><span class="chip amber">有 2 项待确认</span></div>
+    <div class="keybox"><span class="lab">今天的关键</span>14:43 那班巴士，只有它接得上 15:27 的旅馆送迎</div>
+    <ul class="tl"><li data-k="d4-0"><div class="tm">10:00</div><div class="bd"><div class="t1">退民宿，行李带上</div><div class="t2">二条市場早饭，再逛大通・狸小路</div></div></li><li data-k="d4-1"><div class="tm">13:00</div><div class="bd"><div class="t1">札幌站 → 千歳站，JR 快速列车</div><div class="t2">约 31 分钟 / 1,040 日元／人</div></div></li><li data-k="d4-2"><div class="tm">14:43</div><div class="bd"><div class="t1">千歳站前 3 号站台 → 支笏湖（巴士）</div><div class="t2">44 分钟 / 1,140 日元／人 ★ 只有这一班能接上旅馆的车</div></div></li><li data-k="d4-3"><div class="tm">15:27</div><div class="bd"><div class="t1">支笏湖站 → 丸駒温泉 免费送迎</div><div class="t2">20 分钟，免费 ／ <b>要 WEB 事前预约（还没约）</b></div></div></li><li data-k="d4-4"><div class="tm">15:50</div><div class="bd"><div class="t1">到旅馆办入住 → 泡温泉</div><div class="t2">15:00 入・10:00 出 ／ 男 2・女 1 ／ 湖側和室・朝夕食付 ／ 禁煙未写明</div></div></li></ul>
+    <div class="pend"><div class="h">⚠ 待确认（还没定的事实，别当已定）</div><ul><li>丸駒送迎 WEB 事前预约未做（12/28 15:27 ・ 回程约 12/29 10:00）</li><li>丸駒「湖側和室」禁煙未写明 → 电话确认 0123-25-2341</li></ul></div>
+    <details class="more"><summary>这天要注意（3 条）</summary><ul><li>巴士一天只有 4 班（千歳駅前 8:38 / 11:48 / 14:43 / 16:45），接送车只有 15:27／17:30，时间别改</li><li>行李要带上 JR 和巴士：一个箱子＋背包最省事</li><li>去程 15:27 和回程约 10:00 的送迎都要 WEB 事前预约，现在还没约</li></ul></details>
+    <div class="taxi"><div class="l">给出租车司机看</div><div class="jp">北海道千歳市支笏湖幌美内７番地</div></div>
+    <div class="maprow"><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=42.828257%2C141.651856" target="_blank" rel="noopener">📍 千歳駅</a><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%94%AF%E7%AC%8F%E6%B9%96%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">📍 支笏湖バスターミナル</a><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B8%E9%A7%92%E6%B8%A9%E6%B3%89%E6%97%85%E9%A4%A8" target="_blank" rel="noopener">📍 丸駒温泉</a></div>
+    <details class="more daylinks"><summary>这一天的链接（地图・路线・官网）</summary><div class="grid"><a href="https://www.google.com/maps/search/?api=1&amp;query=42.828257%2C141.651856" target="_blank" rel="noopener">📍 <span>千歳駅 地图</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">📍 <span>支笏湖バスターミナル 地图</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B8%E9%A7%92%E6%B8%A9%E6%B3%89%E6%97%85%E9%A4%A8%20%E5%8D%83%E6%AD%B3%E5%B8%82" target="_blank" rel="noopener">📍 <span>丸駒温泉 地图</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%9C%AD%E5%B9%8C%E9%A7%85&amp;destination=%E5%8D%83%E6%AD%B3%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">🚉 <span>札幌駅 → 千歳駅 路线</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%8D%83%E6%AD%B3%E9%A7%85&amp;destination=%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;travelmode=transit" target="_blank" rel="noopener">🚌 <span>千歳駅 → 支笏湖 路线</span></a><a href="https://www.chuo-bus.co.jp/city_route/pdf/chitose.pdf" target="_blank" rel="noopener">🕘 <span>中央バス 时刻表（PDF）</span></a><a href="https://inquiry2.talkappi.com/inquiry/input?id=93fb704f932f99b3&amp;member_id=ffbcf4c4-0e92-c303-5cc7-6efac4ece858&amp;facility_cd=marukoma-hp&amp;lang_cd=ja&amp;channel=wb&amp;line_id=" target="_blank" rel="noopener">🚐 <span>丸駒 接送车 预约</span></a><a href="https://www.marukoma.co.jp/" target="_blank" rel="noopener">🌐 <span>丸駒温泉 官网</span></a></div></details>
+    <div class="note">点时间轴可打勾，记录存在本机；明天 17:10 的飞机，早上不赶</div>
+    <div class="pager"><button type="button" data-go="3">← 前一天</button><button type="button" class="primary" data-go="5">后一天 →</button></div>
+  </article>
+</section>
+<section class="panel hide" id="day-5">
+  <article class="daycard">
+    <div class="pic"><img src="assets/img/d5_jal.jpg" alt="新千歳空港的 JAL A350（资料图）" loading="lazy" decoding="async" width="900" height="600"><span class="cap">新千歳空港的 JAL A350（资料图）</span></div>
+    <div class="dayhead">
+      <div class="big">12/29</div>
+      <div class="meta"><div class="wd">周二 · DAY 5/5</div><div class="ti">温泉早晨 → 回东京</div></div>
+    </div>
+    <div class="tagline"><span class="chip">17:10 起飞，不赶</span><span class="chip amber">有 2 项待确认</span></div>
+    <div class="keybox"><span class="lab">今天的关键</span>12:50 从支笏湖出发 → 13:39 空港 → JL518 17:10</div>
+    <ul class="tl"><li data-k="d5-0"><div class="tm">06:30</div><div class="bd"><div class="t1">泡早汤</div><div class="t2">露天风吕和湖水一样高，天没亮时湖面起雾</div></div></li><li data-k="d5-1"><div class="tm">07:30</div><div class="bd"><div class="t1">早饭</div><div class="t2">朝夕食付已含</div></div></li><li data-k="d5-2"><div class="tm">09:30</div><div class="bd"><div class="t1">结账</div><div class="t2">92,850 円 現地決済＋宿泊税（预约号 9661）</div></div></li><li data-k="d5-3"><div class="tm">10:00</div><div class="bd"><div class="t1">旅馆送迎车 → 支笏湖巴士站</div><div class="t2">回程约 10:00 ・ 要 WEB 事前预约（待确认）</div></div></li><li data-k="d5-4"><div class="tm">10:20</div><div class="bd"><div class="t1">温泉街午饭、湖边走走</div><div class="t2">冷就进游客中心（免费，室内）</div></div></li><li data-k="d5-5"><div class="tm">12:50</div><div class="bd"><div class="t1">巴士 → 新千歳机场 13:39 到</div><div class="t2">约 49 分钟 / 1,260 日元／人</div></div></li><li data-k="d5-6"><div class="tm">17:10</div><div class="bd"><div class="t1">JL518 起飞 → 19:00 到羽田</div><div class="t2">办好手续还能逛 3 小时，土产慢慢买</div></div></li></ul>
+    <div class="pend"><div class="h">⚠ 待确认（还没定的事实，别当已定）</div><ul><li>回程 10:00 送迎要事前预约（待确认）</li><li>12/29 19:00 到羽田后回中国怎么接（未定）</li></ul></div>
+    <details class="more"><summary>这天要注意（2 条）</summary><ul><li>雪天车会晚点，不过仍留 3.5 小时</li><li>土产别留到最后一刻买</li></ul></details>
+    
+    <div class="maprow"><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener">📍 支笏湖温泉</a><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=42.786787%2C141.682960" target="_blank" rel="noopener">📍 新千歳空港</a></div>
+    <details class="more daylinks"><summary>这一天的链接（地图・路线・官网）</summary><div class="grid"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener">📍 <span>支笏湖温泉 地图</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=42.786787%2C141.682960" target="_blank" rel="noopener">📍 <span>新千歳空港 地图</span></a><a href="https://www.shikotsuko.com/" target="_blank" rel="noopener">🌐 <span>支笏湖观光官网</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;destination=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">🚌 <span>支笏湖 → 空港 路线</span></a><a href="https://www.chuo-bus.co.jp/city_route/pdf/chitose.pdf" target="_blank" rel="noopener">🕘 <span>中央バス 时刻表（PDF）</span></a><a href="https://www.jal.co.jp/" target="_blank" rel="noopener">✈️ <span>JAL 官网（查航班）</span></a><a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=016000" target="_blank" rel="noopener">🌤 <span>北海道 天气</span></a></div></details>
+    <div class="note">点时间轴可打勾，记录存在本机；回东京，19:00 落地</div>
+    <div class="pager"><button type="button" data-go="4">← 前一天</button><button type="button" disabled>后一天 →</button></div>
+  </article>
+</section>
+
+<section class="sec" id="stay">
+  <h2>已订好的 <span class="num">BOOKED</span></h2>
+  <div class="block">
+    <h3><span>① Airbnb 札幌市中央区 <span class="badge">已付</span></span><span class="price">149,230 円</span></h3>
+    <div class="bsub">12/25 – 12/28 ・ 3 晚 ・ 3 人 ・ 12/9 三菱UFJ-JCB デビット 海外利用分</div>
+    <dl class="metaGrid">
+      <dt>状态</dt><dd><span class="badge amber">地址・入住方式・退房时间待确认</span></dd>
+      <dt>入口</dt><dd><a href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank" rel="noopener">Airbnb App「我的行程」</a></dd>
+    </dl>
+  </div>
+  <div class="block">
+    <h3><span>② 湖畔の宿 支笏湖 丸駒温泉旅館 <span class="badge amber">現地決済</span></span><span class="price">92,850 円</span></h3>
+    <div class="bsub">12/28 – 12/29 ・ 1 晚 ・ 男 2・女 1 ・ 湖側和室・朝夕食付 ・ 予約番号 <b>9661</b></div>
+    <dl class="metaGrid">
+      <dt>入住／退房</dt><dd>15:00 入 ・ 10:00 出</dd>
+      <dt>付款</dt><dd>現地決済 ＋ 宿泊税</dd>
+      <dt>禁煙</dt><dd><span class="badge amber">未写明 → 电话确认</span></dd>
+      <dt>前台</dt><dd><a href="tel:0123252341">0123-25-2341</a> ／ <a href="https://www.marukoma.co.jp/" target="_blank" rel="noopener">官网</a> ／ <a href="https://inquiry2.talkappi.com/inquiry/input?id=93fb704f932f99b3&amp;member_id=ffbcf4c4-0e92-c303-5cc7-6efac4ece858&amp;facility_cd=marukoma-hp&amp;lang_cd=ja&amp;channel=wb&amp;line_id=" target="_blank" rel="noopener">送迎 WEB 预约</a></dd>
+    </dl>
+  </div>
+  <div class="block">
+    <h3><span>✈️ 机票（JAL 订单）<span class="badge">已订</span></span><span class="price">7,017 円</span></h3>
+    <div class="flight"><span class="no">JL513</span> 12/25 羽田 11:30 <span class="ar">→</span> 新千歳 13:10</div>
+    <div class="flight" style="margin-top:4px"><span class="no">JL518</span> 12/29 新千歳 17:10 <span class="ar">→</span> 羽田 19:00</div>
+    <div class="bsub" style="margin-top:6px">没有确认邮件在邮箱里（8 个账号都查过）；以 JAL 订单为准</div>
+  </div>
+  <div class="block">
+    <h3><span>💰 住宿合计</span><span class="price">242,080 円</span></h3>
+    <div class="bsub">149,230（已付）＋ 92,850（現地決済＋宿泊税）</div>
   </div>
 </section>
 
-<div class="ok">点日期看每天；勾掉做过的事会自动记住。</div>
+<section class="sec" id="todo">
+  <h2>待确认 <span class="num">5 项 · OPEN</span></h2>
+  <div class="pendlist"><ol><li><b>丸駒送迎 WEB 事前预约</b>：12/28 15:27 去程 ／ 回程约 10:00 —— 表单已在上方住宿卡，还没提交</li><li><b>丸駒「湖側和室」禁煙</b>未写明 → 打 0123-25-2341 确认</li><li><b>Airbnb 入住信息</b>：地址・入住方式・退房时间都不知道 → Airbnb App 里取</li><li><b>12/25 羽田国际转国内</b>：转机时间够不够，确认一下</li><li><b>12/29 19:00 到羽田后</b>：回中国怎么接（未定）</li></ol></div>
+</section>
 
-<div class="daylist">
-<a class="daycard" href="day-1.html">
-  <div class="d"><b>12/25</b><span>周五</span></div>
-  <div class="tx"><b>到札幌</b><span><b>13:10</b> 落地新千歳</span></div>
-  <div class="thumb"><img src="assets/img/d1_station.jpg" alt=""></div>
-</a>
-<a class="daycard" href="day-2.html">
-  <div class="d"><b>12/26</b><span>周六</span></div>
-  <div class="tx"><b>小樽当天往返</b><span><b>09:30</b> 出发，海边坐右侧</span></div>
-  <div class="thumb"><img src="assets/img/d2_otaru.jpg" alt=""></div>
-</a>
-<a class="daycard" href="day-3.html">
-  <div class="d"><b>12/27</b><span>周日</span></div>
-  <div class="tx"><b>札幌市内慢慢逛</b><span><b>08:30</b> 二条市場早饭</span></div>
-  <div class="thumb"><img src="assets/img/d3_clock.jpg" alt=""></div>
-</a>
-<a class="daycard" href="day-4.html">
-  <div class="d"><b>12/28</b><span>周一</span></div>
-  <div class="tx"><b>去支笏湖温泉</b><span><b>14:43</b> 那班巴士，别错过</span></div>
-  <div class="thumb"><img src="assets/img/hero_shikotsu.jpg" alt=""></div>
-</a>
-<a class="daycard" href="day-5.html">
-  <div class="d"><b>12/29</b><span>周二</span></div>
-  <div class="tx"><b>温泉早晨 → 回东京</b><span><b>12:50</b> 从温泉出发</span></div>
-  <div class="thumb"><img src="assets/img/d5_jal.jpg" alt=""></div>
-</a>
+<section class="sec" id="transit">
+  <h2>交通速查 <span class="num">MOVE</span></h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>区间</th><th>方式</th><th>时间</th><th>费用</th><th>备注</th></tr></thead>
+    <tbody><tr><td>新千歳空港 → 札幌</td><td>JR 快速エアポート</td><td class=num>约 40 分</td><td class=num>1,230 円／人</td><td>12/25 14:00 ・ 每 12–15 分一班，自由席</td></tr><tr><td>札幌 → 小樽</td><td>JR 快速列车</td><td class=num>32–40 分</td><td class=num>800 円／人</td><td>12/26 09:30 ・ 坐右侧靠海</td></tr><tr><td>札幌 → 千歳</td><td>JR 快速列车</td><td class=num>约 31 分</td><td class=num>1,040 円／人</td><td>12/28 13:00</td></tr><tr><td>千歳駅前 → 支笏湖</td><td>北海道中央バス 3 号站台</td><td class=num>44 分</td><td class=num>1,140 円／人</td><td>12/28 14:43 発 → 15:27 着 ・ 一天 4 班：8:38／11:48／14:43／16:45</td></tr><tr><td>支笏湖 → 丸駒温泉</td><td>旅馆免费送迎</td><td class=num>20 分</td><td class=num>免费</td><td>仅 15:27／17:30 ・ 需 WEB 事前预约（待确认）</td></tr><tr><td>支笏湖 → 新千歳空港</td><td>北海道中央バス</td><td class=num>约 49 分</td><td class=num>1,260 円／人</td><td>12/29 12:50 発 → 13:39 着</td></tr></tbody>
+  </table></div>
+  <div class="swipe">← 表格可左右滑动 →</div>
+</section>
+
+<section class="sec" id="links">
+  <h2>链接总表 <span class="num">LINKS</span></h2>
+  <div class="block lgroups" style="padding:0"><details><summary>住宿（6）</summary><div class="items"><a href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank" rel="noopener">🔒 <span>Airbnb 我的行程（需登录）</span></a><a href="https://www.airbnb.jp/help/article/2867" target="_blank" rel="noopener">📄 <span>Airbnb 取消政策说明</span></a><a href="https://www.marukoma.co.jp/" target="_blank" rel="noopener">♨️ <span>丸駒温泉 官网</span></a><a href="https://inquiry2.talkappi.com/inquiry/input?id=93fb704f932f99b3&amp;member_id=ffbcf4c4-0e92-c303-5cc7-6efac4ece858&amp;facility_cd=marukoma-hp&amp;lang_cd=ja&amp;channel=wb&amp;line_id=" target="_blank" rel="noopener">🚐 <span>丸駒 接送车 预约表单</span></a><a href="https://www.marukoma.co.jp/access/" target="_blank" rel="noopener">🗺 <span>丸駒 交通・接送说明</span></a><a href="tel:0123252341">📞 <span>丸駒温泉 前台 <b>0123-25-2341</b></span></a></div></details><details><summary>飞机（4）</summary><div class="items"><a href="https://www.jal.co.jp/" target="_blank" rel="noopener">✈️ <span>JAL 官网</span></a><a href="https://www.hokkaido-airports.com/ja/new-chitose/" target="_blank" rel="noopener">🛫 <span>新千岁机场（新千歳空港）</span></a><a href="https://www.tokyo-airport-bldg.co.jp/" target="_blank" rel="noopener">🛬 <span>羽田机场（HND）</span></a><a href="https://www.jal.co.jp/dom/" target="_blank" rel="noopener">💺 <span>JAL 国内线 航班动态</span></a></div></details><details><summary>铁道・巴士（5）</summary><div class="items"><a href="https://www.jrhokkaido.co.jp/" target="_blank" rel="noopener">🚄 <span>JR 北海道 官网</span></a><a href="https://www.jrhokkaido.co.jp/global/chinese/" target="_blank" rel="noopener">🀄 <span>JR 北海道（中文）</span></a><a href="https://www.chuo-bus.co.jp/" target="_blank" rel="noopener">🚌 <span>北海道中央バス 官网</span></a><a href="https://www.chuo-bus.co.jp/city_route/pdf/chitose.pdf" target="_blank" rel="noopener">🕘 <span>千歳线 时刻表（PDF）</span></a><a href="tel:0123232171">📞 <span>中央バス 千歳営業所 <b>0123-23-2171</b></span></a></div></details><details><summary>12/25 用（3）</summary><div class="items"><a href="https://www.google.com/maps/search/?api=1&amp;query=42.786787%2C141.682960" target="_blank" rel="noopener">📍 <span>新千歳空港</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.068656%2C141.350787" target="_blank" rel="noopener">📍 <span>札幌駅</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF&amp;destination=%E6%9C%AD%E5%B9%8C%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">🚉 <span>空港 → 札幌駅 路线</span></a></div></details><details><summary>12/26 用（5）</summary><div class="items"><a href="https://www.google.com/maps/search/?api=1&amp;query=43.197344%2C140.994151" target="_blank" rel="noopener">📍 <span>小樽駅</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.202023%2C141.000601" target="_blank" rel="noopener">📍 <span>小樽運河</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.194351%2C141.006072" target="_blank" rel="noopener">📍 <span>堺町通り</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%9C%AD%E5%B9%8C%E9%A7%85&amp;destination=%E5%B0%8F%E6%A8%BD%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">🚉 <span>札幌駅 → 小樽駅 路线</span></a><a href="https://otaru.gr.jp/" target="_blank" rel="noopener">🌐 <span>小樽観光協会</span></a></div></details><details><summary>12/27 用（4）</summary><div class="items"><a href="https://www.google.com/maps/search/?api=1&amp;query=43.058247%2C141.358460" target="_blank" rel="noopener">📍 <span>二条市場</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.062554%2C141.353645" target="_blank" rel="noopener">📍 <span>札幌市時計台</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.059902%2C141.347510" target="_blank" rel="noopener">📍 <span>大通公園</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=43.088690%2C141.271680" target="_blank" rel="noopener">📍 <span>白い恋人パーク</span></a></div></details><details><summary>12/28 用（4）</summary><div class="items"><a href="https://www.google.com/maps/search/?api=1&amp;query=42.828257%2C141.651856" target="_blank" rel="noopener">📍 <span>千歳駅</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">📍 <span>支笏湖バスターミナル</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B8%E9%A7%92%E6%B8%A9%E6%B3%89%E6%97%85%E9%A4%A8%20%E5%8D%83%E6%AD%B3%E5%B8%82" target="_blank" rel="noopener">📍 <span>丸駒温泉旅館</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%8D%83%E6%AD%B3%E9%A7%85&amp;destination=%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;travelmode=transit" target="_blank" rel="noopener">🚌 <span>千歳駅 → 支笏湖 路线</span></a></div></details><details><summary>12/29 用（4）</summary><div class="items"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener">📍 <span>支笏湖温泉</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=42.786787%2C141.682960" target="_blank" rel="noopener">📍 <span>新千歳空港</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;destination=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF&amp;travelmode=transit" target="_blank" rel="noopener">🚌 <span>支笏湖 → 空港 路线</span></a><a href="https://www.jal.co.jp/" target="_blank" rel="noopener">✈️ <span>JAL 官网</span></a></div></details><details><summary>吃・逛的官网（8）</summary><div class="items"><a href="https://nijomarket.com/" target="_blank" rel="noopener">🌐 <span>二条市場</span></a><a href="https://sapporoshi-tokeidai.jp/" target="_blank" rel="noopener">🌐 <span>札幌市時計台</span></a><a href="https://odori-park.jp/" target="_blank" rel="noopener">🌐 <span>大通公園</span></a><a href="https://www.shiroikoibitopark.jp/" target="_blank" rel="noopener">🌐 <span>白い恋人パーク</span></a><a href="https://www.letao.jp/" target="_blank" rel="noopener">🌐 <span>LeTAO</span></a><a href="https://kitaichiglass.co.jp/" target="_blank" rel="noopener">🌐 <span>北一硝子</span></a><a href="https://www.otaru-orgel.jp/" target="_blank" rel="noopener">🌐 <span>小樽オルゴール堂</span></a><a href="https://www.shikotsuko.com/" target="_blank" rel="noopener">🌐 <span>支笏湖观光</span></a></div></details><details><summary>实用（6）</summary><div class="items"><a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=016000" target="_blank" rel="noopener">🌤 <span>北海道 天气（気象庁）</span></a><a href="https://www.city.chitose.lg.jp/" target="_blank" rel="noopener">🏙 <span>千歳市 官网</span></a><a href="https://sapporo.china-consulate.gov.cn/" target="_blank" rel="noopener">🇨🇳 <span>中国驻札幌总领事馆</span></a><a href="tel:+817012588158">📞 <span>打给我 <b>+81 70-1258-8158</b></span></a><a href="tel:119">🚑 <span>急救 119</span></a><a href="tel:110">🚓 <span>报警 110</span></a></div></details></div>
+</section>
+
+<footer>
+  <div class="src">资料来源：Obsidian 项目笔记《202612🎯爸妈日本旅游》＋ v3 实际预订版。<br>
+  已订金额・航班号・预约号照抄原始记录；标 ⚠ 的条目尚未确认，不是事实。<br>
+  图片：Wikimedia Commons（CC）／旅馆官网，仅供参考。<br>
+  更新 2026-12-14</div>
+</footer>
 </div>
-
-<h2>住哪儿</h2>
-<div class="stay"><div class="thumb"><img src="assets/img/d3_clock.jpg" alt=""></div><div class="sx">
-<b>① 札幌・中央区 民宿（12/25 – 12/28）</b>
-<div class="meta">大通・すすきの 附近，走路能到地铁和超市。没有早餐，楼下便利店解决；门牌和钥匙方式出发前另发。</div>
-<div class="btnrow" style="margin-top:10px;grid-template-columns:1fr 1fr">
-  <a class="btn ghost" href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank">🏠 Airbnb 行程</a>
-  <a class="btn ghost" href="https://www.airbnb.jp/help/article/2867" target="_blank">📄 取消政策</a>
-</div></div></div>
-<div class="stay"><div class="thumb"><img src="assets/img/d4_onsen.jpg" alt=""></div><div class="sx">
-<b>② 支笏湖・丸駒温泉旅馆（12/28 – 12/29）</b>
-<div class="meta">国家公园里、湖边，湖侧和室、睡布团。一晚含早晚饭；露天温泉和湖水一样高。<br>预约号 <b>9661</b>（办入住时报名字即可）</div>
-<div class="btnrow" style="margin-top:10px;grid-template-columns:1fr 1fr">
-  <a class="btn" href="tel:0123252341">📞 打给旅馆</a>
-  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E9%A7%92%E6%B8%A9%E6%B3%89%E6%97%85%E9%A4%A8%20%E5%8D%83%E6%AD%B3%E5%B8%82" target="_blank">📍 看地图</a>
-</div>
-<div class="btnrow" style="grid-template-columns:1fr 1fr">
-  <a class="btn ghost" href="https://www.marukoma.co.jp/access/" target="_blank">🚐 接送说明</a>
-  <a class="btn ghost" href="https://inquiry2.talkappi.com/inquiry/input?id=93fb704f932f99b3&member_id=ffbcf4c4-0e92-c303-5cc7-6efac4ece858&facility_cd=marukoma-hp&lang_cd=ja&channel=wb&line_id=" target="_blank">🕘 预约接送</a>
-</div></div></div>
-
-<div class="warn"><h4>12/28 这天请按时间走</h4>
-去支笏湖的巴士一天只有 4 班，旅馆接送车只有 15:27 和 17:30 两班。<b>千歳站 14:43 那班是唯一能接上接送车的</b>，早到或晚到都会卡在巴士站（离旅馆还有 12 公里山路）。</div>
-
-<h2>交通速查</h2>
-<div class="stay">
-<div class="row"><span><a href="https://www.jrhokkaido.co.jp/" target="_blank">新千歳空港 → 札幌</a></span><span>JR 40 分 1,230 円</span></div>
-<div class="row"><span><a href="https://www.jrhokkaido.co.jp/" target="_blank">札幌 ⇄ 小樽</a></span><span>JR 32–40 分 800 円</span></div>
-<div class="row"><span><a href="https://www.jrhokkaido.co.jp/" target="_blank">札幌 → 千歳</a></span><span>JR 31 分 1,040 円</span></div>
-<div class="row"><span><a href="https://www.chuo-bus.co.jp/city_route/pdf/chitose.pdf" target="_blank">千歳 → 支笏湖</a></span><span>巴士 44 分 1,140 円</span></div>
-<div class="row"><span><a href="https://www.chuo-bus.co.jp/city_route/pdf/chitose.pdf" target="_blank">支笏湖 → 新千歳空港</a></span><span>巴士 52 分 1,260 円</span></div>
-<div class="row"><span><a href="https://inquiry2.talkappi.com/inquiry/input?id=93fb704f932f99b3&member_id=ffbcf4c4-0e92-c303-5cc7-6efac4ece858&facility_cd=marukoma-hp&lang_cd=ja&channel=wb&line_id=" target="_blank">支笏湖 ⇄ 丸駒</a></span><span>旅馆接送车 20 分 免费</span></div>
-<div class="row"><span><a href="links.html">全部链接 ›</a></span><span>官网・预约・电话</span></div>
-</div>
-
-<h2>有事打给我</h2>
-<div class="btnrow">
-  <a class="btn primary" href="links.html">🔗 全部链接（地图・官网・预约）</a>
-  <a class="btn" href="tel:+817012588158">📞 +81 70-1258-8158</a>
-</div>
-<div class="btnrow" style="grid-template-columns:1fr">
-  <a class="btn" href="day-4.html">📅 12/28 怎么走（最容易出错的一天）</a>
-</div>
-
-<div class="foot">更新 2026-12-09 ／ 行程以这里为准，出发前有变动我会改，链接不变。<br>
-<span class="credit">图片来源：支笏湖 Prosperosity (CC BY-SA 3.0)／札幌站 スミス1919 (CC BY-SA 4.0)／小樽運河 663highland (CC BY 2.5)／時計台 MiNe (CC BY 2.0)／JAL S5A-0043 (CC BY 4.0)，均来自 Wikimedia Commons；丸駒温泉露天風呂为旅馆官网照片。</span></div>
-</div>
-
-
-</body></html>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.dtab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var KEY='trip-dec2026-v4-done';
+  var done={}; try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function show(n,scroll){
+    n=Math.max(1,Math.min(5,n));
+    tabs.forEach(function(t){t.classList.toggle('on',+t.dataset.d===n)});
+    panels.forEach(function(p){p.classList.toggle('hide',p.id!=='day-'+n)});
+    try{history.replaceState(null,'','#day-'+n)}catch(e){}
+    if(scroll){var nav=document.querySelector('.daynav');var y=nav?nav.getBoundingClientRect().bottom+window.scrollY-1:0;
+      if(window.scrollY>y)window.scrollTo({top:y,behavior:'smooth'});}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.d,true)})});
+  [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){
+    b.addEventListener('click',function(){show(+b.dataset.go,true)});
+  });
+  [].slice.call(document.querySelectorAll('.tl li')).forEach(function(li){
+    var k=li.dataset.k; if(done[k])li.classList.add('done');
+    li.addEventListener('click',function(){
+      li.classList.toggle('done'); done[k]=li.classList.contains('done');
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+    });
+  });
+  var m=location.hash.match(/day-(\d)/); show(m?+m[1]:1,false);
+})();
+</script>
+</body>
+</html>

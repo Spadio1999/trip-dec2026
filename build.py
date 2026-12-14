@@ -1,29 +1,30 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""爸妈北海道行程站 构建脚本
-输出：index.html（总览）+ day-1..day-5.html（每天）+ self.html（自己版，含费用）+ assets/style.css
-用法：python3 build.py  然后 git add -A && git commit -m 'update' && git push
+"""爸妈北海道行程站 · 2026-12 v4 重设计（单页 · 手机优先）
+数据源：Obsidian 项目笔记《202612🎯爸妈日本旅游.md》+ 旧版 v3 build.py
+用法：python3 build.py 然后 git add -A && git commit && git push
 """
 import os, html
 
 OUT = os.path.dirname(os.path.abspath(__file__))
+UPDATED = "2026-12-14"
 
-# ---------------------------------------------------------------- 数据
 DAYS = [
-    dict(n=1, img=("assets/img/d1_station.jpg", "雪中的札幌站（资料图）"), date="12/25", wd="周五", title="到札幌", tag="落地日，不赶",
-         key="13:10 落地新千歳",
+    dict(n=1, img=("assets/img/d1_station.jpg", "雪中的札幌站（资料图）"), date="12/25", wd="周五",
+         title="到札幌", tag="落地日，不赶", key="13:10 落地新千歳 · JL513 11:30 羽田起飞",
          rows=[
              ("11:30", "羽田机场起飞 <b>JL513</b>", "从羽田 T1 出发，A350"),
              ("13:10", "到新千歳机场 → 取行李", "国际转国内的话，先在到达口会合"),
              ("14:00", "JR「快速エアポート」→ 札幌站", "约 40 分钟 / 1,230 日元／人 / 每 12–15 分一班，不用买指定席"),
-             ("15:00", "到民宿、放行李", "楼下超市买水和第二天的早饭"),
+             ("15:00", "到 Airbnb、放行李", "地址・入住方式・退房时间还没确认 → 看 Airbnb App"),
              ("18:30", "晚饭：大通・すすきの 一带", "想看灯饰就在大通公园走一圈"),
          ],
          tips=["夜里零下 5 度上下，室外别久站", "第一晚不排景点，先把超市、地铁口认清"],
+         pending=["Airbnb 地址・入住方式・退房时间未知（从 Airbnb App 取）", "12/25 羽田国际转国内时间够不够"],
          maps=[("新千歳机场", "新千歳空港"), ("札幌站", "札幌駅"), ("大通公园", "大通公園 札幌")],
          next_hint="明天去小樽，只带随身包"),
-    dict(n=2, img=("assets/img/d2_otaru.jpg", "小樽運河（资料图）"), date="12/26", wd="周六", title="小樽当天往返", tag="住札幌，不搬行李",
-         key="09:30 出发，海边坐右侧",
+    dict(n=2, img=("assets/img/d2_otaru.jpg", "小樽運河（资料图）"), date="12/26", wd="周六",
+         title="小樽当天往返", tag="住札幌，不搬行李", key="09:30 出发，海边坐右侧",
          rows=[
              ("09:30", "札幌站 → 小樽站，JR 快速列车", "32–40 分钟 / 800 日元／人 / 坐右边靠海"),
              ("10:20", "小樽运河（走 10 分钟）→ 堺町通", "沿运河慢慢走，风大就进店"),
@@ -32,10 +33,11 @@ DAYS = [
              ("16:30", "回札幌，晚饭在すすきの", "晚上回程车少，回站前先看时刻表"),
          ],
          tips=["箱子留在民宿，只带随身包", "小樽比札幌冷、风大，帽子和手套别忘"],
+         pending=[],
          maps=[("小樽運河", "小樽運河"), ("堺町通り", "小樽 堺町通り"), ("小樽駅", "小樽駅")],
          next_hint="明天札幌市内，可以晚点出门"),
-    dict(n=3, img=("assets/img/d3_clock.jpg", "札幌市時計台"), date="12/27", wd="周日", title="札幌市内慢慢逛", tag="缓冲日",
-         key="08:30 二条市場早饭",
+    dict(n=3, img=("assets/img/d3_clock.jpg", "札幌市時計台"), date="12/27", wd="周日",
+         title="札幌市内慢慢逛", tag="缓冲日", key="08:30 二条市場早饭",
          rows=[
              ("08:30", "二条市場 吃早饭", "海鲜丼、烤鱼；从民宿走过去不远"),
              ("10:00", "大通公园、札幌市時計台 拍照", "室外 20 分钟就够"),
@@ -44,35 +46,39 @@ DAYS = [
              ("18:00", "晚饭：汤咖喱 或 成吉思汗", "回民宿收行李，明天要搬一次家"),
          ],
          tips=["这天故意留松，累了就回民宿歇着", "明天要带着箱子坐车，今晚把行李整理好"],
+         pending=[],
          maps=[("二条市場", "二条市場 札幌"), ("札幌市時計台", "札幌市時計台"), ("白い恋人パーク", "白い恋人パーク")],
-         next_hint="明天换住处，10:00 退房"),
-    dict(n=4, img=("assets/img/hero_shikotsu.jpg", "丸駒温泉 露天風呂（旅馆官网）"), date="12/28", wd="周一", title="去支笏湖温泉", tag="唯一换住处",
-         key="14:43 那班巴士，别错过",
+         next_hint="明天换住处，10:00 退房（退房时间待确认）"),
+    dict(n=4, img=("assets/img/d4_onsen.jpg", "露天風呂（资料图）"), date="12/28", wd="周一",
+         title="去支笏湖温泉", tag="唯一换住处", key="14:43 那班巴士，只有它接得上 15:27 的旅馆送迎",
          rows=[
              ("10:00", "退民宿，行李带上", "二条市場早饭，再逛大通・狸小路"),
              ("13:00", "札幌站 → 千歳站，JR 快速列车", "约 31 分钟 / 1,040 日元／人"),
              ("14:43", "千歳站前 3 号站台 → 支笏湖（巴士）", "44 分钟 / 1,140 日元／人 ★ 只有这一班能接上旅馆的车"),
-             ("15:27", "支笏湖站 → 丸駒温泉 免费接送", "20 分钟，免费，我们已经预约"),
-             ("15:50", "到旅馆办入住 → 泡温泉", "晚饭 18:00，有毛蟹和牛"),
+             ("15:27", "支笏湖站 → 丸駒温泉 免费送迎", "20 分钟，免费 ／ <b>要 WEB 事前预约（还没约）</b>"),
+             ("15:50", "到旅馆办入住 → 泡温泉", "15:00 入・10:00 出 ／ 男 2・女 1 ／ 湖側和室・朝夕食付 ／ 禁煙未写明"),
          ],
          tips=["巴士一天只有 4 班（千歳駅前 8:38 / 11:48 / 14:43 / 16:45），接送车只有 15:27／17:30，时间别改",
               "行李要带上 JR 和巴士：一个箱子＋背包最省事",
-              "到旅馆先把第二天 10:00 的接送车约好"],
+              "去程 15:27 和回程约 10:00 的送迎都要 WEB 事前预约，现在还没约"],
+         pending=["丸駒送迎 WEB 事前预约未做（12/28 15:27 ・ 回程约 12/29 10:00）",
+                  "丸駒「湖側和室」禁煙未写明 → 电话确认 0123-25-2341"],
          maps=[("千歳駅", "千歳駅"), ("支笏湖バスターミナル", "支笏湖バスターミナル"), ("丸駒温泉", "丸駒温泉旅館")],
          taxi="北海道千歳市支笏湖幌美内７番地",
          next_hint="明天 17:10 的飞机，早上不赶"),
-    dict(n=5, img=("assets/img/d5_jal.jpg", "新千歳空港的 JAL A350（资料图）"), date="12/29", wd="周二", title="温泉早晨 → 回东京", tag="17:10 起飞，不赶",
-         key="12:50 从温泉出发",
+    dict(n=5, img=("assets/img/d5_jal.jpg", "新千歳空港的 JAL A350（资料图）"), date="12/29", wd="周二",
+         title="温泉早晨 → 回东京", tag="17:10 起飞，不赶", key="12:50 从支笏湖出发 → 13:39 空港 → JL518 17:10",
          rows=[
              ("06:30", "泡早汤", "露天风吕和湖水一样高，天没亮时湖面起雾"),
-             ("07:30", "早饭", ""),
-             ("09:30", "结账", "到店付，现金或卡都行"),
-             ("10:00", "旅馆接送车 → 支笏湖巴士站", "办入住时约好了这班"),
+             ("07:30", "早饭", "朝夕食付已含"),
+             ("09:30", "结账", "92,850 円 現地決済＋宿泊税（预约号 9661）"),
+             ("10:00", "旅馆送迎车 → 支笏湖巴士站", "回程约 10:00 ・ 要 WEB 事前预约（待确认）"),
              ("10:20", "温泉街午饭、湖边走走", "冷就进游客中心（免费，室内）"),
-             ("12:50", "巴士 → 新千歳机场 13:39 到", "52 分钟 / 1,260 日元／人"),
+             ("12:50", "巴士 → 新千歳机场 13:39 到", "约 49 分钟 / 1,260 日元／人"),
              ("17:10", "JL518 起飞 → 19:00 到羽田", "办好手续还能逛 3 小时，土产慢慢买"),
          ],
          tips=["雪天车会晚点，不过仍留 3.5 小时", "土产别留到最后一刻买"],
+         pending=["回程 10:00 送迎要事前预约（待确认）", "12/29 19:00 到羽田后回中国怎么接（未定）"],
          maps=[("支笏湖温泉", "支笏湖温泉"), ("新千歳空港", "新千歳空港")],
          next_hint="回东京，19:00 落地"),
 ]
@@ -242,365 +248,383 @@ LINK_GROUPS = [
  ]),
 ]
 
-HOTEL = ("丸駒温泉旅館", "0123-25-2341", "0123252341")
-ME = ("我", "+81 70-1258-8158", "+817012588158")
 
-CSS = """
-:root{--ink:#18202b;--ink2:#4e5a6a;--line:#e4e1da;--paper:#fbfaf7;--card:#fff;
---accent:#0d655d;--accentSoft:#e8f2f0;--warm:#a9551a;--warmSoft:#fdf1e0;--tap:#f3f1ea;}
+# ---------------------------------------------------------------- 样式
+CSS = r"""
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#16202c; --muted:#5c6878; --line:#dfe4eb;
+  --navy:#15324e; --navySoft:#e7eef5; --amber:#9a4a0f; --amberSoft:#fff3e2; --amberLine:#f0cf9f;
+  --ok:#0d655d; --okSoft:#e6f2f0; --done:#9aa5b1;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Songti SC","Noto Serif CJK JP",serif;
+}
 *{box-sizing:border-box;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.7;
-font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","PingFang SC","Microsoft YaHei",sans-serif;
--webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
-.wrap{max-width:680px;margin:0 auto;padding:14px 16px 56px}
-a{color:var(--accent);text-decoration:none}
-/* 顶栏 */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
-background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);
-border-bottom:1px solid var(--line);padding:10px 12px;min-height:56px;
-padding-top:calc(10px + env(safe-area-inset-top))}
-.bar .back{display:inline-flex;align-items:center;gap:4px;font-size:16px;color:var(--accent);
-padding:10px 12px;margin:-10px 0;border-radius:10px;min-height:44px}
-.bar .ttl{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar .sub{font-size:13px;color:var(--ink2);margin-left:auto;white-space:nowrap}
-/* 标题 */
-header.top{border-bottom:3px solid var(--ink);padding-bottom:12px;margin:6px 0 16px}
-.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700}
-h1{font-size:24px;line-height:1.35;margin:6px 0}
-h2{font-size:18px;margin:28px 0 10px;padding-left:9px;border-left:4px solid var(--accent)}
-h3{font-size:17px;margin:0}
-p{margin:8px 0}
-/* 大按钮 */
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:12px 14px;
-border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);
-font-size:16px;font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.03)}
-.btn:active{transform:scale(.985);background:var(--tap)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.warm{background:var(--warm);border-color:var(--warm);color:#fff}
-.btn.ghost{background:transparent}
-.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.btnrow.three{grid-template-columns:1fr 1fr 1fr}
-/* 日期卡（总览） */
-.daylist{display:grid;gap:10px;margin:14px 0}
-a.daycard{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
-border-radius:16px;padding:14px 14px;color:var(--ink);min-height:76px}
-a.daycard:active{background:var(--tap)}
-a.daycard .d{flex:0 0 54px;text-align:center}
-a.daycard .d b{display:block;font-size:19px;font-variant-numeric:tabular-nums;color:var(--accent)}
-a.daycard .d span{font-size:13.5px;color:var(--ink2);font-weight:600}
-a.daycard .tx{flex:1;min-width:0}
-a.daycard .tx b{display:block;font-size:17px}
-a.daycard .tx span{display:block;font-size:14px;color:var(--ink2);margin-top:3px}
-a.daycard .tx span b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
-a.daycard .go{font-size:15px;font-weight:700;color:#fff;background:var(--accent);border-radius:99px;padding:5px 10px;white-space:nowrap}
-/* 信息卡 */
-.stay{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:10px 0}
-.stay b{font-size:16px}
-.stay .meta{font-size:14px;color:var(--ink2);margin-top:3px}
-.note{font-size:14.5px;color:var(--ink2);margin-top:8px;padding-left:10px;border-left:3px solid var(--line)}
-.warn{background:var(--warmSoft);border-left:4px solid var(--warm);border-radius:12px;padding:12px 14px;font-size:15.5px;margin:12px 0}
-.warn h4{margin:0 0 5px;font-size:15.5px;color:var(--warm)}
-.ok{background:var(--accentSoft);border-left:3px solid var(--accent);border-radius:10px;padding:9px 12px;font-size:14.5px;margin:10px 0;line-height:1.6}
-.ok h4{margin:0 0 5px;font-size:15.5px;color:var(--accent)}
-/* 时间轴（可勾） */
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:flex;gap:10px;align-items:flex-start;padding:16px 2px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
-.tl li:last-child{border-bottom:0}
-.tl li .t{flex:0 0 58px;font-size:16.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:1px}
-.tl li .c{flex:1;min-width:0}
-.tl li .c b{font-weight:600}
-.tl li .c .n{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
-.tl li .ck{flex:0 0 32px;height:32px;border-radius:10px;border:2px solid #9faaa6;margin-top:1px;
-display:grid;place-items:center;font-size:17px;color:transparent;background:var(--card)}
-.tl li.done .ck{background:var(--accent);border-color:var(--accent);color:#fff}
-.tl li.done .c b{text-decoration:line-through;color:var(--ink2)}
-.tl li.done .t{color:var(--ink2)}
-.progress{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:13.5px;color:var(--ink2)}
-.progress .bar2{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-.progress .bar2 i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-/* 底部导航 */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;
-background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);
-border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-.dock a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;
-font-size:15.5px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.dock a.mid{background:var(--accentSoft);color:var(--accent);border-color:#c7ded9;font-weight:700}
-.dock a:not(.off):active{background:var(--tap)}
-.dock a:active{transform:scale(.98)}
-.dock a.off{opacity:.3;pointer-events:none;color:var(--ink2);background:transparent;border-style:dashed;box-shadow:none}
-.hasdock{padding-bottom:230px}
-/* 出租车卡 */
-.taxi{background:var(--card);border:2px dashed var(--accent);border-radius:14px;padding:14px;margin:12px 0;text-align:center}
-.taxi .jp{font-size:19px;font-weight:700;letter-spacing:.02em}
-.taxi .lbl{font-size:12.5px;color:var(--ink2);margin-bottom:4px}
-/* 表格化费用（自己版） */
-.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dotted var(--line);font-size:15.5px}
-.row:last-child{border-bottom:0}
-.row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink2)}
-.foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
-.daytitle{font-size:19px;font-weight:700;color:var(--ink2);margin:2px 0 0;letter-spacing:.01em}
-.tagline{font-size:13px;color:var(--accent);background:var(--accentSoft);border-radius:99px;padding:2px 10px;font-weight:700}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.quick .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.quick .q b{display:block;font-size:14px;color:var(--accent)}
-.quick .q span{font-size:13px;color:var(--ink2)}
-/* 图片 */
-.hero{position:relative;border-radius:18px;overflow:hidden;margin:2px 0 12px;background:#0e151c}
-.hero img{width:100%;height:clamp(168px,43vw,250px);object-fit:cover;object-position:center;display:block}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,17,.34) 0%,rgba(8,12,17,.12) 30%,rgba(8,12,17,.62) 62%,rgba(8,12,17,.94) 100%)}
-.hero .in{position:absolute;left:16px;right:16px;bottom:13px;color:#fff;z-index:2}
-.hero .in .eb{display:inline-block;font-size:11.5px;letter-spacing:.16em;font-weight:700;opacity:.98;background:rgba(10,16,22,.34);border-radius:99px;padding:2px 9px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.hero .in h1{font-size:clamp(23px,6.2vw,30px);font-weight:700;letter-spacing:.01em;margin:5px 0 3px;line-height:1.3;text-shadow:0 1px 14px rgba(0,0,0,.7)}
-.hero .in p{margin:2px 0 0;font-size:15.5px;font-weight:500;opacity:.97;line-height:1.5;text-shadow:0 1px 12px rgba(0,0,0,.65)}
-.banner{position:relative;border-radius:16px;overflow:hidden;margin:0 0 14px;background:#0e151c}
-.banner img{width:100%;height:clamp(150px,38vw,215px);object-fit:cover;display:block}
-.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,20,.06) 55%,rgba(10,16,20,.42) 100%)}
-.banner .bcap{position:absolute;left:12px;bottom:10px;z-index:2;color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.02em;
-background:rgba(10,15,20,.62);backdrop-filter:blur(4px);border-radius:99px;padding:4px 10px;text-shadow:0 1px 6px rgba(0,0,0,.45)}
-.thumb{flex:0 0 72px;height:64px;border-radius:12px;overflow:hidden;background:#e9e6df}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.stay{display:flex;gap:12px;align-items:flex-start}
-.stay .sx{flex:1;min-width:0}
-.credit{font-size:11.5px;color:var(--ink2);line-height:1.6}
-.linklist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}
-.linklist a{display:flex;align-items:center;gap:11px;min-height:50px;padding:10px 14px;border-bottom:1px solid var(--line);
-color:var(--ink);font-size:15.5px;text-decoration:none}
-.linklist a:last-child{border-bottom:0}
-.linklist a:active{background:var(--tap)}
-.linklist .ic{flex:0 0 22px;text-align:center;font-size:16px}
-.linklist .lb{flex:1;min-width:0}
-.linklist .ch{color:var(--ink2);font-size:15px}
-.telrow{display:flex;align-items:center;gap:11px;min-height:50px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15.5px}
-.telrow:last-child{border-bottom:0}
-.telrow .ch{background:var(--accentSoft);color:var(--accent);border:1px solid #c7ded9;border-radius:99px;padding:4px 12px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
-.linkgroup h3{font-size:16px;font-weight:700;margin:22px 0 8px;color:var(--accent);letter-spacing:.02em;padding:6px 0 6px 9px;
-border-left:4px solid var(--accent);position:sticky;top:56px;background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(6px);z-index:5}
-.linkgroup h3 span{font-weight:400;color:var(--ink2);font-size:13px;margin-left:6px}
-.maplink{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--accent);border-bottom:1px solid #cfe0dc}
-
-/* 关键行强调 */
-.tl li.key{background:var(--warmSoft);border-radius:12px;border-bottom-color:transparent;padding-left:8px;padding-right:8px;margin:4px 0}
-.tl li.key.done{background:transparent}
-.tl li.key.done .badge{display:none}
-.tl li.key.done .t{color:var(--ink2)}
-.tl li.key .t{color:var(--warm)}
-.badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--warm);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px}
-.hint{font-size:13.5px;color:var(--ink2);margin:2px 0 10px}
-.clearline{margin-top:26px;text-align:center}
-.clearline a{font-size:13.5px;color:var(--ink2);text-decoration:underline}
-
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans JP","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto}
+a{color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(21,50,78,.25)}
+.hero{position:relative;height:min(46vh,340px);min-height:240px;overflow:hidden;background:var(--navy)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,36,.15) 0%,rgba(10,22,36,.25) 45%,rgba(10,22,36,.86) 100%)}
+.hero .txt{position:absolute;left:18px;right:18px;bottom:16px;color:#fff}
+.hero .eye{font-size:11.5px;letter-spacing:.18em;opacity:.85;font-weight:600}
+.hero h1{font-family:var(--serif);font-size:30px;line-height:1.25;margin:6px 0 4px;font-weight:700;letter-spacing:.02em}
+.hero .sub{font-size:14.5px;opacity:.92}
+.hero .stamp{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.92);color:var(--navy);
+  font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 14px 4px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;display:flex;gap:10px;align-items:baseline}
+.fact .k{font-size:12.5px;color:var(--muted);width:64px;flex:none;font-weight:600}
+.fact .v{font-size:15px;line-height:1.5}
+.fact .v b{font-weight:700}
+/* 日期导航 */
+.daynav{position:sticky;top:0;z-index:30;background:rgba(238,241,245,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:8px 12px calc(8px);padding-top:calc(8px + env(safe-area-inset-top));}
+.daynav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.daynav .row::-webkit-scrollbar{display:none}
+.dtab{flex:1 0 auto;min-width:60px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:12px;padding:7px 8px 6px;text-align:center;font:inherit;line-height:1.2;cursor:pointer;position:relative}
+.dtab .d{display:block;font-weight:700;font-size:15.5px;font-variant-numeric:tabular-nums}
+.dtab .w{display:block;font-size:11px;color:var(--muted)}
+.dtab .dot{position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:#c2571a}
+.dtab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.dtab.on .w{color:rgba(255,255,255,.75)}
+.dtab.hide,.panel.hide{display:none}
+/* 当天卡片 */
+.panel{padding:12px 14px 0}
+.daycard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(16,32,48,.04)}
+.daycard .pic{position:relative;height:132px;background:#dfe4ea}
+.daycard .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.daycard .pic .cap{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;font-size:10.5px;padding:2px 7px;border-radius:6px}
+.dayhead{display:flex;align-items:flex-end;gap:12px;padding:12px 16px 4px}
+.dayhead .big{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.dayhead .meta{padding-bottom:3px}
+.dayhead .wd{font-size:12.5px;color:var(--muted);font-weight:600}
+.dayhead .ti{font-size:19px;font-weight:700;line-height:1.3}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;padding:2px 16px 10px}
+.chip{font-size:12px;background:var(--navySoft);color:var(--navy);padding:3px 9px;border-radius:999px;font-weight:600}
+.chip.amber{background:var(--amberSoft);color:var(--amber);border:1px solid var(--amberLine)}
+.keybox{margin:0 16px 10px;background:var(--navySoft);border-left:4px solid var(--navy);border-radius:8px;
+  padding:9px 12px;font-size:15.5px;font-weight:700;color:var(--navy);line-height:1.45}
+.keybox .lab{display:block;font-size:11px;letter-spacing:.08em;font-weight:600;opacity:.7;margin-bottom:1px}
+/* 时间轴 */
+.tl{list-style:none;margin:0;padding:4px 16px 6px}
+.tl li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;position:relative}
+.tl li:first-child{border-top:0}
+.tl .tm{flex:none;width:52px;font-weight:700;font-size:15.5px;color:var(--navy);font-variant-numeric:tabular-nums;padding-top:1px}
+.tl .bd{flex:1;min-width:0}
+.tl .t1{font-size:16px;font-weight:600;line-height:1.45}
+.tl .t2{font-size:13px;color:var(--muted);line-height:1.5;margin-top:1px}
+.tl li.done .t1,.tl li.done .tm{color:var(--done);text-decoration:line-through}
+.tl li.done .t1::after{content:" ✓";color:var(--ok);text-decoration:none;font-weight:700}
+.pend{margin:0 16px 10px;background:var(--amberSoft);border:1px solid var(--amberLine);border-radius:10px;padding:9px 12px}
+.pend .h{font-size:12.5px;font-weight:700;color:var(--amber);letter-spacing:.04em;margin-bottom:3px}
+.pend ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:#5c3410}
+details.more{margin:0 16px 8px}
+details.more summary{font-size:13.5px;color:var(--navy);font-weight:600;padding:8px 0;cursor:pointer;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"▸ ";color:var(--muted)}
+details.more[open] summary::before{content:"▾ "}
+details.more ul{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.6;color:#3a4553}
+.taxi{margin:0 16px 10px;border:1.5px dashed var(--navy);border-radius:10px;padding:8px 12px;text-align:center}
+.taxi .l{font-size:11.5px;color:var(--muted)}
+.taxi .jp{font-size:16.5px;font-weight:700;letter-spacing:.02em}
+.maprow{display:flex;flex-wrap:wrap;gap:6px;padding:2px 16px 10px}
+.mbtn{display:inline-flex;align-items:center;gap:4px;background:#f4f6f9;border:1px solid var(--line);border-radius:999px;
+  padding:6px 11px;font-size:13px;color:var(--ink);border-bottom:1px solid var(--line)}
+.daylinks{margin:0 16px 8px;padding:0}
+.daylinks .grid{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:4px}
+.daylinks a{font-size:14px;padding:7px 2px;display:block;border-bottom:1px solid var(--line);color:var(--navy)}
+.daylinks a:last-child{border-bottom:0}
+.pager{display:flex;gap:8px;padding:4px 16px 14px;border-top:1px solid var(--line);margin-top:2px;padding-top:10px}
+.pager button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#f7f9fb;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.pager button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.pager button:disabled{opacity:.35}
+.note{font-size:12px;color:var(--muted);padding:8px 16px 12px}
+/* 下方区段 */
+.sec{padding:18px 14px 0}
+.sec h2{font-family:var(--serif);font-size:20px;margin:0 0 10px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.sec h2 .num{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.block h3{font-size:15px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.block h3 .price{font-size:15px;font-weight:700;white-space:nowrap}
+.bsub{font-size:13px;color:var(--muted);line-height:1.55}
+.metaGrid{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13.5px;margin-top:7px}
+.metaGrid dt{color:var(--muted)}
+.metaGrid dd{margin:0}
+.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--okSoft);color:var(--ok);white-space:nowrap}
+.badge.amber{background:var(--amberSoft);color:var(--amber)}
+.flight{display:flex;align-items:center;gap:10px;font-size:14px;flex-wrap:wrap}
+.flight .no{font-weight:800;font-size:16px;color:var(--navy);font-variant-numeric:tabular-nums}
+.flight .ar{color:var(--muted)}
+.pendlist{background:var(--card);border:1px solid var(--amberLine);border-radius:16px;padding:4px 14px}
+.pendlist ol{margin:0;padding:10px 0 10px 22px}
+.pendlist li{font-size:14.5px;line-height:1.55;padding:5px 0;border-bottom:1px solid #f3e6d3}
+.pendlist li:last-child{border-bottom:0}
+.pendlist li b{color:#7a380b}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#f7f9fb}
+td.num{font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.swipe{font-size:11.5px;color:var(--muted);margin:6px 2px 0}
+.lgroups details{border-bottom:1px solid var(--line)}
+.lgroups details:last-child{border-bottom:0}
+.lgroups summary{font-size:15px;font-weight:700;padding:12px 14px 12px 32px;cursor:pointer;position:relative;list-style:none}
+.lgroups summary::-webkit-details-marker{display:none}
+.lgroups summary::before{content:"+";position:absolute;left:13px;top:11px;color:var(--muted);font-weight:400}
+.lgroups details[open] summary::before{content:"–"}
+.lgroups .items{padding:0 14px 10px}
+.lgroups a,.lgroups .tel{display:flex;align-items:center;gap:8px;font-size:14.5px;padding:8px 0;border-bottom:1px solid var(--line)}
+.lgroups a:last-child,.lgroups .tel:last-child{border-bottom:0}
+.lgroups a{border-bottom:1px solid var(--line)}
+footer{font-size:11.5px;color:var(--muted);line-height:1.7;padding:20px 18px 10px;text-align:center}
+footer .src{opacity:.85}
+@media (min-width:600px){
+  body{font-size:17px}
+  .hero h1{font-size:36px}
+  .daynav .row{justify-content:center}
+}
 """
 
-JS_CHECK = """
+
+def esc(s): return html.escape(str(s), quote=True)
+
+
+def link_html(item):
+    icon, label, url, kind = item
+    if kind == "tel":
+        return f'<a href="{esc(url)}">{esc(icon)} <span>{label}</span></a>'
+    return f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(icon)} <span>{label}</span></a>'
+
+
+def build():
+    hero = f"""
+<header class="hero">
+  <img src="assets/img/hero_shikotsu.jpg" alt="支笏湖冬景" width="1200" height="800">
+  <div class="shade"></div>
+  <div class="stamp">住宿已订 ✓</div>
+  <div class="txt">
+    <div class="eye">2026 WINTER · HOKKAIDO</div>
+    <h1>和爸妈的北海道<br>5 天 4 晚</h1>
+    <div class="sub">12.25 周五 — 12.29 周二 · 札幌 3 晚 + 支笏湖温泉 1 晚 · 3 人</div>
+  </div>
+</header>
+<div class="facts">
+  <div class="fact"><span class="k">去程</span><span class="v"><b>JL513</b>　12/25 羽田 11:30 → 新千歳 13:10</span></div>
+  <div class="fact"><span class="k">回程</span><span class="v"><b>JL518</b>　12/29 新千歳 17:10 → 羽田 19:00</span></div>
+  <div class="fact"><span class="k">住宿</span><span class="v">Airbnb 札幌市中央区 3 晚（已付）＋ 丸駒温泉旅館 1 晚（現地決済）</span></div>
+</div>
+"""
+    DOT = '<span class="dot"></span>'
+    tabs = "".join(
+        '<button class="dtab' + (' on' if d["n"] == 1 else '') + f'" data-d="{d["n"]}" type="button">'
+        f'<span class="d">{d["date"]}</span><span class="w">{d["wd"]}</span>'
+        + (DOT if d["pending"] else '') + '</button>'
+        for d in DAYS
+    )
+    nav = f"""
+<nav class="daynav" aria-label="日期切换">
+  <div class="row">{tabs}</div>
+</nav>
+"""
+    panels = []
+    for i, d in enumerate(DAYS):
+        img, cap = d["img"]
+        rows = "".join(
+            f'<li data-k="d{d["n"]}-{j}"><div class="tm">{esc(t)}</div>'
+            f'<div class="bd"><div class="t1">{t1}</div>'
+            + (f'<div class="t2">{t2}</div>' if t2 else '')
+            + '</div></li>'
+            for j, (t, t1, t2) in enumerate(d["rows"])
+        )
+        tips = "".join(f"<li>{esc(x)}</li>" for x in d["tips"])
+        pend = ""
+        if d["pending"]:
+            pend = ('<div class="pend"><div class="h">⚠ 待确认（还没定的事实，别当已定）</div><ul>'
+                    + "".join(f"<li>{esc(p)}</li>" for p in d["pending"]) + "</ul></div>")
+        taxi = ""
+        if d.get("taxi"):
+            taxi = (f'<div class="taxi"><div class="l">给出租车司机看</div>'
+                    f'<div class="jp">{esc(d["taxi"])}</div></div>')
+        maps = "".join(
+            f'<a class="mbtn" href="{esc(mp(q))}" target="_blank" rel="noopener">📍 {esc(lbl)}</a>'
+            for lbl, q in d["maps"]
+        )
+        dlinks = "".join(link_html(x) for x in DAY_LINKS[d["n"]])
+        prev_btn = (f'<button type="button" data-go="{d["n"]-1}">← 前一天</button>' if i > 0
+                    else '<button type="button" disabled>← 前一天</button>')
+        next_btn = (f'<button type="button" class="primary" data-go="{d["n"]+1}">后一天 →</button>' if i < len(DAYS)-1
+                    else '<button type="button" disabled>后一天 →</button>')
+        panels.append(f"""
+<section class="panel{" hide" if i>0 else ""}" id="day-{d['n']}">
+  <article class="daycard">
+    <div class="pic"><img src="{esc(img)}" alt="{esc(cap)}" loading="lazy" decoding="async" width="900" height="600"><span class="cap">{esc(cap)}</span></div>
+    <div class="dayhead">
+      <div class="big">{esc(d["date"])}</div>
+      <div class="meta"><div class="wd">{esc(d["wd"])} · DAY {d["n"]}/5</div><div class="ti">{esc(d["title"])}</div></div>
+    </div>
+    <div class="tagline"><span class="chip">{esc(d["tag"])}</span>{'<span class="chip amber">有 ' + str(len(d["pending"])) + ' 项待确认</span>' if d["pending"] else ''}</div>
+    <div class="keybox"><span class="lab">今天的关键</span>{esc(d["key"])}</div>
+    <ul class="tl">{rows}</ul>
+    {pend}
+    <details class="more"><summary>这天要注意（{len(d["tips"])} 条）</summary><ul>{tips}</ul></details>
+    {taxi}
+    <div class="maprow">{maps}</div>
+    <details class="more daylinks"><summary>这一天的链接（地图・路线・官网）</summary><div class="grid">{dlinks}</div></details>
+    <div class="note">点时间轴可打勾，记录存在本机；{esc(d["next_hint"])}</div>
+    <div class="pager">{prev_btn}{next_btn}</div>
+  </article>
+</section>""")
+
+    # 住宿・航班
+    stays = """
+<section class="sec" id="stay">
+  <h2>已订好的 <span class="num">BOOKED</span></h2>
+  <div class="block">
+    <h3><span>① Airbnb 札幌市中央区 <span class="badge">已付</span></span><span class="price">149,230 円</span></h3>
+    <div class="bsub">12/25 – 12/28 ・ 3 晚 ・ 3 人 ・ 12/9 三菱UFJ-JCB デビット 海外利用分</div>
+    <dl class="metaGrid">
+      <dt>状态</dt><dd><span class="badge amber">地址・入住方式・退房时间待确认</span></dd>
+      <dt>入口</dt><dd><a href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank" rel="noopener">Airbnb App「我的行程」</a></dd>
+    </dl>
+  </div>
+  <div class="block">
+    <h3><span>② 湖畔の宿 支笏湖 丸駒温泉旅館 <span class="badge amber">現地決済</span></span><span class="price">92,850 円</span></h3>
+    <div class="bsub">12/28 – 12/29 ・ 1 晚 ・ 男 2・女 1 ・ 湖側和室・朝夕食付 ・ 予約番号 <b>9661</b></div>
+    <dl class="metaGrid">
+      <dt>入住／退房</dt><dd>15:00 入 ・ 10:00 出</dd>
+      <dt>付款</dt><dd>現地決済 ＋ 宿泊税</dd>
+      <dt>禁煙</dt><dd><span class="badge amber">未写明 → 电话确认</span></dd>
+      <dt>前台</dt><dd><a href="tel:0123252341">0123-25-2341</a> ／ <a href="https://www.marukoma.co.jp/" target="_blank" rel="noopener">官网</a> ／ <a href="https://inquiry2.talkappi.com/inquiry/input?id=93fb704f932f99b3&amp;member_id=ffbcf4c4-0e92-c303-5cc7-6efac4ece858&amp;facility_cd=marukoma-hp&amp;lang_cd=ja&amp;channel=wb&amp;line_id=" target="_blank" rel="noopener">送迎 WEB 预约</a></dd>
+    </dl>
+  </div>
+  <div class="block">
+    <h3><span>✈️ 机票（JAL 订单）<span class="badge">已订</span></span><span class="price">7,017 円</span></h3>
+    <div class="flight"><span class="no">JL513</span> 12/25 羽田 11:30 <span class="ar">→</span> 新千歳 13:10</div>
+    <div class="flight" style="margin-top:4px"><span class="no">JL518</span> 12/29 新千歳 17:10 <span class="ar">→</span> 羽田 19:00</div>
+    <div class="bsub" style="margin-top:6px">没有确认邮件在邮箱里（8 个账号都查过）；以 JAL 订单为准</div>
+  </div>
+  <div class="block">
+    <h3><span>💰 住宿合计</span><span class="price">242,080 円</span></h3>
+    <div class="bsub">149,230（已付）＋ 92,850（現地決済＋宿泊税）</div>
+  </div>
+</section>"""
+
+    pend_items = [
+        "<b>丸駒送迎 WEB 事前预约</b>：12/28 15:27 去程 ／ 回程约 10:00 —— 表单已在上方住宿卡，还没提交",
+        "<b>丸駒「湖側和室」禁煙</b>未写明 → 打 0123-25-2341 确认",
+        "<b>Airbnb 入住信息</b>：地址・入住方式・退房时间都不知道 → Airbnb App 里取",
+        "<b>12/25 羽田国际转国内</b>：转机时间够不够，确认一下",
+        "<b>12/29 19:00 到羽田后</b>：回中国怎么接（未定）",
+    ]
+    pending_sec = f"""
+<section class="sec" id="todo">
+  <h2>待确认 <span class="num">{len(pend_items)} 项 · OPEN</span></h2>
+  <div class="pendlist"><ol>{''.join(f'<li>{x}</li>' for x in pend_items)}</ol></div>
+</section>"""
+
+    tr = [
+        ("新千歳空港 → 札幌", "JR 快速エアポート", "约 40 分", "1,230 円／人", "12/25 14:00 ・ 每 12–15 分一班，自由席"),
+        ("札幌 → 小樽", "JR 快速列车", "32–40 分", "800 円／人", "12/26 09:30 ・ 坐右侧靠海"),
+        ("札幌 → 千歳", "JR 快速列车", "约 31 分", "1,040 円／人", "12/28 13:00"),
+        ("千歳駅前 → 支笏湖", "北海道中央バス 3 号站台", "44 分", "1,140 円／人", "12/28 14:43 発 → 15:27 着 ・ 一天 4 班：8:38／11:48／14:43／16:45"),
+        ("支笏湖 → 丸駒温泉", "旅馆免费送迎", "20 分", "免费", "仅 15:27／17:30 ・ 需 WEB 事前预约（待确认）"),
+        ("支笏湖 → 新千歳空港", "北海道中央バス", "约 49 分", "1,260 円／人", "12/29 12:50 発 → 13:39 着"),
+    ]
+    rows_html = "".join(
+        f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td class=num>{esc(c)}</td><td class=num>{esc(d)}</td><td>{esc(e)}</td></tr>"
+        for a, b, c, d, e in tr
+    )
+    transit = f"""
+<section class="sec" id="transit">
+  <h2>交通速查 <span class="num">MOVE</span></h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>区间</th><th>方式</th><th>时间</th><th>费用</th><th>备注</th></tr></thead>
+    <tbody>{rows_html}</tbody>
+  </table></div>
+  <div class="swipe">← 表格可左右滑动 →</div>
+</section>"""
+
+    lgroups = "".join(
+        f'<details><summary>{esc(name)}（{len(items)}）</summary><div class="items">'
+        + "".join(link_html(x) for x in items) + "</div></details>"
+        for name, items in LINK_GROUPS
+    )
+    links_sec = f"""
+<section class="sec" id="links">
+  <h2>链接总表 <span class="num">LINKS</span></h2>
+  <div class="block lgroups" style="padding:0">{lgroups}</div>
+</section>"""
+
+    footer = f"""
+<footer>
+  <div class="src">资料来源：Obsidian 项目笔记《202612🎯爸妈日本旅游》＋ v3 实际预订版。<br>
+  已订金额・航班号・预约号照抄原始记录；标 ⚠ 的条目尚未确认，不是事实。<br>
+  图片：Wikimedia Commons（CC）／旅馆官网，仅供参考。<br>
+  更新 {UPDATED}</div>
+</footer>"""
+
+    js = r"""
 (function(){
-  var key='hk2026-'+document.body.dataset.day;
-  var items=[].slice.call(document.querySelectorAll('.tl li'));
-  var fill=document.getElementById('pfill'), cnt=document.getElementById('pcnt');
-  var state={};
-  try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
-  function paint(){
-    var n=0;
-    items.forEach(function(li,i){
-      if(state[i]){li.classList.add('done');n++}else{li.classList.remove('done')}
-    });
-    if(reset){reset.parentNode.style.display = n? 'block':'none'}
-    if(fill){fill.style.width=(items.length?Math.round(n/items.length*100):0)+'%'}
-    if(cnt){cnt.textContent=n+'/'+items.length}
+  var tabs=[].slice.call(document.querySelectorAll('.dtab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var KEY='trip-dec2026-v4-done';
+  var done={}; try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function show(n,scroll){
+    n=Math.max(1,Math.min(5,n));
+    tabs.forEach(function(t){t.classList.toggle('on',+t.dataset.d===n)});
+    panels.forEach(function(p){p.classList.toggle('hide',p.id!=='day-'+n)});
+    try{history.replaceState(null,'','#day-'+n)}catch(e){}
+    if(scroll){var nav=document.querySelector('.daynav');var y=nav?nav.getBoundingClientRect().bottom+window.scrollY-1:0;
+      if(window.scrollY>y)window.scrollTo({top:y,behavior:'smooth'});}
   }
-  items.forEach(function(li,i){
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.d,true)})});
+  [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){
+    b.addEventListener('click',function(){show(+b.dataset.go,true)});
+  });
+  [].slice.call(document.querySelectorAll('.tl li')).forEach(function(li){
+    var k=li.dataset.k; if(done[k])li.classList.add('done');
     li.addEventListener('click',function(){
-      state[i]=!state[i];
-      try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}
-      paint();
+      li.classList.toggle('done'); done[k]=li.classList.contains('done');
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
     });
   });
-  var reset=document.getElementById('preset');
-  if(reset){reset.addEventListener('click',function(ev){
-    ev.preventDefault();
-    if(confirm('要清空这一天的勾选吗？')){state={};try{localStorage.removeItem(key)}catch(e){};paint();}
-  });}
-  paint();
+  var m=location.hash.match(/day-(\d)/); show(m?+m[1]:1,false);
 })();
 """
 
-def esc(s): return html.escape(s, quote=True)
-
-def shell(title, body, back="./", day=None, dock="", cls="", sub="5 天 4 晚"):
-    backhtml = f'<a class="back" href="{back}">‹ 返回</a>' if back else ''
-    bar = f'<div class="bar">{backhtml}<div class="ttl">{title}</div><div class="sub">{sub}</div></div>'
-    script = f"<script>{JS_CHECK}</script>" if day else ""
-    return f"""<!DOCTYPE html>
-<html lang="zh-CN"><head>
+    html_doc = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fbfaf7">
-<title>{title} · 爸妈北海道 12/25–12/29</title>
-<link rel="stylesheet" href="assets/style.css?v=20261209d">
+<meta name="theme-color" content="#15324e">
+<title>和爸妈的北海道 5 天 4 晚 · 2026.12.25–12.29</title>
+<meta name="description" content="2026年12月25–29日 和爸妈的北海道行程：札幌 3 晚 + 支笏湖丸駒温泉 1 晚。已订住宿与航班、每天时间轴、交通速查、待确认清单。">
+<style>{CSS}</style>
 </head>
-<body class="{cls}" data-day="{day or ''}">
-{bar}
-<div class="wrap { 'hasdock' if dock else '' }">
-{body}
+<body>
+<div class="wrap">
+{hero}
+{nav}
+{''.join(panels)}
+{stays}
+{pending_sec}
+{transit}
+{links_sec}
+{footer}
 </div>
-{dock}
-{script}
-</body></html>"""
+<script>{js}</script>
+</body>
+</html>
+"""
+    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html_doc)
+    print("wrote index.html", len(html_doc), "bytes")
 
-def render_links(items):
-    rows = "\n".join(
-        f'<a href="{u}" target="_blank" rel="noopener"><span class="ic">{ic}</span><span class="lb">{lb}</span><span class="ch">›</span></a>'
-        if kind != "tel" else
-        f'<div class="telrow"><span class="ic">{ic}</span><span class="lb">{lb}</span><a class="ch" href="{u}">拨号</a></div>'
-        for ic, lb, u, kind in items)
-    return f'<div class="linklist">\n{rows}\n</div>'
-
-def build_links():
-    parts = []
-    for title, items in LINK_GROUPS:
-        parts.append(f'<div class="linkgroup"><h3>{title}</h3>{render_links(items)}</div>')
-    body = """<header class="top">
-  <div class="eyebrow">12/25 – 12/29 用得到的</div>
-  <h1>全部链接</h1>
-  <div class="daytitle">点一下就能打开；电话可以直接拨</div>
-</header>
-<div class="ok">🔒 那一行要先登录 Airbnb 账号；日本官网在国内偶尔慢，打不开就换个网络。</div>
-""" + "\n".join(parts) + """
-<div class="btnrow"><a class="btn primary" href="./">回到总览</a><a class="btn" href="day-4.html">12/28 怎么走</a></div>
-<div class="foot">链接核对时间 2026-12-09 22:50 ／ 打不开的话告诉我，我换一个。</div>"""
-    return shell("全部链接", body, sub="53 个")
-
-def build_index():
-    def key_html(k):
-        parts = k.split(" ", 1)
-        if len(parts) == 2 and ":" in parts[0]:
-            return f"<b>{parts[0]}</b> {parts[1]}"
-        return k
-    cards = "\n".join(
-        f"""<a class="daycard" href="day-{d['n']}.html">
-  <div class="d"><b>{d['date']}</b><span>{d['wd']}</span></div>
-  <div class="tx"><b>{d['title']}</b><span>{key_html(d['key'])}</span></div>
-  <div class="thumb"><img src="{d.get('thumb', d['img'][0])}" alt=""></div>
-</a>""" for d in DAYS)
-    body = f"""<section class="hero">
-  <img src="assets/img/hero_shikotsu.jpg" alt="支笏湖的冬天">
-  <div class="in">
-    <div class="eb">爸妈日本行 · 北海道</div>
-    <h1>12月25日 – 12月29日</h1>
-    <p>札幌 3 晚 ＋ 支笏湖温泉 1 晚 · 三人</p>
-  </div>
-</section>
-
-<div class="ok">点日期看每天；勾掉做过的事会自动记住。</div>
-
-<div class="daylist">
-{cards}
-</div>
-
-<h2>住哪儿</h2>
-<div class="stay"><div class="thumb"><img src="assets/img/d3_clock.jpg" alt=""></div><div class="sx">
-<b>① 札幌・中央区 民宿（12/25 – 12/28）</b>
-<div class="meta">大通・すすきの 附近，走路能到地铁和超市。没有早餐，楼下便利店解决；门牌和钥匙方式出发前另发。</div>
-<div class="btnrow" style="margin-top:10px;grid-template-columns:1fr 1fr">
-  <a class="btn ghost" href="{SITES['airbnb_trips']}" target="_blank">🏠 Airbnb 行程</a>
-  <a class="btn ghost" href="{SITES['airbnb_cancel']}" target="_blank">📄 取消政策</a>
-</div></div></div>
-<div class="stay"><div class="thumb"><img src="assets/img/d4_onsen.jpg" alt=""></div><div class="sx">
-<b>② 支笏湖・丸駒温泉旅馆（12/28 – 12/29）</b>
-<div class="meta">国家公园里、湖边，湖侧和室、睡布团。一晚含早晚饭；露天温泉和湖水一样高。<br>预约号 <b>9661</b>（办入住时报名字即可）</div>
-<div class="btnrow" style="margin-top:10px;grid-template-columns:1fr 1fr">
-  <a class="btn" href="tel:{HOTEL[2]}">📞 打给旅馆</a>
-  <a class="btn" href="{mp('丸駒温泉旅館 千歳市')}" target="_blank">📍 看地图</a>
-</div>
-<div class="btnrow" style="grid-template-columns:1fr 1fr">
-  <a class="btn ghost" href="{SITES['marukoma_access']}" target="_blank">🚐 接送说明</a>
-  <a class="btn ghost" href="{SITES['marukoma_shuttle']}" target="_blank">🕘 预约接送</a>
-</div></div></div>
-
-<div class="warn"><h4>12/28 这天请按时间走</h4>
-去支笏湖的巴士一天只有 4 班，旅馆接送车只有 15:27 和 17:30 两班。<b>千歳站 14:43 那班是唯一能接上接送车的</b>，早到或晚到都会卡在巴士站（离旅馆还有 12 公里山路）。</div>
-
-<h2>交通速查</h2>
-<div class="stay">
-<div class="row"><span><a href="{SITES['jr']}" target="_blank">新千歳空港 → 札幌</a></span><span>JR 40 分 1,230 円</span></div>
-<div class="row"><span><a href="{SITES['jr']}" target="_blank">札幌 ⇄ 小樽</a></span><span>JR 32–40 分 800 円</span></div>
-<div class="row"><span><a href="{SITES['jr']}" target="_blank">札幌 → 千歳</a></span><span>JR 31 分 1,040 円</span></div>
-<div class="row"><span><a href="{SITES['chuo_pdf']}" target="_blank">千歳 → 支笏湖</a></span><span>巴士 44 分 1,140 円</span></div>
-<div class="row"><span><a href="{SITES['chuo_pdf']}" target="_blank">支笏湖 → 新千歳空港</a></span><span>巴士 52 分 1,260 円</span></div>
-<div class="row"><span><a href="{SITES['marukoma_shuttle']}" target="_blank">支笏湖 ⇄ 丸駒</a></span><span>旅馆接送车 20 分 免费</span></div>
-<div class="row"><span><a href="links.html">全部链接 ›</a></span><span>官网・预约・电话</span></div>
-</div>
-
-<h2>有事打给我</h2>
-<div class="btnrow">
-  <a class="btn primary" href="links.html">🔗 全部链接（地图・官网・预约）</a>
-  <a class="btn" href="tel:{ME[2]}">📞 {ME[1]}</a>
-</div>
-<div class="btnrow" style="grid-template-columns:1fr">
-  <a class="btn" href="day-4.html">📅 12/28 怎么走（最容易出错的一天）</a>
-</div>
-
-<div class="foot">更新 2026-12-09 ／ 行程以这里为准，出发前有变动我会改，链接不变。<br>
-<span class="credit">图片来源：支笏湖 Prosperosity (CC BY-SA 3.0)／札幌站 スミス1919 (CC BY-SA 4.0)／小樽運河 663highland (CC BY 2.5)／時計台 MiNe (CC BY 2.0)／JAL S5A-0043 (CC BY 4.0)，均来自 Wikimedia Commons；丸駒温泉露天風呂为旅馆官网照片。</span></div>"""
-    return shell("总览", body, back="", sub="5 天 4 晚")
-
-def build_day(d):
-    rows = []
-    for i,(t,c,note) in enumerate(d["rows"]):
-        key = "★" in note
-        note2 = note.replace("★","").strip()
-        cls = ' class="key"' if key else ''
-        badge = '<span class="badge">别错过</span>' if key else ''
-        n = f'<span class="n">{note2}</span>' if note2 else ''
-        rows.append(f'<li data-i="{i}"{cls}><div class="t">{t}</div><div class="c"><b>{badge}{c}</b>{n}</div><div class="ck">✓</div></li>')
-    rows = "\n".join(rows)
-    links = render_links(DAY_LINKS.get(d["n"], []))
-    tips = "".join(f"<li>{t}</li>" for t in d["tips"])
-    taxi = ""
-    if d.get("taxi"):
-        taxi = f"""<div class="taxi"><div class="lbl">给出租车司机看</div><div class="jp">{esc(d['taxi'])}</div>
-<div class="lbl" style="margin-top:6px">丸駒温泉旅館 ／ 0123-25-2341</div></div>"""
-    prev_a = f'<a href="day-{d["n"]-1}.html">‹ 前一天</a>' if d["n"]>1 else '<a class="off">‹ 前一天</a>'
-    next_a = f'<a href="day-{d["n"]+1}.html">后一天 ›</a>' if d["n"]<len(DAYS) else '<a class="off">后一天 ›</a>'
-    dock = f'<div class="dock">{prev_a}<a class="mid" href="./">总览</a>{next_a}</div>'
-    body = f"""<div class="banner"><img src="{d['img'][0]}" alt=""><div class="bcap">{d['img'][1]}</div></div>
-<header class="top" style="border-bottom-width:2px">
-  <div class="eyebrow">第 {d['n']} 天 · {d['tag']}</div>
-  <h1>{d['date'].replace('/', '月')}日 {d['wd']}</h1>
-  <div class="daytitle">{d['title']}</div>
-</header>
-
-<div class="progress"><span>已完成 <b id="pcnt">0/0</b></span><div class="bar2"><i id="pfill"></i></div></div>
-<div class="hint">点一下整行就打勾（关掉再开还在）</div>
-
-<ul class="tl">
-{rows}
-</ul>
-<div class="ok" style="margin-top:16px"><h4>这一天的提醒</h4><ul style="margin:6px 0 0;padding-left:20px">{tips}</ul></div>
-<div class="note" style="margin-top:10px"><b>下一步：</b>{d['next_hint']}</div>
-{taxi}
-
-<h2 style="font-size:16px;margin-top:22px">这一天的链接</h2>
-{links}
-<div class="btnrow" style="grid-template-columns:1fr;margin-top:10px"><a class="btn ghost" href="links.html">🔗 全部链接（官网・预约・电话）</a></div>
-
-<div class="btnrow">
-  <a class="btn" href="tel:{ME[2]}">📞 打给我（我的日本号）</a>
-  <a class="btn" href="#" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false;">↑ 回到开头</a>
-</div>
-<div class="clearline" style="display:none"><a id="preset" href="#">清空今天的勾选</a></div>"""
-    return shell(f"{d['date']}", body, day=f"d{d['n']}", dock=dock, sub=f"{d['wd']}")
-
-def main():
-    os.makedirs(f"{OUT}/assets", exist_ok=True)
-    open(f"{OUT}/assets/style.css","w").write(CSS)
-    open(f"{OUT}/index.html","w").write(build_index())
-    for d in DAYS:
-        open(f"{OUT}/day-{d['n']}.html","w").write(build_day(d))
-    open(f"{OUT}/links.html","w").write(build_links())
-    for f in ("self.html","full-x7q4.html"):
-        fp=f"{OUT}/{f}"
-        if os.path.exists(fp): os.remove(fp)
-    print("built:", sorted(os.listdir(OUT)))
 
 if __name__ == "__main__":
-    main()
+    build()
