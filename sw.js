@@ -1,8 +1,8 @@
-/* 北海道 · 2026 冬 — v11 service worker
+/* 北海道 · 2026 冬 — v12 service worker
    navigation & index.html: network-first (2.5s timeout) -> cache
    static assets: stale-while-revalidate
 */
-const CACHE = 'trip-dec2026-v11';
+const CACHE = 'trip-dec2026-v12';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/img/hero_app.jpg',
