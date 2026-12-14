@@ -4,7 +4,7 @@
 数据源：Obsidian 项目笔记《202612🎯爸妈日本旅游.md》+ 旧版 v3 build.py
 用法：python3 build.py 然后 git add -A && git commit && git push
 """
-import os, html
+import os, html, re
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 UPDATED = "2026-12-14"
@@ -263,6 +263,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-size:17px;line-height:1
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans JP","Microsoft YaHei",sans-serif;
   -webkit-font-smoothing:antialiased;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .wrap{max-width:640px;margin:0 auto}
+a.pl{color:#0f4d84;text-decoration:none;border-bottom:1px dotted #5b8db8;padding:3px 1px;margin:-3px -1px;background:linear-gradient(transparent 68%,#dce9f6 68%)}
+a.pl::after{content:"↗";font-size:.68em;opacity:.55;margin-left:1px;vertical-align:.15em}
+.legend{font-size:12px;color:var(--muted);padding:2px 16px 6px}
 a{color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(21,50,78,.25)}
 .hero{position:relative;height:min(46vh,340px);min-height:240px;overflow:hidden;background:var(--navy)}
 .hero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
@@ -400,6 +403,91 @@ def link_html(item):
     return f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(icon)} <span>{label}</span></a>'
 
 
+# ---------------------------------------------------------------- 地点 → 谷歌地图
+# 日本地点用日文原名；没把握精确点位的一律用通用搜索链接（不编坐标）
+PLACES = {
+ "新千歳机场": "新千歳空港",
+ "新千歳空港": "新千歳空港",
+ "新千歳": "新千歳空港",
+ "空港": "新千歳空港",
+ "羽田机场": "羽田空港 第1ターミナル",
+ "羽田 T1": "羽田空港 第1ターミナル",
+ "羽田": "羽田空港",
+ "札幌站": "JR札幌駅",
+ "札幌駅": "JR札幌駅",
+ "札幌市中央区": "札幌市中央区",
+ "大通公园": "大通公園",
+ "大通公園": "大通公園",
+ "大通": "大通公園",
+ "すすきの": "すすきの 札幌",
+ "小樽站": "JR小樽駅",
+ "小樽駅": "JR小樽駅",
+ "小樽运河": "小樽運河",
+ "小樽運河": "小樽運河",
+ "堺町通り": "小樽 堺町通り",
+ "堺町通": "小樽 堺町通り",
+ "堺町": "小樽 堺町通り",
+ "寿司屋通り": "小樽 寿司屋通り",
+ "LeTAO": "ルタオ 本店 小樽",
+ "音乐盒堂": "小樽オルゴール堂 本館",
+ "二条市場": "二条市場 札幌",
+ "札幌市時計台": "札幌市時計台",
+ "時計台": "札幌市時計台",
+ "大丸": "大丸札幌店",
+ "PARCO": "札幌PARCO",
+ "狸小路": "狸小路商店街",
+ "白い恋人パーク": "白い恋人パーク",
+ "千歳駅前": "千歳駅前",
+ "千歳駅": "JR千歳駅",
+ "千歳站前": "千歳駅前",
+ "千歳站": "JR千歳駅",
+ "支笏湖バスターミナル": "支笏湖温泉バスターミナル",
+ "支笏湖巴士站": "支笏湖温泉バスターミナル",
+ "支笏湖站": "支笏湖温泉バスターミナル",
+ "支笏湖温泉街": "支笏湖温泉街",
+ "温泉街": "支笏湖温泉街",
+ "丸駒温泉旅館": "丸駒温泉旅館",
+ "丸駒温泉": "丸駒温泉旅館",
+ "丸駒": "丸駒温泉旅館",
+ "游客中心": "支笏湖ビジターセンター",
+ "支笏湖温泉": "支笏湖温泉",
+ "支笏湖": "支笏湖",
+}
+_PLACE_RE = re.compile("(" + "|".join(re.escape(k) for k in sorted(PLACES, key=len, reverse=True)) + ")")
+_MAP = "https://www.google.com/maps/search/?api=1&query="
+
+def map_url(name):
+    return _MAP + _q(PLACES[name])
+
+def _linkify_text(txt):
+    def rep(m):
+        name = m.group(0)
+        return f'<a class="pl" href="{esc(map_url(name))}" target="_blank" rel="noopener">{name}</a>'
+    return _PLACE_RE.sub(rep, txt)
+
+def linkify_body(doc):
+    """把正文文字节点里的地名变成谷歌地图链接；跳过已有 <a>、脚本、样式、head。"""
+    i = doc.index("</head>")
+    head, body = doc[:i], doc[i:]
+    parts = re.split(r"(<[^>]+>)", body)
+    out, in_a, skip, depth_skip = [], False, False, 0
+    for p in parts:
+        if p.startswith("<"):
+            low = p.lower()
+            if low.startswith("<a ") or low == "<a>" or low.startswith("<a\n"):
+                in_a = True
+            elif low.startswith("</a"):
+                in_a = False
+            elif low.startswith("<script") or low.startswith("<style") or low.startswith("<title"):
+                skip = True
+            elif low.startswith("</script") or low.startswith("</style") or low.startswith("</title"):
+                skip = False
+            out.append(p)
+        else:
+            out.append(p if (in_a or skip) else _linkify_text(p))
+    return head + "".join(out)
+
+
 def build():
     hero = f"""
 <header class="hero">
@@ -417,6 +505,7 @@ def build():
   <div class="fact"><span class="k">回程</span><span class="v"><b>JL518</b>　12/29 新千歳 17:10 → 羽田 19:00</span></div>
   <div class="fact"><span class="k">住宿</span><span class="v">Airbnb 札幌市中央区 3 晚（已付）＋ 丸駒温泉旅館 1 晚（現地決済）</span></div>
 </div>
+<div class="legend">📍 蓝色带下划线的地名都能点，直接打开谷歌地图</div>
 """
     DOT = '<span class="dot"></span>'
     tabs = "".join(
@@ -621,6 +710,7 @@ def build():
 </body>
 </html>
 """
+    html_doc = linkify_body(html_doc)
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(html_doc)
     print("wrote index.html", len(html_doc), "bytes")
