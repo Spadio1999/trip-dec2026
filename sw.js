@@ -1,5 +1,5 @@
 /* 北海道 · 2026 冬 — offline-first service worker */
-const CACHE = 'trip-dec2026-v7';
+const CACHE = 'trip-dec2026-v8';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './assets/img/hero_app.jpg',
