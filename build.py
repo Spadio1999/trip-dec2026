@@ -4,7 +4,7 @@
 数据源：Obsidian 项目笔记《202612🎯爸妈日本旅游.md》+ 旧版 v3 build.py
 用法：python3 build.py 然后 git add -A && git commit && git push
 """
-import os, html, re
+import os, html, re, shutil
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 UPDATED = "2026-12-14"
@@ -1181,7 +1181,8 @@ self.addEventListener('fetch', function(event){
 <meta name="apple-mobile-web-app-title" content="北海道">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
 <title>北海道 · 2026 冬</title>
 <meta name="description" content="2026年12月25–29日 和爸妈的北海道行程：札幌 3 晚 + 支笏湖丸駒温泉 1 晚。已订住宿与航班、每天时间轴、交通速查、待确认清单。">
 <style>{CSS}</style>
@@ -1277,6 +1278,7 @@ self.addEventListener('fetch', function(event){
         f.write(manifest)
     with open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8") as f:
         f.write(sw)
+    shutil.copy(os.path.join(OUT, "assets", "apple-touch-icon.png"), os.path.join(OUT, "apple-touch-icon.png"))
     print("wrote index.html", len(html_doc), "bytes; manifest + sw")
 
 
