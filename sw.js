@@ -1,8 +1,8 @@
-/* 北海道 · 2026 冬 — v12 service worker
+/* 北海道 · 2026 冬 — v13 service worker
    navigation & index.html: network-first (2.5s timeout) -> cache
    static assets: stale-while-revalidate
 */
-const CACHE = 'trip-dec2026-v12';
+const CACHE = 'trip-dec2026-v13';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/img/hero_app.jpg',
@@ -28,7 +28,7 @@ function isNavigation(req, url){
 function networkFirst(req){
   return new Promise(function(resolve){
     var settled = false;
-    function finish(res, fromCache){
+    function finish(res){
       if(settled || !res) return false;
       settled = true;
       clearTimeout(timer);
@@ -38,7 +38,7 @@ function networkFirst(req){
     function fallback(){
       return caches.match(req, {ignoreSearch: true}).then(function(hit){
         return hit || caches.match('./index.html');
-      }).then(function(res){ finish(res, true); });
+      }).then(function(res){ finish(res); });
     }
     var timer = setTimeout(fallback, 2500);
     fetch(new Request(req, {cache: 'no-store'})).then(function(res){
@@ -46,7 +46,7 @@ function networkFirst(req){
         var copy = res.clone();
         caches.open(CACHE).then(function(c){ c.put(req, copy); });
       }
-      finish(res, false);
+      finish(res);
     }).catch(function(){
       if(!settled) fallback();
     });
