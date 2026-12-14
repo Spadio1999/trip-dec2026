@@ -558,6 +558,7 @@ details.disc .body a.linkrow + a.linkrow{box-shadow:0 -.5px 0 var(--hair2)}
 
 /* ---------- 页脚 ---------- */
 footer{padding:16px 20px 12px;color:var(--ink3);font-size:11px;line-height:1.7;letter-spacing:-.002em}
+footer .ver{margin-top:8px;font-size:10px;letter-spacing:.06em;opacity:.75;font-variant-numeric:tabular-nums}
 
 /* ---------- 响应式 ---------- */
 @media (min-width:600px){
@@ -887,7 +888,8 @@ def build():
 <footer>
   北海道 · 2026 冬 · 12月25日 – 29日<br>
   资料来源：Obsidian《202612🎯爸妈日本旅游》＋ v3 实际预订版。已订金额・航班号・预约号照抄原始记录；标「待确认」的条目尚未确认，不是事实。<br>
-  图片：Wikimedia Commons（CC）／旅馆官网；封面与支笏湖图为 AI 原创。更新 {UPDATED}
+  图片：Wikimedia Commons（CC）／旅馆官网；封面与支笏湖图为 AI 原创。
+  <div class="ver">v10 · 2026-12-14 22:20</div>
 </footer>"""
 
     js = r"""
@@ -1121,9 +1123,12 @@ def build():
   ]
 }
 """
-    sw = """/* 北海道 · 2026 冬 — offline-first service worker */
-const CACHE = 'trip-dec2026-v9';
-const ASSETS = [
+    sw = """/* 北海道 · 2026 冬 — v10 service worker
+   navigation & index.html: network-first (2.5s timeout) -> cache
+   static assets: stale-while-revalidate
+*/
+const CACHE = 'trip-dec2026-v10';
+const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/img/hero_app.jpg',
   './assets/img/d1_station.jpg', './assets/img/d2_otaru.jpg', './assets/img/d3_clock.jpg',
@@ -1132,7 +1137,7 @@ const ASSETS = [
 ];
 self.addEventListener('install', function(event){
   event.waitUntil(
-    caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); })
+    caches.open(CACHE).then(function(c){ return c.addAll(SHELL); }).then(function(){ return self.skipWaiting(); })
   );
 });
 self.addEventListener('activate', function(event){
@@ -1142,26 +1147,59 @@ self.addEventListener('activate', function(event){
     }).then(function(){ return self.clients.claim(); })
   );
 });
+function isNavigation(req, url){
+  return req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+}
+function networkFirst(req){
+  return new Promise(function(resolve){
+    var settled = false;
+    function finish(res, fromCache){
+      if(settled || !res) return false;
+      settled = true;
+      clearTimeout(timer);
+      resolve(res);
+      return true;
+    }
+    function fallback(){
+      return caches.match(req, {ignoreSearch: true}).then(function(hit){
+        return hit || caches.match('./index.html');
+      }).then(function(res){ finish(res, true); });
+    }
+    var timer = setTimeout(fallback, 2500);
+    fetch(new Request(req, {cache: 'no-store'})).then(function(res){
+      if(res && res.status === 200){
+        var copy = res.clone();
+        caches.open(CACHE).then(function(c){ c.put(req, copy); });
+      }
+      finish(res, false);
+    }).catch(function(){
+      if(!settled) fallback();
+    });
+  });
+}
+function staleWhileRevalidate(req){
+  return caches.match(req, {ignoreSearch: true}).then(function(cached){
+    var network = fetch(req).then(function(res){
+      if(res && res.status === 200 && res.type === 'basic'){
+        var copy = res.clone();
+        caches.open(CACHE).then(function(c){ c.put(req, copy); });
+      }
+      return res;
+    }).catch(function(){ return null; });
+    if(cached) return cached;
+    return network.then(function(res){ return res || caches.match('./index.html'); });
+  });
+}
 self.addEventListener('fetch', function(event){
   var req = event.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  event.respondWith(
-    caches.match(req, {ignoreSearch: true}).then(function(hit){
-      if (hit) return hit;
-      return fetch(req).then(function(res){
-        if (res && res.status === 200 && res.type === 'basic') {
-          var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put(req, copy); });
-        }
-        return res;
-      }).catch(function(){
-        if (req.mode === 'navigate') return caches.match('./index.html');
-        return caches.match('./index.html');
-      });
-    })
-  );
+  if (isNavigation(req, url)) {
+    event.respondWith(networkFirst(req));
+  } else {
+    event.respondWith(staleWhileRevalidate(req));
+  }
 });
 """
 
