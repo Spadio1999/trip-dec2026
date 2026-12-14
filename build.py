@@ -252,173 +252,205 @@ LINK_GROUPS = [
 # ---------------------------------------------------------------- 样式
 CSS = r"""
 /* ============================================================
-   ART DIRECTION — 「精密」/ Machined minimal
-   Apple hardware-page + Braun/Dieterms discipline: an 8px grid,
-   anodized-aluminum card surfaces (hairline edge + faint inner
-   highlight, never fat shadows), SF type with optical tracking,
-   one accent blue, monospaced-feel tabular numerals, single-stroke
-   geometric icons, and short spring-settled motion that reads like
-   a detent click. No texture, no ornament, no decorative stroke.
+   v7 — 「Instrument」: an Apple Design Award-grade travel app shell.
+   8px grid, anodized panels (hairline + inner highlight),
+   SF type with optical tracking, tabular numerals, one accent blue,
+   spring-settled motion, real iOS patterns: tab bar, large-title
+   collapse onto a frosted bar, bottom sheets with drag-to-dismiss.
    ============================================================ */
 :root{
-  --bg:#f2f2f7; --card:#ffffff; --cardGrad:linear-gradient(180deg,#ffffff 0%,#fafafc 100%);
+  --bg:#f2f2f7; --card:#ffffff; --cardGrad:linear-gradient(180deg,#ffffff 0%,#fbfbfd 100%);
   --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
-  --hair:rgba(0,0,0,.12); --hair2:rgba(0,0,0,.07);
+  --hair:rgba(0,0,0,.13); --hair2:rgba(0,0,0,.08);
   --edge:rgba(0,0,0,.12); --hi:rgba(255,255,255,.95);
   --accent:#0071e3; --accentSoft:rgba(0,113,227,.10);
-  --orange:#b25000; --orangeSoft:rgba(255,149,0,.12);
-  --seg:rgba(118,118,128,.16); --thumb:#ffffff;
-  --blur:rgba(251,251,253,.74);
-  --ease:cubic-bezier(.2,0,0,1); --spring:cubic-bezier(.32,1.28,.46,1);
+  --orange:#c2410c; --orangeSoft:rgba(255,149,0,.13);
+  --green:#248a3d; --greenSoft:rgba(52,199,89,.14);
+  --bar:rgba(249,249,251,.72); --sheet:#f2f2f7;
+  --ease:cubic-bezier(.2,0,0,1); --spring:cubic-bezier(.32,1.28,.46,1); --sheetEase:cubic-bezier(.32,.72,0,1);
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#000000; --card:#1c1c1e; --cardGrad:linear-gradient(180deg,#202022 0%,#19191b 100%);
-    --ink:#f5f5f7; --ink2:#a1a1a6; --ink3:#86868b;
+    --ink:#f5f5f7; --ink2:#a1a1a6; --ink3:#8e8e93;
     --hair:rgba(255,255,255,.15); --hair2:rgba(255,255,255,.09);
     --edge:rgba(255,255,255,.13); --hi:rgba(255,255,255,.08);
-    --accent:#2997ff; --accentSoft:rgba(41,151,255,.16);
-    --orange:#ff9f0a; --orangeSoft:rgba(255,159,10,.16);
-    --seg:rgba(118,118,128,.24); --thumb:#636366;
-    --blur:rgba(22,22,23,.72);
+    --accent:#2997ff; --accentSoft:rgba(41,151,255,.17);
+    --orange:#ff9f0a; --orangeSoft:rgba(255,159,10,.17);
+    --green:#30d158; --greenSoft:rgba(48,209,88,.16);
+    --bar:rgba(24,24,26,.76); --sheet:#1c1c1e;
   }
 }
 *{box-sizing:border-box;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;background:var(--bg)}
+html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","PingFang SC",system-ui,sans-serif;
-  font-size:17px;line-height:1.47;letter-spacing:-.022em;
-  -webkit-font-smoothing:antialiased;
-  padding-bottom:calc(16px + env(safe-area-inset-bottom));}
-.wrap{max-width:600px;margin:0 auto;padding:0 16px}
+  font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none}
+body.sheet-open{overflow:hidden}
+button{font:inherit;color:inherit}
 a{color:var(--accent);text-decoration:none}
 a.pl{color:var(--accent);text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:2.5px;
   text-decoration-color:color-mix(in srgb,var(--accent) 50%,transparent);
   padding:4px 1px;margin:-4px -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px}
 a.pl::after{content:"↗";font-size:.62em;opacity:.6;margin-left:1px;vertical-align:.35em;text-decoration:none;display:inline-block}
 a.pl:active{background:var(--accentSoft)}
-.nolink{pointer-events:none}
-svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:600px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.pad{padding-left:16px;padding-right:16px}
 
-/* ---------- 页头：留白 + 精准排版 ---------- */
-.hero{padding:calc(44px + env(safe-area-inset-top)) 0 24px}
-.hero .meta{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ink3)}
-.hero .meta .rule{width:24px;height:1px;background:var(--ink3);opacity:.5}
-.hero h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
-  font-size:clamp(3rem,14vw,4rem);font-weight:700;letter-spacing:-.045em;line-height:1.02;margin:12px 0 10px}
-.hero .sub{font-size:19px;font-weight:500;letter-spacing:-.02em;color:var(--ink2);line-height:1.35}
-.hero .sub b{color:var(--ink);font-weight:600}
-.hero .est{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;letter-spacing:-.005em;color:var(--ink2)}
-.hero .est .led{width:6px;height:6px;border-radius:50%;background:#30d158;box-shadow:0 0 0 3px rgba(48,209,88,.16)}
+/* ---------- 毛玻璃折叠导航 ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:env(safe-area-inset-top);
+  background:transparent;-webkit-backdrop-filter:blur(0) saturate(100%);backdrop-filter:blur(0) saturate(100%);
+  transition:background-color .28s var(--ease),box-shadow .28s var(--ease)}
+.topbar.scrolled{background:var(--bar);box-shadow:0 .5px 0 var(--hair);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.topbar .inner{max-width:600px;margin:0 auto;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;
+  opacity:0;transform:translateY(6px);transition:opacity .2s var(--ease),transform .3s var(--spring)}
+.topbar.scrolled .inner{opacity:1;transform:none}
+.topbar .nt{font-size:17px;font-weight:600;letter-spacing:-.022em}
+.topbar .ns{font-size:12px;color:var(--ink3);letter-spacing:.02em;font-variant-numeric:tabular-nums}
 
-/* ---------- 卡片：铝合金面板质感 ---------- */
+/* ---------- 通用：大标题页头 ---------- */
+.largehead{padding:calc(56px + env(safe-area-inset-top)) 16px 20px}
+.largehead .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ink3)}
+.largehead h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
+  font-size:clamp(2.5rem,11.5vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.04;margin:8px 0 6px}
+.largehead .sub{font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--ink2);line-height:1.35}
+
+/* ---------- 卡片材质 ---------- */
 .card{background:var(--cardGrad);border-radius:16px;
   box-shadow:inset 0 1px 0 var(--hi),0 0 0 .5px var(--edge),0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.10);
   overflow:hidden;margin:0 0 16px}
-.row{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;position:relative}
-.row + .row::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
-.row.inset + .row::before{left:72px}
-.kv{display:flex;gap:14px;align-items:baseline;padding:10px 16px;position:relative;font-size:15px;line-height:1.4}
-.kv + .kv::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
-.kv .k{flex:none;width:52px;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;padding-top:2px}
-.kv .v{flex:1;min-width:0;letter-spacing:-.01em}
-.kv .v b{font-weight:600}
-.kv .v .tnum{font-variant-numeric:tabular-nums;letter-spacing:0}
-.cardfoot{padding:8px 16px 10px;font-size:12px;color:var(--ink3);letter-spacing:-.005em;line-height:1.45;position:relative}
+.glass{background:color-mix(in srgb,var(--card) 74%,transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.cardpad{padding:14px 16px}
+.rowline{display:flex;gap:12px;padding:12px 16px;position:relative}
+.rowline + .rowline::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
+.cardfoot{padding:8px 16px 11px;font-size:12px;color:var(--ink3);letter-spacing:-.005em;line-height:1.45;position:relative}
 .cardfoot::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair2)}
 
-/* ---------- 吸顶导航：毛玻璃 + 折叠标题 + 分段控件 ---------- */
-.topbar{position:sticky;top:0;z-index:50;margin:0 -16px 16px;padding:0 16px;
-  padding-top:env(safe-area-inset-top);
-  background:transparent;transition:background-color .28s var(--ease),box-shadow .28s var(--ease);
-  -webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%)}
-.topbar.scrolled{background:var(--blur);box-shadow:0 .5px 0 var(--hair);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
-.navrow{display:flex;align-items:center;justify-content:space-between;height:0;opacity:0;overflow:hidden;
-  transition:height .3s var(--ease),opacity .18s linear}
-.topbar.scrolled .navrow{height:44px;opacity:1}
-.navrow .nt{font-size:17px;font-weight:600;letter-spacing:-.022em}
-.navrow .nm{font-size:12px;color:var(--ink3);letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.seg{position:relative;display:flex;background:var(--seg);border-radius:9px;padding:2px;height:36px;margin-bottom:8px}
-.thumbbar{position:absolute;z-index:0;top:2px;bottom:2px;left:0;width:0;border-radius:7px;background:var(--thumb);
-  box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04),0 0 0 .5px rgba(0,0,0,.04);
-  transition:transform .42s var(--spring),width .42s var(--spring);will-change:transform,width;pointer-events:none}
-@media (prefers-color-scheme: dark){.thumbbar{box-shadow:0 3px 8px rgba(0,0,0,.45),0 0 0 .5px rgba(255,255,255,.04)}}
-.segbtn{z-index:1;flex:1;min-width:0;border:0;background:transparent;color:var(--ink2);font:inherit;cursor:pointer;position:relative;
-  border-radius:7px;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.12;
-  transition:color .2s var(--ease),transform .1s ease-out;-webkit-appearance:none}
-.segbtn .sd{font-size:13px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.segbtn .sw{font-size:9.5px;font-weight:500;letter-spacing:.02em;opacity:.8}
-.segbtn.on{color:var(--ink)}
-.segbtn:active{transform:scale(.96)}
-.segbtn .dot{position:absolute;top:4px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--orange)}
-.segbtn.hide,.panel.hide{display:none}
+/* ---------- Tab 页 ---------- */
+.tabpage{display:none}
+.tabpage.on{display:block;animation:tabIn .36s var(--sheetEase)}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* ---------- 每天面板 ---------- */
-.panel{padding:4px 0 0}
-.panel:not(.hide){animation:dayIn .34s var(--ease)}
-@keyframes dayIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.dayhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 4px 12px}
-.dayhead .eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase;font-variant-numeric:tabular-nums}
-.dayhead h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
-  font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.12;margin:4px 0 0}
-.dayhead .tag{font-size:13px;color:var(--ink3);letter-spacing:-.005em;margin-top:6px}
-.dayhead .warn{flex:none;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--orange);
-  background:var(--orangeSoft);padding:3px 8px;border-radius:999px;white-space:nowrap;margin-bottom:2px}
+/* ---------- 行程 Hero ---------- */
+.hero{position:relative;height:340px;overflow:hidden;background:#1d1d1f}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:36% 50%;display:block;filter:saturate(.82) contrast(1.04)}
+.hero .scrim{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.06) 55%,rgba(0,0,0,.78) 100%)}
+.hero .ht{position:absolute;left:20px;right:20px;top:calc(20px + env(safe-area-inset-top));
+  font-size:11px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.85)}
+.hero .hf{position:absolute;left:20px;right:20px;bottom:44px;color:#fff}
+.hero h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
+  font-size:clamp(2.6rem,12vw,3.2rem);font-weight:700;letter-spacing:-.045em;line-height:1.02;margin:0 0 6px}
+.hero .hsub{font-size:15px;font-weight:500;letter-spacing:-.015em;color:rgba(255,255,255,.86)}
 
-/* 图片卡 */
-.shot{position:relative;border-radius:16px;overflow:hidden;margin:0 0 16px;
-  box-shadow:0 0 0 .5px var(--edge),0 8px 24px -14px rgba(0,0,0,.22)}
-.shot img{width:100%;height:176px;object-fit:cover;display:block;background:#d2d2d7}
-.shot .cap a.pl{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
-.shot .cap{position:absolute;right:10px;bottom:10px;font-size:11px;color:#fff;letter-spacing:.01em;
-  background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-  padding:3px 8px;border-radius:6px}
-.shot .dayno{position:absolute;left:12px;top:10px;font-size:11px;font-weight:600;letter-spacing:.1em;color:#fff;
-  background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-  padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+/* ---------- 倒数卡 ---------- */
+.countdown{display:flex;align-items:center;gap:16px;margin:-26px 16px 24px;padding:14px 16px;border-radius:20px;position:relative;z-index:2}
+.ringwrap{position:relative;width:68px;height:68px;flex:none}
+.ringwrap svg{width:68px;height:68px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--hair);stroke-width:6}
+.ring-fg{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .8s var(--sheetEase)}
+.ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring-num b{font-size:22px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ring-num span{font-size:9px;font-weight:600;color:var(--ink3);margin-top:2px;letter-spacing:.02em}
+.cd-info{min-width:0;flex:1}
+.cd-title{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.cd-sub{font-size:13px;color:var(--ink2);letter-spacing:-.005em;margin-top:2px;font-variant-numeric:tabular-nums}
+.cd-meta{font-size:11.5px;color:var(--ink3);margin-top:5px;letter-spacing:-.002em}
 
-/* 关键卡 */
-.keycard{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 16px}
-.keycard .badge{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accentSoft);color:var(--accent);
-  display:grid;place-items:center;box-shadow:inset 0 1px 0 var(--hi)}
-.keycard .badge svg{width:18px;height:18px;stroke-width:2}
-.keycard .lt{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
-.keycard .tx{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.35;margin-top:1px;text-wrap:balance}
+/* ---------- 章节 ---------- */
+.section{padding:0 16px}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 8px}
+.sechead h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
+  font-size:22px;font-weight:700;letter-spacing:-.028em;margin:0;line-height:1.2}
+.sechead .cap{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3)}
 
-/* 时间轴卡 */
-.tl{list-style:none;margin:0;padding:0;counter-reset:none}
-.tl li{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;position:relative;cursor:pointer;min-height:56px;
-  transition:background-color .12s linear,transform .12s ease-out;scroll-margin-top:100px}
-.tl li + li::before{content:"";position:absolute;left:78px;right:0;top:0;height:.5px;background:var(--hair)}
-.tl li:active{background:var(--accentSoft)}
-.tl .tm{flex:none;width:50px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
-  font-variant-numeric:tabular-nums;padding-top:1px}
-.tl .bd{flex:1;min-width:0}
-.tl .t1{font-size:16px;font-weight:500;letter-spacing:-.02em;line-height:1.4}
-.tl .t2{font-size:13px;color:var(--ink2);letter-spacing:-.005em;line-height:1.45;margin-top:2px}
-.tl .ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--hair);margin-top:1px;
-  display:grid;place-items:center;color:#fff;transition:background-color .24s var(--ease),border-color .24s var(--ease),transform .34s var(--spring)}
-.tl .ck svg{width:12px;height:12px;stroke-width:2.6;opacity:0;transform:scale(.4);transition:opacity .18s var(--ease),transform .34s var(--spring)}
-.tl li.done .t1,.tl li.done .tm{color:var(--ink3)}
-.tl li.done .ck{background:var(--accent);border-color:var(--accent)}
-.tl li.done .ck svg{opacity:1;transform:none}
-.tl li:active .ck{transform:scale(.9)}
+/* ---------- 行程列表 ---------- */
+.daylist{padding:0}
+.dayrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;background:transparent;text-align:left;
+  cursor:pointer;position:relative;min-height:72px;transition:background-color .12s linear}
+.dayrow + .dayrow::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
+.dayrow:active{background:var(--accentSoft)}
+.dayrow .dnum{flex:none;width:44px;font-size:26px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink3);line-height:1}
+.dayrow.cur .dnum{color:var(--accent)}
+.dayrow .dmid{flex:1;min-width:0}
+.dayrow .ddate,.dayrow .dtitle,.dayrow .dsub{display:block}
+.dayrow .ddate{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.dayrow .dtitle{font-size:17px;font-weight:600;letter-spacing:-.022em;line-height:1.3;margin-top:1px}
+.dayrow .dsub{font-size:13px;color:var(--ink2);letter-spacing:-.005em;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.dayrow .dtitle a.pl{color:inherit;text-decoration:none;pointer-events:none}
+.dayrow .dtitle a.pl::after{content:""}
+.dayrow .dsub a.pl{color:var(--ink2);text-decoration:none}
+.dayrow .dsub a.pl::after{content:""}
+.dayrow .dright{flex:none;display:flex;align-items:center;gap:6px;color:var(--ink3)}
+.dayrow .dprog{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0}
+.dayrow .chev{width:16px;height:16px;stroke-width:2}
+.footnote{font-size:12px;color:var(--ink3);padding:4px 20px 20px;line-height:1.55;letter-spacing:-.005em}
 
-/* 待确认 */
-.warncard{margin:0 0 16px}
-.warncard .wh{display:flex;align-items:center;gap:8px;padding:12px 16px 4px;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--orange);text-transform:uppercase}
-.warncard .wh svg{width:15px;height:15px;stroke-width:2.1}
-.warncard ul{list-style:none;margin:0;padding:0 16px 4px}
-.warncard li{position:relative;padding:7px 0 7px 14px;font-size:14px;line-height:1.45;color:var(--ink)}
-.warncard li::before{content:"";position:absolute;left:0;top:15px;width:5px;height:5px;border-radius:50%;background:var(--orange)}
-.warncard li + li{box-shadow:0 -.5px 0 var(--hair2)}
+/* ---------- 预订卡片 ---------- */
+.brow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 16px 2px}
+.brow .bt{font-size:17px;font-weight:600;letter-spacing:-.022em;line-height:1.3}
+.brow .bt a.pl{white-space:nowrap}
+.brow .price{font-size:18px;font-weight:600;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bsub{font-size:13px;color:var(--ink2);letter-spacing:-.005em;padding:3px 16px 8px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 16px 6px}
+.badge{font-size:10.5px;font-weight:600;letter-spacing:.02em;padding:3px 8px;border-radius:999px;background:var(--accentSoft);color:var(--accent);white-space:nowrap}
+.badge.warn{background:var(--orangeSoft);color:var(--orange)}
+.badge.gray{background:var(--hair2);color:var(--ink2)}
+.badge.ok{background:var(--greenSoft);color:var(--green)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:0 12px;font-size:14px;padding:2px 0 6px;margin:0}
+.meta dt{font-size:12px;color:var(--ink3);padding:7px 0 7px 16px;letter-spacing:-.005em}
+.meta dd{margin:0;padding:7px 16px 7px 0;min-width:0;letter-spacing:-.01em;line-height:1.4}
+.meta dt,.meta dd{position:relative}
+.meta dt::before,.meta dd::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair2)}
+.meta dt:first-of-type::before,.meta dd:first-of-type::before{display:none}
+.flight{display:flex;align-items:center;gap:10px;padding:11px 16px;position:relative;font-size:14px;letter-spacing:-.01em}
+.flight + .flight::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
+.flight .fn{font-weight:700;font-size:15px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;min-width:46px}
+.flight .rt{font-size:13px;color:var(--ink2);min-width:0}
+.flight .tm{font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--ink2);margin-left:auto;white-space:nowrap}
+.acopy{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--accentSoft);color:var(--accent);border-radius:999px;
+  min-height:34px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;margin-left:6px;vertical-align:1px;
+  transition:transform .12s ease-out,background-color .2s}
+.acopy:active{transform:scale(.94)}
+.acopy.copied{background:var(--greenSoft);color:var(--green)}
+.btnrows{padding:10px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-size:15px;font-weight:600;
+  letter-spacing:-.015em;cursor:pointer;border:0;width:100%;transition:transform .12s ease-out,opacity .12s;text-decoration:none}
+.bigbtn svg{width:17px;height:17px;stroke-width:2}
+.bigbtn.primary{background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-size:15px;font-weight:600;letter-spacing:-.015em;cursor:pointer;border:0;width:100%}
+.bigbtn.tinted{background:var(--accentSoft);color:var(--accent)}
+.bigbtn.gray{background:var(--hair2);color:var(--ink)}
+.bigbtn:active{transform:scale(.975);opacity:.85}
+.btnrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px 14px}
+.btnrows .btnrow2{padding:0}
 
-/* 折叠行 */
-details.disc{margin:0 0 16px}
-details.disc .card{margin:0}
+/* ---------- 待确认 ---------- */
+.pendlist{list-style:none;margin:0;padding:0;counter-reset:q}
+.pendlist li{counter-increment:q;position:relative;padding:13px 16px 13px 46px;font-size:15px;line-height:1.45;letter-spacing:-.015em}
+.pendlist li + li{box-shadow:0 -.5px 0 var(--hair)}
+.pendlist li::before{content:"0" counter(q);position:absolute;left:16px;top:14px;font-size:12px;font-weight:700;
+  color:var(--orange);font-variant-numeric:tabular-nums;letter-spacing:0}
+.pendlist li b{font-weight:600;color:var(--orange)}
+
+/* ---------- 速查 ---------- */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:12.5px;letter-spacing:-.005em}
+th,td{padding:10px 8px 10px 0;border-bottom:.5px solid var(--hair);text-align:left;white-space:nowrap;vertical-align:top}
+th:first-child,td:first-child{padding-left:16px}
+th:last-child,td:last-child{white-space:normal;min-width:132px;line-height:1.4}
+th{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;background:var(--hair2)}
+td:first-child{font-weight:600}
+td.num{font-variant-numeric:tabular-nums;letter-spacing:0}
+tr:last-child td{border-bottom:0}
+.swipe{font-size:11px;color:var(--ink3);padding:8px 16px 10px;letter-spacing:.01em}
+details.disc{position:relative}
+details.disc + details.disc::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
 details.disc summary{display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:48px;cursor:pointer;list-style:none;
-  font-size:15px;font-weight:500;letter-spacing:-.015em;color:var(--ink);position:relative}
+  font-size:15px;font-weight:500;letter-spacing:-.015em}
 details.disc summary::-webkit-details-marker{display:none}
 details.disc summary .chev{margin-left:auto;color:var(--ink3);transition:transform .3s var(--spring)}
 details.disc summary .cnt{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
@@ -426,108 +458,125 @@ details.disc[open] summary .chev{transform:rotate(90deg)}
 details.disc .body{padding:0 16px 10px;position:relative}
 details.disc .body::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair2)}
 details.disc .body ul{margin:0;padding:8px 0 0 18px;font-size:14px;line-height:1.5;color:var(--ink2)}
-details.disc .body a{display:flex;align-items:center;gap:8px;padding:9px 0;font-size:14px;color:var(--accent);letter-spacing:-.01em}
-details.disc .body a + a{box-shadow:0 -.5px 0 var(--hair2)}
-details.disc .body .lrow{position:relative}
+details.disc .body a.linkrow{display:flex;align-items:center;gap:8px;padding:10px 0;font-size:14px;color:var(--accent);letter-spacing:-.01em}
+details.disc .body a.linkrow + a.linkrow{box-shadow:0 -.5px 0 var(--hair2)}
 
-/* 地图按钮 */
+/* ---------- Tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;justify-content:center;
+  background:var(--bar);box-shadow:0 -.5px 0 var(--hair);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .inner{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:600px;height:54px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;
+  color:var(--ink3);cursor:pointer;padding:4px 0 2px;position:relative;-webkit-appearance:none;min-width:0}
+.tab svg{width:24px;height:24px;stroke-width:1.7;transition:transform .34s var(--spring)}
+.tab .tl{font-size:10px;font-weight:600;letter-spacing:.01em;transition:color .2s}
+.tab.on{color:var(--accent)}
+.tab.on svg{transform:translateY(-1px) scale(1.06)}
+.tab.on .tl{font-weight:650}
+.tab:active svg{transform:scale(.88)}
+.lgroups .items a{display:flex;align-items:center;gap:8px;padding:10px 0;font-size:14px;color:var(--accent);letter-spacing:-.01em}
+.lgroups .items a + a::before{content:"";}
+.lgroups .items a + a{margin-top:0;box-shadow:0 -.5px 0 var(--hair2)}
+.tab .tbadge{position:absolute;top:5px;left:calc(50% + 9px);min-width:15px;height:15px;border-radius:8px;background:var(--orange);
+  color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;padding:0 3px;line-height:1}
+
+/* ---------- Sheets ---------- */
+.backdrop{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .32s var(--ease);
+  -webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}
+.backdrop.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;max-width:600px;margin:0 auto;height:min(92vh,780px);
+  background:var(--sheet);border-radius:20px 20px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.22),0 0 0 .5px var(--edge);
+  transform:translateY(100%);transition:transform .52s var(--sheetEase);display:flex;flex-direction:column;
+  padding-bottom:env(safe-area-inset-bottom);will-change:transform;visibility:hidden}
+.sheet.open{transform:translateY(0);visibility:visible}
+.sheet.dragging{transition:none}
+.sheet .grabzone{flex:none;padding:8px 0 4px;display:flex;justify-content:center;cursor:grab;touch-action:none}
+.sheet .grab{width:36px;height:5px;border-radius:3px;background:var(--ink3);opacity:.4}
+.sheet .shead{flex:none;position:relative;padding:2px 60px 10px 20px;box-shadow:0 .5px 0 var(--hair2)}
+.sheet .seyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.sheet h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
+  font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.12;margin:3px 0 0}
+.sheet .sclose{position:absolute;right:14px;top:0;width:36px;height:36px;border-radius:50%;border:0;background:var(--hair2);
+  color:var(--ink2);display:grid;place-items:center;cursor:pointer;transition:transform .12s ease-out,background-color .15s}
+.sheet .sclose:active{transform:scale(.9);background:var(--hair)}
+.sheet .sclose svg{width:15px;height:15px;stroke-width:2.2}
+.sheet .sscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 24px;overscroll-behavior:contain}
+.quickacts{display:flex;gap:8px;padding:0 0 12px}
+.qbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:12px;border:0;background:var(--accentSoft);
+  color:var(--accent);font-size:13px;font-weight:600;letter-spacing:-.01em;cursor:pointer;transition:transform .12s ease-out}
+.qbtn:active{transform:scale(.96)}
+.qbtn svg{width:15px;height:15px;stroke-width:2}
+.shot{position:relative;border-radius:16px;overflow:hidden;margin:0 0 14px;box-shadow:0 0 0 .5px var(--edge)}
+.shot img{width:100%;height:150px;object-fit:cover;display:block}
+.shot .cap{position:absolute;right:10px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:3px 8px;border-radius:6px}
+.shot .cap a.pl{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
+.keycard{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 14px}
+.keycard .badgeicon{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accentSoft);color:var(--accent);display:grid;place-items:center}
+.keycard .badgeicon svg{width:17px;height:17px;stroke-width:2}
+.keycard .lt{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
+.keycard .tx{font-size:15px;font-weight:600;letter-spacing:-.02em;line-height:1.35;margin-top:1px;text-wrap:balance}
+.progressrow{display:flex;align-items:center;gap:10px;padding:11px 16px;position:relative}
+.progressrow::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
+.progressrow .plabel{font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:-.005em;white-space:nowrap}
+.progressrow .pbar{flex:1;height:4px;border-radius:2px;background:var(--hair);overflow:hidden}
+.progressrow .pfill{height:100%;width:0%;border-radius:2px;background:var(--accent);transition:width .45s var(--spring)}
+.progressrow .pnum{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink2);min-width:28px;text-align:right}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;position:relative;cursor:pointer;min-height:56px;
+  transition:background-color .12s linear}
+.tl li + li::before{content:"";position:absolute;left:78px;right:0;top:0;height:.5px;background:var(--hair)}
+.tl li:active{background:var(--accentSoft)}
+.tl .tm{flex:none;width:48px;font-size:15px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;padding-top:1px}
+.tl .bd{flex:1;min-width:0}
+.tl .t1{font-size:15.5px;font-weight:500;letter-spacing:-.02em;line-height:1.4}
+.tl .t2{font-size:12.5px;color:var(--ink2);letter-spacing:-.005em;line-height:1.45;margin-top:2px}
+.tl .ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--hair);margin-top:1px;display:grid;place-items:center;color:#fff;
+  transition:background-color .24s var(--ease),border-color .24s var(--ease),transform .34s var(--spring)}
+.tl .ck svg{width:12px;height:12px;stroke-width:2.6;opacity:0;transform:scale(.4);transition:opacity .18s var(--ease),transform .34s var(--spring)}
+.tl li.done .t1,.tl li.done .tm{color:var(--ink3)}
+.tl li.done .ck{background:var(--accent);border-color:var(--accent)}
+.tl li.done .ck svg{opacity:1;transform:none}
+.tl li:active .ck{transform:scale(.9)}
+.warncard{margin:0 0 14px}
+.warncard .wh{display:flex;align-items:center;gap:8px;padding:12px 16px 4px;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--orange);text-transform:uppercase}
+.warncard .wh svg{width:15px;height:15px;stroke-width:2.1}
+.warncard ul{list-style:none;margin:0;padding:0 16px 6px}
+.warncard li{position:relative;padding:7px 0 7px 14px;font-size:14px;line-height:1.45}
+.warncard li::before{content:"";position:absolute;left:0;top:15px;width:5px;height:5px;border-radius:50%;background:var(--orange)}
+.warncard li + li{box-shadow:0 -.5px 0 var(--hair2)}
+.mapcard{margin:0 0 14px}
 .maps{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
-.mapbtn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;min-height:36px;border-radius:999px;
-  background:var(--accentSoft);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:-.01em;
-  transition:transform .12s ease-out,opacity .12s linear}
+.mapbtn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;min-height:38px;border-radius:999px;
+  background:var(--accentSoft);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:-.01em;transition:transform .12s ease-out,opacity .12s}
 .mapbtn svg{width:13px;height:13px;stroke-width:2}
 .mapbtn:active{transform:scale(.96);opacity:.7}
+.mapnote{font-size:11px;color:var(--ink3);padding:0 16px 12px;letter-spacing:.01em}
 .taxi{padding:12px 16px;text-align:center;position:relative}
 .taxi::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
 .taxi .l{font-size:11px;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase;margin-bottom:2px}
 .taxi .jp{font-size:15px;font-weight:600;letter-spacing:-.01em}
-.note{font-size:12px;color:var(--ink3);padding:2px 4px 12px;letter-spacing:-.005em;line-height:1.4}
+.sheet .note{font-size:12px;color:var(--ink3);padding:2px 4px 12px;letter-spacing:-.005em;line-height:1.45}
 
-/* 前一天/后一天 */
-.pager{margin:0 0 4px}
-.pager button{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:12px 16px;border:0;background:transparent;
-  font:inherit;font-size:15px;font-weight:500;letter-spacing:-.015em;color:var(--accent);cursor:pointer;position:relative;
-  transition:background-color .12s linear,transform .12s ease-out;-webkit-appearance:none}
-.pager button + button::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
-.pager button:active{background:var(--accentSoft);transform:scale(.995)}
-.pager button:disabled{color:var(--ink3);opacity:.45}
-.pager button.next{justify-content:flex-end}
-.pager button svg{width:15px;height:15px;stroke-width:2.2}
+/* ---------- 页脚 ---------- */
+footer{padding:16px 20px 12px;color:var(--ink3);font-size:11px;line-height:1.7;letter-spacing:-.002em}
 
-/* ---------- 章节 ---------- */
-.sec{margin:36px 0 0;scroll-margin-top:116px}
-.sechead{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 8px}
-.sechead h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
-  font-size:26px;font-weight:700;letter-spacing:-.03em;margin:0;line-height:1.15}
-.sechead .cap{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
-.brow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 16px 2px}
-.brow .bt{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
-.brow .price{font-size:17px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bsub{font-size:13px;color:var(--ink2);letter-spacing:-.005em;padding:2px 16px 6px;line-height:1.45}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 4px}
-.badge{font-size:10.5px;font-weight:600;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:var(--accentSoft);color:var(--accent);white-space:nowrap}
-.badge.warn{background:var(--orangeSoft);color:var(--orange)}
-.badge.gray{background:var(--hair2);color:var(--ink2)}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:0 12px;font-size:14px;padding:4px 0 6px}
-.meta dt{font-size:12px;color:var(--ink3);padding:6px 0 6px 16px;letter-spacing:-.005em}
-.meta dd{margin:0;padding:6px 16px 6px 0;min-width:0;letter-spacing:-.01em;line-height:1.4}
-.meta dd,.meta dt{position:relative}
-.meta dd::before,.meta dt::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair2)}
-.meta dt:first-of-type::before,.meta dd:first-of-type::before{display:none}
-.flight{display:flex;align-items:center;gap:10px;padding:11px 16px;position:relative;font-size:14px;letter-spacing:-.01em}
-.flight + .flight::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
-.flight .fn{font-weight:700;font-size:15px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;min-width:46px}
-.flight .tm{font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--ink2);margin-left:auto;white-space:nowrap}
-.flight .ar{color:var(--ink3)}
-.flight .rt{font-size:13px;color:var(--ink2);min-width:0}
-
-.pendlist{list-style:none;margin:0;padding:0;counter-reset:q}
-.pendlist li{counter-increment:q;position:relative;padding:11px 16px 11px 44px;font-size:14px;line-height:1.45;letter-spacing:-.01em}
-.pendlist li + li{box-shadow:0 -.5px 0 var(--hair)}
-.pendlist li::before{content:"0" counter(q);position:absolute;left:16px;top:11px;font-size:12px;font-weight:600;
-  color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:0}
-.pendlist li b{font-weight:600;color:var(--orange)}
-
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;min-width:440px;font-size:12.5px;letter-spacing:-.005em}
-th,td{padding:10px 8px 10px 0;border-bottom:.5px solid var(--hair);text-align:left;white-space:nowrap;vertical-align:top}
-th:last-child,td:last-child{white-space:normal;min-width:132px;line-height:1.4}
-th:first-child,td:first-child{padding-left:16px}
-th{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;background:var(--hair2)}
-td:first-child{font-weight:600}
-td.num{font-variant-numeric:tabular-nums;letter-spacing:0}
-tr:last-child td{border-bottom:0}
-.swipe{font-size:11px;color:var(--ink3);padding:8px 16px 10px;letter-spacing:.01em}
-
-.lgroups details{position:relative}
-.lgroups details + details::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair)}
-.lgroups summary{display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:48px;cursor:pointer;list-style:none;
-  font-size:15px;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
-.lgroups summary::-webkit-details-marker{display:none}
-.lgroups summary .chev{margin-left:auto;color:var(--ink3);transition:transform .3s var(--spring)}
-.lgroups summary .cnt{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
-.lgroups details[open] summary .chev{transform:rotate(90deg)}
-.lgroups .items{padding:0 16px 6px;position:relative}
-.lgroups .items::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--hair2)}
-.lgroups .items a{display:flex;align-items:center;gap:8px;padding:10px 0;font-size:14px;color:var(--accent);letter-spacing:-.01em}
-.lgroups .items a + a{box-shadow:0 -.5px 0 var(--hair2)}
-
-footer{padding:32px 4px 24px;color:var(--ink3);font-size:11px;line-height:1.7;letter-spacing:-.002em}
-footer .fl{margin-bottom:4px}
-footer .rule{height:.5px;background:var(--hair);margin:16px 0}
+/* ---------- 响应式 ---------- */
 @media (min-width:600px){
-  .hero h1{font-size:4.25rem}
-  .shot img{height:220px}
+  .hero{height:380px}
+  .sheet{height:min(88vh,820px)}
 }
-/* ---------- 可访问性 ---------- */
+/* ---------- 无障碍 ---------- */
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
-  .tl li:active,.mapbtn:active,.segbtn:active,.pager button:active{transform:none}
+  .tl li:active,.mapbtn:active,.qbtn:active,.bigbtn:active,.acopy:active,.tab:active svg{transform:none}
 }
 @media (prefers-reduced-transparency: reduce){
-  .topbar.scrolled{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
-  .shot .cap,.shot .dayno{background:rgba(0,0,0,.78);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .topbar.scrolled,.tabbar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .glass{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .shot .cap{background:rgba(0,0,0,.82);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media (prefers-contrast: more){
   :root{--hair:rgba(0,0,0,.55);--hair2:rgba(0,0,0,.35);--ink2:var(--ink);--ink3:#3a3a3c;--edge:rgba(0,0,0,.5)}
@@ -635,6 +684,18 @@ def linkify_body(doc):
 
 
 def build():
+    CHEV = '<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+    CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+    PIN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>'
+    BOLT = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l9-12h-6.5L13 2z"/></svg>'
+    WARN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2L12 3.5z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".6"/></svg>'
+    XCLOSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+    LINKIC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/></svg>'
+    PHONE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.8 4.4-2.1 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.1L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>'
+    GLOBE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.7 12h16.6M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.3-3.6-8.5S9.6 5.9 12 3.5z"/></svg>'
+    VAN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h11l3.5 4h2.5v5h-2M3.5 16V7"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5"/></svg>'
+    COPYI = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>'
+
     DAY_IMGS = {
         1: ("assets/img/d1_station.jpg", "雪中的札幌站（资料图）"),
         2: ("assets/img/d2_otaru.jpg", "小樽運河（资料图）"),
@@ -642,44 +703,19 @@ def build():
         4: ("assets/img/d4_winter.jpg", "支笏湖 露天風呂（AI 原创图）"),
         5: ("assets/img/d5_jal.jpg", "新千歳空港 JAL A350（资料图）"),
     }
-    CHEV = '<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
-    CHEV_L = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
-    CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
-    PIN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>'
-    BOLT = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l9-12h-6.5L13 2z"/></svg>'
-    WARN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2L12 3.5z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".6"/></svg>'
 
-    hero = """
-<header class="hero" id="hero">
-  <div class="meta">2026 WINTER <span class="rule"></span> HOKKAIDO</div>
-  <h1>北海道</h1>
-  <p class="sub">12月25日 – 29日 · <b>5 天 4 晚</b> · 和爸妈一起</p>
-  <div class="est"><span class="led"></span>住宿已订 · 2 处</div>
-</header>
-"""
-    summary = """
-<div class="card" id="summary">
-  <div class="kv"><span class="k">去程</span><span class="v"><b>JL513</b> <span class="tnum" style="color:var(--ink2)">12/25</span><br><span class="tnum">羽田 11:30 → 新千歳 13:10</span></span></div>
-  <div class="kv"><span class="k">回程</span><span class="v"><b>JL518</b> <span class="tnum" style="color:var(--ink2)">12/29</span><br><span class="tnum">新千歳 17:10 → 羽田 19:00</span></span></div>
-  <div class="kv"><span class="k">住宿</span><span class="v">Airbnb 札幌市中央区 3 晚（已付）<br>丸駒温泉旅館 1 晚（現地決済）</span></div>
-  <div class="cardfoot">蓝字带下划线的地名可点开谷歌地图；带橙点的日期有待确认项。</div>
-</div>
-"""
-    tabs = ''.join(
-        '<button class="segbtn' + (' on' if d["n"] == 1 else '') + f'" data-d="{d["n"]}" type="button" role="tab" aria-selected="{"true" if d["n"]==1 else "false"}">'
-        + f'<span class="sd">{d["date"]}</span><span class="sw">{d["wd"]}</span>'
-        + ('<span class="dot"></span>' if d["pending"] else '') + '</button>'
+    dayrows = "".join(
+        f'<button class="dayrow" type="button" data-day="{d["n"]}">'
+        f'<span class="dnum">0{d["n"]}</span>'
+        f'<span class="dmid"><span class="ddate">{esc(d["date"])} · {esc(d["wd"])}</span>'
+        f'<span class="dtitle">{esc(d["title"])}</span>'
+        f'<span class="dsub">{esc(d["key"])}</span></span>'
+        f'<span class="dright"><span class="dprog" data-prog="{d["n"]}">0/0</span>{CHEV}</span></button>'
         for d in DAYS
     )
-    topbar = f"""
-<div class="topbar" id="topbar">
-  <div class="navrow"><span class="nt">北海道</span><span class="nm">2026 冬 · 12.25 – 12.29</span></div>
-  <div class="seg" id="seg" role="tablist" aria-label="日期">{tabs}<span class="thumbbar" id="thumb" aria-hidden="true"></span></div>
-</div>
-"""
 
-    panels = []
-    for i, d in enumerate(DAYS):
+    sheets = []
+    for d in DAYS:
         img, cap = DAY_IMGS[d["n"]]
         rows = "".join(
             f'<li data-k="d{d["n"]}-{j}"><div class="tm">{esc(t)}</div>'
@@ -702,98 +738,113 @@ def build():
             for lbl, q in d["maps"]
         )
         dlinks = "".join(link_html(x) for x in DAY_LINKS[d["n"]])
-        prev_btn = (f'<button type="button" data-go="{d["n"]-1}">{CHEV_L}前一天</button>' if i > 0
-                    else f'<button type="button" disabled>{CHEV_L}前一天</button>')
-        next_btn = (f'<button type="button" class="next" data-go="{d["n"]+1}">后一天{CHEV}</button>' if i < len(DAYS)-1
-                    else f'<button type="button" class="next" disabled>后一天{CHEV}</button>')
-        warn_badge = f'<span class="warn">{len(d["pending"])} 项待确认</span>' if d["pending"] else ''
-        panels.append(f"""
-<section class="panel{" hide" if i>0 else ""}" id="day-{d['n']}">
-  <div class="dayhead">
-    <div>
-      <div class="eyebrow">DAY 0{d["n"]} · {esc(d["date"])} · {esc(d["wd"])}</div>
-      <h2>{esc(d["title"])}</h2>
-      <div class="tag">{esc(d["tag"])}</div>
+        sheets.append(f"""
+<div class="sheet" id="sheet-{d["n"]}" role="dialog" aria-modal="true" aria-label="{esc(d["date"])} {esc(d["title"])}">
+  <div class="grabzone" data-drag><span class="grab"></span></div>
+  <div class="shead" data-drag>
+    <div class="seyebrow">DAY 0{d["n"]} · {esc(d["date"])} · {esc(d["wd"])}</div>
+    <h2>{esc(d["title"])}</h2>
+    <button class="sclose" type="button" data-close aria-label="关闭">{XCLOSE}</button>
+  </div>
+  <div class="sscroll">
+    <div class="quickacts">
+      <button class="qbtn" type="button" data-jump="maps-{d["n"]}">{PIN}地图 · {len(d["maps"])}</button>
+      <button class="qbtn" type="button" data-jump="links-{d["n"]}">{LINKIC}链接 · {len(DAY_LINKS[d["n"]])}</button>
     </div>
-    {warn_badge}
+    <figure class="shot">
+      <img src="{esc(img)}" alt="{esc(cap)}" loading="lazy" decoding="async" width="1100" height="620">
+      <span class="cap">{esc(cap)}</span>
+    </figure>
+    <div class="card keycard">
+      <span class="badgeicon">{BOLT}</span>
+      <div><div class="lt">今日关键 · {esc(d["tag"])}</div><div class="tx">{esc(d["key"])}</div></div>
+    </div>
+    <div class="card">
+      <ul class="tl">{rows}</ul>
+      <div class="progressrow">
+        <span class="plabel">今天进度</span>
+        <span class="pbar"><span class="pfill" data-fill="{d["n"]}"></span></span>
+        <span class="pnum" data-pnum="{d["n"]}">0/{len(d["rows"])}</span>
+      </div>
+    </div>
+    {pend}
+    <div class="card">
+      <details class="disc">
+        <summary>注意事项 <span class="cnt">{len(d["tips"])}</span>{CHEV}</summary>
+        <div class="body"><ul>{tips}</ul></div>
+      </details>
+    </div>
+    <div class="card mapcard" id="maps-{d["n"]}">
+      <div class="maps">{maps}</div>
+      <div class="mapnote">按当天时间顺序</div>
+      {taxi}
+    </div>
+    <div class="card" id="links-{d["n"]}">
+      <details class="disc">
+        <summary>这一天的链接 <span class="cnt">{len(DAY_LINKS[d["n"]])}</span>{CHEV}</summary>
+        <div class="body">{dlinks}</div>
+      </details>
+    </div>
+    <div class="note">点时间轴可打勾（存在本机）· {esc(d["next_hint"])}</div>
   </div>
-  <figure class="shot">
-    <img src="{esc(img)}" alt="{esc(cap)}" loading="lazy" decoding="async" width="1100" height="620">
-    <span class="dayno">DAY 0{d["n"]}</span>
-    <span class="cap">{esc(cap)}</span>
-  </figure>
-  <div class="card keycard">
-    <span class="badge">{BOLT}</span>
-    <div><div class="lt">今日关键</div><div class="tx">{esc(d["key"])}</div></div>
-  </div>
-  <ul class="card tl">{rows}</ul>
-  {pend}
-  <div class="card">
-    <details class="disc" style="margin:0">
-      <summary>注意事项 <span class="cnt">{len(d["tips"])}</span>{CHEV}</summary>
-      <div class="body"><ul>{tips}</ul></div>
-    </details>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <div class="maps">{maps}</div>
-    {taxi}
-  </div>
-  <div class="card">
-    <details class="disc" style="margin:0">
-      <summary>这一天的链接 <span class="cnt">{len(DAY_LINKS[d["n"]])}</span>{CHEV}</summary>
-      <div class="body">{dlinks}</div>
-    </details>
-  </div>
-  <div class="note">点时间轴可打勾（存在本机）· {esc(d["next_hint"])}</div>
-  <div class="card pager">{prev_btn}{next_btn}</div>
-</section>""")
+</div>""")
 
     stays = f"""
-<section class="sec" id="stay">
-  <div class="sechead"><h2>已订</h2><span class="cap">BOOKED</span></div>
-  <div class="card">
-    <div class="brow"><span class="bt">Airbnb 札幌市中央区</span><span class="price">149,230 円</span></div>
-    <div class="chips"><span class="badge">已付</span><span class="badge warn">入住信息待确认</span></div>
-    <div class="bsub">12/25 – 12/28 ・ 3 晚 ・ 3 人 ・ 12/9 三菱UFJ-JCB デビット 海外利用分</div>
-    <dl class="meta">
-      <dt>入口</dt><dd><a href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank" rel="noopener">Airbnb App「我的行程」</a></dd>
-    </dl>
-  </div>
-  <div class="card">
-    <div class="brow"><span class="bt">湖畔の宿 支笏湖 丸駒温泉旅館</span><span class="price">92,850 円</span></div>
-    <div class="chips"><span class="badge gray">現地決済</span><span class="badge warn">禁煙未写明</span></div>
-    <div class="bsub">12/28 – 12/29 ・ 1 晚 ・ 男 2・女 1 ・ 湖側和室・朝夕食付 ・ 预约号 9661</div>
-    <dl class="meta">
-      <dt>入住／退房</dt><dd>15:00 入 ・ 10:00 出</dd>
-      <dt>付款</dt><dd>現地決済 ＋ 宿泊税</dd>
-      <dt>前台</dt><dd><a href="tel:0123252341">0123-25-2341</a> ／ <a href="https://www.marukoma.co.jp/" target="_blank" rel="noopener">官网</a> ／ <a href="https://inquiry2.talkappi.com/inquiry/input?id=93fb704f932f99b3&amp;member_id=ffbcf4c4-0e92-c303-5cc7-6efac4ece858&amp;facility_cd=marukoma-hp&amp;lang_cd=ja&amp;channel=wb&amp;line_id=" target="_blank" rel="noopener">送迎 WEB 预约</a></dd>
-    </dl>
-  </div>
-  <div class="card">
-    <div class="brow"><span class="bt">机票 · JAL 订单</span><span class="price">7,017 円</span></div>
-    <div class="chips"><span class="badge">已订</span></div>
-    <div class="flight"><span class="fn">JL513</span><span class="rt">12/25 羽田 → 新千歳</span><span class="tm">11:30 <span class="ar">→</span> 13:10</span></div>
-    <div class="flight"><span class="fn">JL518</span><span class="rt">12/29 新千歳 → 羽田</span><span class="tm">17:10 <span class="ar">→</span> 19:00</span></div>
-    <div class="cardfoot">没有确认邮件在邮箱里（8 个账号都查过）；以 JAL 订单为准</div>
-  </div>
-  <div class="card">
-    <div class="brow"><span class="bt">住宿合计</span><span class="price">242,080 円</span></div>
-    <div class="bsub">149,230（已付）＋ 92,850（現地決済＋宿泊税）</div>
-  </div>
-</section>"""
+  <section class="section">
+    <div class="sechead"><h2>住宿</h2><span class="cap">2 STAYS</span></div>
+    <div class="card">
+      <div class="brow"><span class="bt">Airbnb 札幌市中央区</span><span class="price">149,230 円</span></div>
+      <div class="chips"><span class="badge ok">已付</span><span class="badge warn">入住信息待确认</span></div>
+      <div class="bsub">12/25 – 12/28 ・ 3 晚 ・ 3 人 ・ 12/9 三菱UFJ-JCB デビット 海外利用分</div>
+      <div class="btnrows">
+        <a class="bigbtn tinted" href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank" rel="noopener">{GLOBE}打开 Airbnb「我的行程」</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="brow"><span class="bt">湖畔の宿 支笏湖 丸駒温泉旅館</span><span class="price">92,850 円</span></div>
+      <div class="chips"><span class="badge gray">現地決済</span><span class="badge warn">禁煙未写明</span></div>
+      <div class="bsub">12/28 – 12/29 ・ 1 晚 ・ 男 2・女 1 ・ 湖側和室・朝夕食付<br>预约号 <b style="font-variant-numeric:tabular-nums">9661</b><button class="acopy" type="button" data-copy="9661"><span class="clabel">{COPYI}复制</span></button></div>
+      <dl class="meta">
+        <dt>入住／退房</dt><dd>15:00 入 ・ 10:00 出</dd>
+        <dt>付款</dt><dd>現地決済 ＋ 宿泊税</dd>
+        <dt>禁煙</dt><dd><span class="badge warn">未写明 → 电话确认</span></dd>
+      </dl>
+      <div class="btnrows">
+        <div class="btnrow2">
+          <a class="bigbtn primary" href="tel:0123252341">{PHONE}打电话</a>
+          <a class="bigbtn gray" href="https://www.marukoma.co.jp/" target="_blank" rel="noopener">{GLOBE}官网</a>
+        </div>
+        <a class="bigbtn tinted" href="https://inquiry2.talkappi.com/inquiry/input?id=93fb704f932f99b3&amp;member_id=ffbcf4c4-0e92-c303-5cc7-6efac4ece858&amp;facility_cd=marukoma-hp&amp;lang_cd=ja&amp;channel=wb&amp;line_id=" target="_blank" rel="noopener">{VAN}送迎 WEB 预约</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sechead"><h2>航班</h2><span class="cap">JAL · ¥7,017</span></div>
+    <div class="card">
+      <div class="brow"><span class="bt">机票 · JAL 订单</span><span class="price">7,017 円</span></div>
+      <div class="chips"><span class="badge ok">已订</span></div>
+      <div class="flight"><span class="fn">JL513</span><span class="rt">12/25 羽田 → 新千歳</span><span class="tm">11:30 <span class="ar">→</span> 13:10</span></div>
+      <div class="flight"><span class="fn">JL518</span><span class="rt">12/29 新千歳 → 羽田</span><span class="tm">17:10 <span class="ar">→</span> 19:00</span></div>
+      <div class="cardfoot">没有确认邮件在邮箱里（8 个账号都查过）；以 JAL 订单为准</div>
+    </div>
+    <div class="card">
+      <div class="brow"><span class="bt">住宿合计</span><span class="price">242,080 円</span></div>
+      <div class="bsub">149,230（已付）＋ 92,850（現地決済＋宿泊税）</div>
+    </div>
+  </section>"""
 
     pend_items = [
-        "<b>丸駒送迎 WEB 事前预约</b>：12/28 15:27 去程 ／ 回程约 10:00 —— 表单在上方住宿卡，还没提交",
-        "<b>丸駒「湖側和室」禁煙</b>未写明 → 打 0123-25-2341 确认",
+        "<b>丸駒送迎 WEB 事前预约</b>：12/28 15:27 去程 ／ 回程约 10:00 —— 表单在预订页住宿卡，还没提交",
+        "<b>丸駒「湖側和室」禁煙</b>未写明 → 打 <span style=\"white-space:nowrap\">0123-25-2341</span> 确认",
         "<b>Airbnb 入住信息</b>：地址・入住方式・退房时间都不知道 → Airbnb App 里取",
         "<b>12/25 羽田国际转国内</b>：转机时间够不够，确认一下",
         "<b>12/29 19:00 到羽田后</b>：回中国怎么接（未定）",
     ]
     pending_sec = f"""
-<section class="sec" id="todo">
-  <div class="sechead"><h2>待确认</h2><span class="cap">{len(pend_items)} OPEN</span></div>
-  <div class="card"><ol class="pendlist">{''.join(f'<li>{x}</li>' for x in pend_items)}</ol></div>
-</section>"""
+  <section class="section">
+    <div class="card"><ol class="pendlist">{''.join(f'<li>{x}</li>' for x in pend_items)}</ol></div>
+  </section>
+  <div class="footnote">待确认的 5 项在落实之前都不是事实；确认后可在滴答或备忘里处理。</div>"""
 
     tr = [
         ("新千歳空港 → 札幌", "JR 快速エアポート", "约 40 分", "1,230 円／人", "12/25 14:00 ・ 每 12–15 分一班，自由席"),
@@ -807,99 +858,314 @@ def build():
         f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td class=num>{esc(c)}</td><td class=num>{esc(d)}</td><td>{esc(e)}</td></tr>"
         for a, b, c, d, e in tr
     )
-    transit = f"""
-<section class="sec" id="transit">
-  <div class="sechead"><h2>交通速查</h2><span class="cap">TRANSIT</span></div>
-  <div class="card">
-    <div class="tablewrap"><table>
-      <thead><tr><th>区间</th><th>方式</th><th>时间</th><th>费用</th><th>备注</th></tr></thead>
-      <tbody>{rows_html}</tbody>
-    </table></div>
-    <div class="swipe">← 表格可左右滑动 →</div>
-  </div>
-</section>"""
-
     lgroups = "".join(
-        f'<details><summary>{esc(name)} <span class="cnt">{len(items)}</span>{CHEV}</summary><div class="items">'
+        f'<details><summary>{esc(name)} <span class="cnt">{len(items)}</span>{CHEV}</summary><div class="items" style="padding:0 16px 8px">'
         + "".join(link_html(x) for x in items) + "</div></details>"
         for name, items in LINK_GROUPS
     )
-    links_sec = f"""
-<section class="sec" id="links">
-  <div class="sechead"><h2>链接总表</h2><span class="cap">LINKS</span></div>
-  <div class="card lgroups">{lgroups}</div>
-</section>"""
+    transit_sec = f"""
+  <section class="section">
+    <div class="sechead"><h2>交通</h2><span class="cap">TRANSIT</span></div>
+    <div class="card">
+      <div class="tablewrap"><table>
+        <thead><tr><th>区间</th><th>方式</th><th>时间</th><th>费用</th><th>备注</th></tr></thead>
+        <tbody>{rows_html}</tbody>
+      </table></div>
+      <div class="swipe">← 表格可左右滑动 →</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sechead"><h2>链接</h2><span class="cap">LINKS</span></div>
+    <div class="card lgroups">{lgroups}</div>
+  </section>"""
+
+    icons = {
+        "itinerary": '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>',
+        "book": '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="4.5"/><path d="M8 3.5v3M16 3.5v3M4 10h16M9.3 14.6l2 2 3.6-4.1"/></svg>',
+        "todo": '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5"/><circle cx="12" cy="16.2" r=".7" fill="currentColor" stroke="none"/></svg>',
+        "quick": '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-2.1 5.4-5.4 2.1 2.1-5.4z"/></svg>',
+    }
 
     footer = f"""
 <footer>
-  <div class="fl">北海道 · 2026 冬 · 12月25日 – 29日</div>
-  <div class="rule"></div>
-  <div>资料来源：Obsidian《202612🎯爸妈日本旅游》＋ v3 实际预订版。已订金额・航班号・预约号照抄原始记录；标「待确认」的条目尚未确认，不是事实。</div>
-  <div style="margin-top:6px">图片：Wikimedia Commons（CC）／旅馆官网；12/28 支笏湖图为 AI 原创。更新 {UPDATED}</div>
+  北海道 · 2026 冬 · 12月25日 – 29日<br>
+  资料来源：Obsidian《202612🎯爸妈日本旅游》＋ v3 实际预订版。已订金额・航班号・预约号照抄原始记录；标「待确认」的条目尚未确认，不是事实。<br>
+  图片：Wikimedia Commons（CC）／旅馆官网；封面与支笏湖图为 AI 原创。更新 {UPDATED}
 </footer>"""
 
     js = r"""
 (function(){
-  var tabs=[].slice.call(document.querySelectorAll('.segbtn'));
-  var panels=[].slice.call(document.querySelectorAll('.panel'));
-  var seg=document.getElementById('seg');
-  var thumb=document.getElementById('thumb');
-  var topbar=document.getElementById('topbar');
-  var hero=document.getElementById('hero');
-  var KEY='trip-dec2026-v6-done';
-  var done={}; try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var topbar=$('#topbar'), navTitle=$('#navTitle'), navSub=$('#navSub');
+  var backdrop=$('#backdrop');
+  var openSheetEl=null;
 
-  function positionThumb(){
-    var act=seg.querySelector('.segbtn.on'); if(!act) return;
-    thumb.style.width=act.offsetWidth+'px';
-    thumb.style.transform='translateX('+act.offsetLeft+'px)';
+  /* ---------- 勾选状态 ---------- */
+  var KEY='trip-dec2026-v7-done';
+  var done={}; try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function dayStats(n){
+    var lis=$$('.tl li[data-k^="d'+n+'-"]');
+    var d=0; lis.forEach(function(li){ if(li.classList.contains('done')) d++; });
+    return {done:d,total:lis.length};
   }
-  function show(n,scroll){
-    n=Math.max(1,Math.min(5,n));
-    tabs.forEach(function(t){
-      var on=+t.dataset.d===n;
-      t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false');
-    });
-    panels.forEach(function(p){p.classList.toggle('hide',p.id!=='day-'+n)});
-    try{history.replaceState(null,'','#day-'+n)}catch(e){}
-    positionThumb();
-    if(scroll){
-      var el=document.getElementById('day-'+n);
-      if(el){
-        var off=(topbar.getBoundingClientRect().height||56)+8;
-        window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:reduce?'auto':'smooth'});
-      }
-    }
+  function refreshProgress(n){
+    var s=dayStats(n);
+    var prog=$('[data-prog="'+n+'"]'); if(prog) prog.textContent=s.done+'/'+s.total;
+    var pnum=$('[data-pnum="'+n+'"]'); if(pnum) pnum.textContent=s.done+'/'+s.total;
+    var fill=$('[data-fill="'+n+'"]'); if(fill) fill.style.width=(s.total? (s.done/s.total*100):0)+'%';
   }
-  tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.d,true)})});
-  [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){
-    b.addEventListener('click',function(){show(+b.dataset.go,true)});
-  });
-  [].slice.call(document.querySelectorAll('.tl li')).forEach(function(li){
-    var k=li.dataset.k; if(done[k])li.classList.add('done');
+  $$('.tl li').forEach(function(li){
+    var k=li.dataset.k; if(done[k]) li.classList.add('done');
     li.addEventListener('click',function(){
       li.classList.toggle('done'); done[k]=li.classList.contains('done');
       try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+      refreshProgress(+k.split('-')[0].slice(1));
+    });
+  });
+  [1,2,3,4,5].forEach(refreshProgress);
+
+  /* ---------- 倒数环 ---------- */
+  (function(){
+    var start=Date.UTC(2026,11,24,15,0,0); /* 12/25 00:00 JST */
+    var end=Date.UTC(2026,11,29,14,59,0);   /* 12/29 23:59 JST */
+    var dayMs=86400000, now=Date.now();
+    var num=$('#cdNum'), unit=$('#cdUnit'), title=$('#cdTitle'), sub=$('#cdSub');
+    var C=2*Math.PI*52, ring=$('#ringFg');
+    if(!ring) return;
+    ring.style.strokeDasharray=C.toFixed(1);
+    var n, frac, t, u, s;
+    if(now<start){
+      n=Math.ceil((start-now)/dayMs);
+      frac=Math.max(.06,Math.min(1,1-n/60));
+      t='距出发'; u='天'; s='2026年12月25日 · 羽田 11:30 起飞';
+    }else if(now<=end){
+      n=Math.floor((now-start)/dayMs)+1;
+      frac=Math.min(1,n/5);
+      t='行程进行中'; u='/ 5 天'; s='第 '+n+' 天 · 12月'+(24+n)+'日';
+    }else{
+      n=5; frac=1; t='行程已结束'; u='天'; s='2026年12月25日 – 29日';
+    }
+    num.textContent=n; unit.textContent=u; title.textContent=t; sub.textContent=s;
+    ring.style.strokeDashoffset=(C*(1-frac)).toFixed(1);
+  })();
+
+  /* ---------- Tab 切换 ---------- */
+  var TABMETA={
+    itinerary:{t:'北海道',s:'2026 冬 · 12.25 – 12.29'},
+    book:{t:'预订',s:'2 处住宿 · 2 段航班'},
+    todo:{t:'待确认',s:'5 项'},
+    quick:{t:'速查',s:'交通 · 链接'}
+  };
+  var tabs=$$('.tabbtn'), pages=$$('.tabpage');
+  function switchTab(name,animate){
+    tabs.forEach(function(t){
+      var on=t.dataset.tab===name;
+      t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false');
+    });
+    pages.forEach(function(p){ p.classList.toggle('on',p.id==='tab-'+name); });
+    var m=TABMETA[name]||TABMETA.itinerary;
+    navTitle.textContent=m.t; navSub.textContent=m.s;
+    if(animate){ window.scrollTo({top:0,behavior:'instant'}); }
+    updateBar();
+  }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){ switchTab(t.dataset.tab,true); }); });
+
+  /* ---------- 顶部折叠材质 ---------- */
+  var ticking=false;
+  function updateBar(){
+    var page=$('.tabpage.on'); if(!page) return;
+    var head=page.querySelector('.hero, .largehead');
+    var th=head&&head.classList.contains('hero')?130:48;
+    var sc=!!(head && head.getBoundingClientRect().bottom<=th);
+    topbar.classList.toggle('scrolled',sc);
+  }
+  window.addEventListener('scroll',function(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){ ticking=false; updateBar(); });
+  },{passive:true});
+  window.addEventListener('resize',updateBar);
+
+  /* ---------- Sheets ---------- */
+  function openSheet(n){
+    var s=$('#sheet-'+n); if(!s) return;
+    closeSheet(true);
+    openSheetEl=s;
+    s.style.transition=''; s.style.transform=''; s.style.visibility='';
+    s.scrollTop=0;
+    var sc=s.querySelector('.sscroll'); if(sc) sc.scrollTop=0;
+    backdrop.classList.add('show');
+    requestAnimationFrame(function(){ s.classList.add('open'); });
+    document.body.classList.add('sheet-open');
+  }
+  function closeSheet(instant){
+    if(!openSheetEl) return;
+    var s=openSheetEl; openSheetEl=null;
+    if(instant){
+      s.style.transition='none'; s.classList.remove('open');
+      s.style.visibility=''; s.style.transform='';
+      requestAnimationFrame(function(){ s.style.transition=''; });
+    }else{
+      s.style.transition=''; s.style.transform=''; s.classList.remove('open');
+    }
+    backdrop.classList.remove('show');
+    document.body.classList.remove('sheet-open');
+  }
+  $$('.dayrow').forEach(function(b){ b.addEventListener('click',function(){ openSheet(b.dataset.day); }); });
+  $$('[data-close]').forEach(function(b){ b.addEventListener('click',function(){ closeSheet(); }); });
+  backdrop.addEventListener('click',function(){ closeSheet(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet(); });
+
+  /* 下拉关闭（1:1 跟随 + 速度判定 + 弹性回位） */
+  $$('[data-drag]').forEach(function(zone){
+    var sheet=zone.closest('.sheet'); var startY=0,lastY=0,lastT=0,vel=0,dragging=false,dy=0;
+    zone.addEventListener('pointerdown',function(e){
+      if(e.target.closest('[data-close]')) return;
+      if(!sheet.classList.contains('open')) return;
+      dragging=true; startY=e.clientY; lastY=e.clientY; lastT=performance.now(); vel=0; dy=0;
+      sheet.classList.add('dragging');
+      try{ zone.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    zone.addEventListener('pointermove',function(e){
+      if(!dragging) return;
+      dy=Math.max(0,e.clientY-startY);
+      var now=performance.now();
+      if(now-lastT>0){ vel=(e.clientY-lastY)/(now-lastT); lastY=e.clientY; lastT=now; }
+      sheet.style.transform='translateY('+dy+'px)';
+      backdrop.style.opacity=String(Math.max(0,1-dy/500));
+    });
+    function endDrag(e){
+      if(!dragging) return; dragging=false;
+      sheet.classList.remove('dragging');
+      backdrop.style.opacity='';
+      if(dy>120 || vel>0.55){
+        sheet.style.transition='transform .26s cubic-bezier(.32,.72,0,1)';
+        sheet.style.transform='translateY(100%)';
+        setTimeout(function(){
+          if(openSheetEl===sheet){
+            openSheetEl=null;
+            sheet.classList.remove('open');
+            sheet.style.transition=''; sheet.style.transform='';
+            backdrop.classList.remove('show');
+            document.body.classList.remove('sheet-open');
+          }
+        },260);
+      }else{
+        sheet.style.transform='';
+      }
+    }
+    zone.addEventListener('pointerup',endDrag);
+    zone.addEventListener('pointercancel',endDrag);
+  });
+
+  /* 回到顶部/滚到卡片 */
+  $$('[data-jump]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.dataset.jump);
+      var sc=openSheetEl&&openSheetEl.querySelector('.sscroll');
+      if(t && sc){
+        var top=t.offsetTop-(openSheetEl.querySelector('.shead').offsetHeight||0)-56;
+        sc.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});
+      }
     });
   });
 
-  var ticking=false;
-  function onScroll(){
-    if(ticking) return; ticking=true;
-    requestAnimationFrame(function(){
-      ticking=false;
-      var thr=(hero.offsetTop+hero.offsetHeight)-48;
-      topbar.classList.toggle('scrolled',window.scrollY>thr);
+  /* 一键复制预约号 */
+  $$('[data-copy]').forEach(function(b){
+    var lab=b.querySelector('.clabel'), orig=lab?lab.textContent:'复制';
+    b.addEventListener('click',function(){
+      var text=b.dataset.copy;
+      function ok(){
+        b.classList.add('copied'); if(lab) lab.textContent='已复制';
+        setTimeout(function(){ b.classList.remove('copied'); if(lab) lab.textContent=orig; },1600);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(ok,fallback);
+      }else{ fallback(); }
+      function fallback(){
+        try{
+          var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); ok();
+        }catch(e){}
+      }
+    });
+  });
+
+  /* 初始 tab */
+  var hash=(location.hash||'').replace('#','');
+  if(['itinerary','book','todo','quick'].indexOf(hash)<0) hash='itinerary';
+  switchTab(hash,false);
+  window.addEventListener('load',updateBar);
+
+  /* PWA */
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
     });
   }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',positionThumb);
-  var m=location.hash.match(/day-(\d)/);
-  show(m?+m[1]:1,false);
-  positionThumb();
-  onScroll();
 })();
+"""
+
+    manifest = """{
+  "name": "北海道 · 2026 冬",
+  "short_name": "北海道",
+  "description": "2026年12月25–29日 和爸妈的北海道行程：札幌 3 晚 + 支笏湖丸駒温泉 1 晚。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f2f7",
+  "theme_color": "#f2f2f7",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
+"""
+    sw = """/* 北海道 · 2026 冬 — offline-first service worker */
+const CACHE = 'trip-dec2026-v7';
+const ASSETS = [
+  './', './index.html', './manifest.webmanifest',
+  './assets/img/hero_app.jpg',
+  './assets/img/d1_station.jpg', './assets/img/d2_otaru.jpg', './assets/img/d3_clock.jpg',
+  './assets/img/d4_winter.jpg', './assets/img/d5_jal.jpg',
+  './assets/icon-192.png', './assets/icon-512.png', './assets/apple-touch-icon.png'
+];
+self.addEventListener('install', function(event){
+  event.waitUntil(
+    caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); })
+  );
+});
+self.addEventListener('activate', function(event){
+  event.waitUntil(
+    caches.keys().then(function(keys){
+      return Promise.all(keys.filter(function(k){ return k !== CACHE; }).map(function(k){ return caches.delete(k); }));
+    }).then(function(){ return self.clients.claim(); })
+  );
+});
+self.addEventListener('fetch', function(event){
+  var req = event.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  event.respondWith(
+    caches.match(req, {ignoreSearch: true}).then(function(hit){
+      if (hit) return hit;
+      return fetch(req).then(function(res){
+        if (res && res.status === 200 && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE).then(function(c){ c.put(req, copy); });
+        }
+        return res;
+      }).catch(function(){
+        if (req.mode === 'navigate') return caches.match('./index.html');
+        return caches.match('./index.html');
+      });
+    })
+  );
+});
 """
 
     html_doc = f"""<!DOCTYPE html>
@@ -909,22 +1175,97 @@ def build():
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<title>北海道 · 2026 冬 ｜ 和爸妈的 5 天 4 晚 2026.12.25–12.29</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="北海道">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>北海道 · 2026 冬</title>
 <meta name="description" content="2026年12月25–29日 和爸妈的北海道行程：札幌 3 晚 + 支笏湖丸駒温泉 1 晚。已订住宿与航班、每天时间轴、交通速查、待确认清单。">
 <style>{CSS}</style>
 </head>
 <body>
-<div class="wrap">
-{hero}
-{summary}
-{topbar}
-{''.join(panels)}
-{stays}
-{pending_sec}
-{transit}
-{links_sec}
-{footer}
+<div class="topbar" id="topbar">
+  <div class="inner"><span class="nt" id="navTitle">北海道</span><span class="ns" id="navSub">2026 冬 · 12.25 – 12.29</span></div>
 </div>
+
+<div class="wrap">
+  <!-- TAB 1 · 行程 -->
+  <section class="tabpage on" id="tab-itinerary">
+    <header class="hero" id="hero">
+      <img src="assets/img/hero_app.jpg" alt="雪中的北海道湖面与白桦" width="1400" height="788">
+      <div class="scrim"></div>
+      <div class="ht">2026 WINTER · HOKKAIDO</div>
+      <div class="hf">
+        <h1>北海道</h1>
+        <div class="hsub">12.25 – 12.29 · 和爸妈的 5 天 4 晚</div>
+      </div>
+    </header>
+
+    <div class="countdown card glass">
+      <div class="ringwrap">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
+        <div class="ring-num"><b id="cdNum">--</b><span id="cdUnit">天</span></div>
+      </div>
+      <div class="cd-info">
+        <div class="cd-title" id="cdTitle">距出发</div>
+        <div class="cd-sub" id="cdSub">2026年12月25日 · 羽田 11:30 起飞</div>
+        <div class="cd-meta">住宿已订 2 处 · 待确认 5 项</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="sechead"><h2>行程</h2><span class="cap">5 DAYS</span></div>
+      <div class="card daylist">{dayrows}</div>
+    </section>
+    <div class="footnote">点任意一天打开详情；蓝字地名可点开谷歌地图；时间轴勾选保存在本机。</div>
+  </section>
+
+  <!-- TAB 2 · 预订 -->
+  <section class="tabpage" id="tab-book">
+    <header class="largehead">
+      <div class="eyebrow">BOOKED</div>
+      <h1>预订</h1>
+      <p class="sub">2 处住宿 · 2 段航班 · 3 人</p>
+    </header>
+    {stays}
+  </section>
+
+  <!-- TAB 3 · 待确认 -->
+  <section class="tabpage" id="tab-todo">
+    <header class="largehead">
+      <div class="eyebrow">OPEN · 5</div>
+      <h1>待确认</h1>
+      <p class="sub">出发前要落实的 5 件事</p>
+    </header>
+    {pending_sec}
+  </section>
+
+  <!-- TAB 4 · 速查 -->
+  <section class="tabpage" id="tab-quick">
+    <header class="largehead">
+      <div class="eyebrow">ESSENTIALS</div>
+      <h1>速查</h1>
+      <p class="sub">交通 · 链接 · 电话</p>
+    </header>
+    {transit_sec}
+    {footer}
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="主导航">
+  <div class="inner" role="tablist">
+    <button class="tab tabbtn on" type="button" role="tab" data-tab="itinerary" aria-selected="true">{icons["itinerary"]}<span class="tl">行程</span></button>
+    <button class="tab tabbtn" type="button" role="tab" data-tab="book" aria-selected="false">{icons["book"]}<span class="tl">预订</span></button>
+    <button class="tab tabbtn" type="button" role="tab" data-tab="todo" aria-selected="false">{icons["todo"]}<span class="tl">待确认</span><span class="tbadge">5</span></button>
+    <button class="tab tabbtn" type="button" role="tab" data-tab="quick" aria-selected="false">{icons["quick"]}<span class="tl">速查</span></button>
+  </div>
+</nav>
+
+<div class="backdrop" id="backdrop"></div>
+{''.join(sheets)}
 <script>{js}</script>
 </body>
 </html>
@@ -932,7 +1273,11 @@ def build():
     html_doc = linkify_body(html_doc)
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(html_doc)
-    print("wrote index.html", len(html_doc), "bytes")
+    with open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
+        f.write(manifest)
+    with open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8") as f:
+        f.write(sw)
+    print("wrote index.html", len(html_doc), "bytes; manifest + sw")
 
 
 if __name__ == "__main__":
