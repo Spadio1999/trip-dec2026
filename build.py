@@ -7,7 +7,7 @@
 import os, html, re, shutil
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-UPDATED = "2026-12-14"
+UPDATED = "2026-12-25"
 
 DAYS = [
     dict(n=1, img=("assets/img/d1_station.jpg", "雪中的札幌站（资料图）"), date="12/25", wd="周五",
@@ -106,6 +106,7 @@ def mp(name):
 
 SITES = {
  "airbnb_trips": "https://www.airbnb.jp/trips/v2/upcoming",
+ "airbnb_msg": "https://www.airbnb.jp/guest/messages/2755225772",
  "airbnb_cancel": "https://www.airbnb.jp/help/article/2867",
  "marukoma": "https://www.marukoma.co.jp/",
  "marukoma_access": "https://www.marukoma.co.jp/access/",
@@ -137,7 +138,8 @@ def L(icon, label, url, kind=""):
 
 # 每天页面里的链接（按 地图 → 路线 → 官网 排）
 DAY_LINKS = {
- 1: [L("📍","新千歳空港 地图", mp("新千歳空港")),
+ 1: [L("💬","Airbnb 联系房东（消息）", SITES["airbnb_msg"]),
+     L("📍","新千歳空港 地图", mp("新千歳空港")),
      L("📍","札幌駅 地图", mp("札幌駅")),
      L("🚉","空港 → 札幌駅 路线", gdir("新千歳空港","札幌駅")),
      L("🌐","新千歳空港 官网", SITES["cts"]),
@@ -179,6 +181,7 @@ DAY_LINKS = {
 LINK_GROUPS = [
  ("住宿", [
    L("🔒","Airbnb 我的行程（需登录）", SITES["airbnb_trips"]),
+   L("💬","Airbnb 联系房东（消息）", SITES["airbnb_msg"]),
    L("📄","Airbnb 取消政策说明", SITES["airbnb_cancel"]),
    L("♨️","丸駒温泉 官网", SITES["marukoma"]),
    L("🚐","丸駒 接送车 预约表单", SITES["marukoma_shuttle"]),
@@ -797,7 +800,10 @@ def build():
       <div class="chips"><span class="badge ok">已付</span><span class="badge warn">入住信息待确认</span></div>
       <div class="bsub">12/25 – 12/28 ・ 3 晚 ・ 3 人 ・ 12/9 三菱UFJ-JCB デビット 海外利用分</div>
       <div class="btnrows">
-        <a class="bigbtn tinted" href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank" rel="noopener">{GLOBE}打开 Airbnb「我的行程」</a>
+        <div class="btnrow2">
+          <a class="bigbtn primary" href="https://www.airbnb.jp/guest/messages/2755225772" target="_blank" rel="noopener">{LINKIC}联系房东</a>
+          <a class="bigbtn gray" href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank" rel="noopener">{GLOBE}我的行程</a>
+        </div>
       </div>
     </div>
     <div class="card">
