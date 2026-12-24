@@ -138,7 +138,7 @@ def L(icon, label, url, kind=""):
 
 # 每天页面里的链接（按 地图 → 路线 → 官网 排）
 DAY_LINKS = {
- 1: [L("💬","Airbnb 联系房东（消息）", SITES["airbnb_msg"]),
+ 1: [L("💬","Airbnb 联系房东", SITES["airbnb_msg"]),
      L("📍","新千歳空港 地图", mp("新千歳空港")),
      L("📍","札幌駅 地图", mp("札幌駅")),
      L("🚉","空港 → 札幌駅 路线", gdir("新千歳空港","札幌駅")),
@@ -181,7 +181,7 @@ DAY_LINKS = {
 LINK_GROUPS = [
  ("住宿", [
    L("🔒","Airbnb 我的行程（需登录）", SITES["airbnb_trips"]),
-   L("💬","Airbnb 联系房东（消息）", SITES["airbnb_msg"]),
+   L("💬","Airbnb 联系房东", SITES["airbnb_msg"]),
    L("📄","Airbnb 取消政策说明", SITES["airbnb_cancel"]),
    L("♨️","丸駒温泉 官网", SITES["marukoma"]),
    L("🚐","丸駒 接送车 预约表单", SITES["marukoma_shuttle"]),
@@ -801,7 +801,7 @@ def build():
       <div class="bsub">12/25 – 12/28 ・ 3 晚 ・ 3 人 ・ 12/9 三菱UFJ-JCB デビット 海外利用分</div>
       <div class="btnrows">
         <div class="btnrow2">
-          <a class="bigbtn primary" href="https://www.airbnb.jp/guest/messages/2755225772" target="_blank" rel="noopener">{LINKIC}联系房东</a>
+          <a class="bigbtn primary" href="https://www.airbnb.jp/guest/messages/2755225772" target="_blank" rel="noopener">{LINKIC}Airbnb 联系房东</a>
           <a class="bigbtn gray" href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank" rel="noopener">{GLOBE}我的行程</a>
         </div>
       </div>
@@ -897,7 +897,7 @@ def build():
   北海道 · 2026 冬 · 12月25日 – 29日<br>
   资料来源：Obsidian《202612🎯爸妈日本旅游》＋ v3 实际预订版。已订金额・航班号・预约号照抄原始记录；标「待确认」的条目尚未确认，不是事实。<br>
   图片：Wikimedia Commons（CC）／旅馆官网；封面与支笏湖图为 AI 原创。更新 {UPDATED}<br>
-  v14 · v7 恢复版 · {UPDATED}
+  v15 · {UPDATED}
 </footer>"""
 
     js = r"""
@@ -1140,7 +1140,7 @@ def build():
    navigation & index.html: network-first (2.5s timeout) -> cache
    static assets: stale-while-revalidate
 */
-const CACHE = 'trip-dec2026-v14';
+const CACHE = 'trip-dec2026-v15';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/img/hero_app.jpg',
