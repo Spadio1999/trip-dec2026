@@ -8,6 +8,7 @@ import os, html, re, shutil
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 UPDATED = "2026-12-25"
+ADDR = "南9条西4丁目3-1 AMS TOWER, 2304, 札幌市中央区, 北海道 064-0809"
 
 DAYS = [
     dict(n=1, img=("assets/img/d1_station.jpg", "雪中的札幌站（资料图）"), date="12/25", wd="周五",
@@ -16,12 +17,12 @@ DAYS = [
              ("11:30", "羽田机场起飞 <b>JL513</b>", "从羽田 T1 出发，A350"),
              ("13:10", "到新千歳机场 → 取行李", "国际转国内的话，先在到达口会合"),
              ("14:00", "JR「快速エアポート」→ 札幌站", "约 40 分钟 / 1,230 日元／人 / 每 12–15 分一班，不用买指定席"),
-             ("15:00", "到 Airbnb 办入住 · AMS TOWER 2304（23階）", "〒064-0809 北海道札幌市中央区南9条西4丁目3-1 AMS TOWER · 入住 15:00 ／ 退房 12/28 10:00 · 最近駅 中島公園駅 徒歩 4 分（264 m）<br><b>入室三步</b>：一楼门禁 对讲机呼出 → 按 <b>0007</b> ／ 钥匙箱密码 <b>2304</b> ／ 黑色拉杆往下拉 · 预约码 <b>hmjbcy83tz</b> · 房东 Lee <a href=\"tel:+81804080393\">+81 80-4048-0393</a> · <a href=\"https://www.airbnb.jp/guest/messages/2755225772\" target=\"_blank\" rel=\"noopener\">Airbnb 联系房东</a>"),
+             ("15:00", "到 Airbnb 办入住 · AMS TOWER 2304（23階）", "住所：" + ADDR + "（〒064-0809）· 入住 15:00 ／ 退房 12/28 10:00 · 最近駅 中島公園駅 徒歩 4 分（264 m）<br><b>入室三步</b>：一楼门禁 对讲机呼出 → 按 <b>0007</b> ／ 钥匙箱密码 <b>2304</b> ／ 黑色拉杆往下拉 · 预约码 <b>hmjbcy83tz</b> · 房东 Lee <a href=\"tel:+81804080393\">+81 80-4048-0393</a> · <a href=\"https://www.airbnb.jp/guest/messages/2755225772\" target=\"_blank\" rel=\"noopener\">Airbnb 联系房东</a>"),
              ("18:30", "晚饭：大通・すすきの 一带", "想看灯饰就在大通公园走一圈"),
          ],
          tips=["夜里零下 5 度上下，室外别久站", "第一晚不排景点，先把超市、地铁口认清"],
          pending=["12/25 羽田国际转国内时间够不够"],
-         maps=[("新千歳机场", "新千歳空港"), ("札幌站", "札幌駅"), ("大通公园", "大通公園 札幌"), ("Airbnb AMS TOWER", "AMS TOWER 札幌市中央区南9条西4丁目3-1")],
+         maps=[("新千歳机场", "新千歳空港"), ("札幌站", "札幌駅"), ("大通公园", "大通公園 札幌"), ("Airbnb AMS TOWER", ADDR)],
          next_hint="明天去小樽，只带随身包"),
     dict(n=2, img=("assets/img/d2_otaru.jpg", "小樽運河（资料图）"), date="12/26", wd="周六",
          title="小樽当天往返", tag="住札幌，不搬行李", key="09:30 出发，海边坐右侧",
@@ -139,7 +140,7 @@ def L(icon, label, url, kind=""):
 # 每天页面里的链接（按 地图 → 路线 → 官网 排）
 DAY_LINKS = {
  1: [L("💬","Airbnb 联系房东", SITES["airbnb_msg"]),
-     L("📍","Airbnb（AMS TOWER）地图", gmap("AMS TOWER 札幌市中央区南9条西4丁目3-1")),
+     L("📍","Airbnb（AMS TOWER）地图", gmap(ADDR)),
      L("📍","新千歳空港 地图", mp("新千歳空港")),
      L("📍","札幌駅 地图", mp("札幌駅")),
      L("🚉","空港 → 札幌駅 路线", gdir("新千歳空港","札幌駅")),
@@ -399,6 +400,11 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:cu
 .brow .bt{font-size:17px;font-weight:600;letter-spacing:-.022em;line-height:1.3}
 .brow .bt a.pl{white-space:nowrap}
 .brow .price{font-size:18px;font-weight:600;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.addrbox{margin:8px 16px 10px;padding:12px 14px 10px;border-radius:16px;background:var(--accentSoft);border:1px solid rgba(0,113,227,.18)}
+.addrbox .al{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.01em;margin-bottom:5px}
+.addrbox .al .ap{font-weight:600;color:var(--ink2)}
+.addrbox .av{font-size:15.5px;font-weight:700;line-height:1.45;color:var(--ink);letter-spacing:-.01em;word-break:break-word}
+.addrbox .arow{display:flex;justify-content:flex-end;margin-top:8px}
 .bsub{font-size:13px;color:var(--ink2);letter-spacing:-.005em;padding:3px 16px 8px;line-height:1.45}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 16px 6px}
 .badge{font-size:10.5px;font-weight:600;letter-spacing:.02em;padding:3px 8px;border-radius:999px;background:var(--accentSoft);color:var(--accent);white-space:nowrap}
@@ -659,10 +665,12 @@ def map_url(name):
     return _MAP + _q(PLACES[name])
 
 def _linkify_text(txt):
+    ph = "\u0001ADDR\u0001"
+    raw = txt.replace(ADDR, ph)
     def rep(m):
         name = m.group(0)
         return f'<a class="pl" href="{esc(map_url(name))}" target="_blank" rel="noopener">{name}</a>'
-    return _PLACE_RE.sub(rep, txt)
+    return _PLACE_RE.sub(rep, raw).replace(ph, ADDR)
 
 def linkify_body(doc):
     """把正文文字节点里的地名变成谷歌地图链接；跳过已有 <a>、脚本、样式、head。"""
@@ -798,18 +806,23 @@ def build():
     <div class="sechead"><h2>住宿</h2><span class="cap">2 STAYS</span></div>
     <div class="card">
       <div class="brow"><span class="bt">Airbnb 札幌市中央区 · AMS TOWER 2304</span><span class="price">149,230 円</span></div>
+      <div class="addrbox">
+        <div class="al">住所（直接给司机/地图用）<span class="ap">（〒064-0809）</span></div>
+        <div class="av">南9条西4丁目3-1 AMS TOWER, 2304, 札幌市中央区, 北海道 064-0809</div>
+        <div class="arow"><button class="acopy" type="button" data-copy="南9条西4丁目3-1 AMS TOWER, 2304, 札幌市中央区, 北海道 064-0809"><span class="clabel">{COPYI}复制地址</span></button></div>
+      </div>
       <div class="chips"><span class="badge ok">已付</span><span class="badge ok">入住信息已确认</span></div>
       <div class="bsub">12/25 15:00 入 – 12/28 10:00 出 ・ 3 晚 ・ 3 人 ・ 12/9 三菱UFJ-JCB デビット 海外利用分</div>
       <dl class="meta">
-        <dt>地址</dt><dd>〒064-0809 北海道札幌市中央区南9条西4丁目3-1 AMS TOWER<br><b>2304 号室（23階）</b></dd>
-        <dt>最近駅</dt><dd>中島公園駅 徒歩 4 分（264 m）</dd>
+        <dt>号室</dt><dd><b>2304 号室（23階）</b></dd>
+        <dt>最近駅</dt><dd><a href="{gmap('中島公園駅')}" target="_blank" rel="noopener">中島公園駅</a> 徒歩 4 分（264 m）</dd>
         <dt>入室三步</dt><dd>一楼门禁 对讲机呼出 → 按 <b>0007</b><br>钥匙箱密码 <b>2304</b><br>黑色拉杆往下拉</dd>
         <dt>预约码</dt><dd><b style="font-variant-numeric:tabular-nums">hmjbcy83tz</b></dd>
         <dt>房东</dt><dd>Lee · <a href="tel:+81804080393">+81 80-4048-0393</a></dd>
-        <dt>步行</dt><dd>→ 大通公園（圣诞树一带）约 1.56 km ／ 24 分<br>→ 料理とワイン Teze（南4西5）约 880 m ／ 13 分</dd>
+        <dt>步行</dt><dd>→ 大通公園（圣诞树一带）约 1.56 km ／ 24 分<br>→ <a href="{gmap('料理とワイン Teze 札幌 南4西5')}" target="_blank" rel="noopener">料理とワイン Teze（南4西5）</a> 约 880 m ／ 13 分</dd>
       </dl>
       <div class="btnrows">
-        <a class="bigbtn tinted" href="https://www.google.com/maps/search/?api=1&query=AMS+TOWER+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%979%E6%9D%A1%E8%A5%BF4%E4%B8%81%E7%9B%AE3-1" target="_blank" rel="noopener">{PIN}打开地图 · AMS TOWER</a>
+        <a class="bigbtn tinted" href="{gmap(ADDR)}" target="_blank" rel="noopener">{PIN}打开地图 · AMS TOWER</a>
         <div class="btnrow2">
           <a class="bigbtn primary" href="https://www.airbnb.jp/guest/messages/2755225772" target="_blank" rel="noopener">{LINKIC}Airbnb 联系房东</a>
           <a class="bigbtn gray" href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank" rel="noopener">{GLOBE}我的行程</a>
@@ -906,7 +919,7 @@ def build():
   北海道 · 2026 冬 · 12月25日 – 29日<br>
   资料来源：Obsidian《202612🎯爸妈日本旅游》＋ v3 实际预订版。已订金额・航班号・预约号照抄原始记录；标「待确认」的条目尚未确认，不是事实。<br>
   图片：Wikimedia Commons（CC）／旅馆官网；封面与支笏湖图为 AI 原创。更新 {UPDATED}<br>
-  v16 · {UPDATED}
+  v17 · {UPDATED}
 </footer>"""
 
     js = r"""
@@ -1149,7 +1162,7 @@ def build():
    navigation & index.html: network-first (2.5s timeout) -> cache
    static assets: stale-while-revalidate
 */
-const CACHE = 'trip-dec2026-v16';
+const CACHE = 'trip-dec2026-v17';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/img/hero_app.jpg',
