@@ -16,12 +16,12 @@ DAYS = [
              ("11:30", "羽田机场起飞 <b>JL513</b>", "从羽田 T1 出发，A350"),
              ("13:10", "到新千歳机场 → 取行李", "国际转国内的话，先在到达口会合"),
              ("14:00", "JR「快速エアポート」→ 札幌站", "约 40 分钟 / 1,230 日元／人 / 每 12–15 分一班，不用买指定席"),
-             ("15:00", "到 Airbnb、放行李", "地址・入住方式・退房时间还没确认 → 看 Airbnb App"),
+             ("15:00", "到 Airbnb 办入住 · AMS TOWER 2304（23階）", "〒064-0809 北海道札幌市中央区南9条西4丁目3-1 AMS TOWER · 入住 15:00 ／ 退房 12/28 10:00 · 最近駅 中島公園駅 徒歩 4 分（264 m）<br><b>入室三步</b>：一楼门禁 对讲机呼出 → 按 <b>0007</b> ／ 钥匙箱密码 <b>2304</b> ／ 黑色拉杆往下拉 · 预约码 <b>hmjbcy83tz</b> · 房东 Lee <a href=\"tel:+81804080393\">+81 80-4048-0393</a> · <a href=\"https://www.airbnb.jp/guest/messages/2755225772\" target=\"_blank\" rel=\"noopener\">Airbnb 联系房东</a>"),
              ("18:30", "晚饭：大通・すすきの 一带", "想看灯饰就在大通公园走一圈"),
          ],
          tips=["夜里零下 5 度上下，室外别久站", "第一晚不排景点，先把超市、地铁口认清"],
-         pending=["Airbnb 地址・入住方式・退房时间未知（从 Airbnb App 取）", "12/25 羽田国际转国内时间够不够"],
-         maps=[("新千歳机场", "新千歳空港"), ("札幌站", "札幌駅"), ("大通公园", "大通公園 札幌")],
+         pending=["12/25 羽田国际转国内时间够不够"],
+         maps=[("新千歳机场", "新千歳空港"), ("札幌站", "札幌駅"), ("大通公园", "大通公園 札幌"), ("Airbnb AMS TOWER", "AMS TOWER 札幌市中央区南9条西4丁目3-1")],
          next_hint="明天去小樽，只带随身包"),
     dict(n=2, img=("assets/img/d2_otaru.jpg", "小樽運河（资料图）"), date="12/26", wd="周六",
          title="小樽当天往返", tag="住札幌，不搬行李", key="09:30 出发，海边坐右侧",
@@ -48,7 +48,7 @@ DAYS = [
          tips=["这天故意留松，累了就回民宿歇着", "明天要带着箱子坐车，今晚把行李整理好"],
          pending=[],
          maps=[("二条市場", "二条市場 札幌"), ("札幌市時計台", "札幌市時計台"), ("白い恋人パーク", "白い恋人パーク")],
-         next_hint="明天换住处，10:00 退房（退房时间待确认）"),
+         next_hint="明天换住处，10:00 退房"),
     dict(n=4, img=("assets/img/d4_onsen.jpg", "露天風呂（资料图）"), date="12/28", wd="周一",
          title="去支笏湖温泉", tag="唯一换住处", key="14:43 那班巴士，只有它接得上 15:27 的旅馆送迎",
          rows=[
@@ -139,6 +139,7 @@ def L(icon, label, url, kind=""):
 # 每天页面里的链接（按 地图 → 路线 → 官网 排）
 DAY_LINKS = {
  1: [L("💬","Airbnb 联系房东", SITES["airbnb_msg"]),
+     L("📍","Airbnb（AMS TOWER）地图", gmap("AMS TOWER 札幌市中央区南9条西4丁目3-1")),
      L("📍","新千歳空港 地图", mp("新千歳空港")),
      L("📍","札幌駅 地图", mp("札幌駅")),
      L("🚉","空港 → 札幌駅 路线", gdir("新千歳空港","札幌駅")),
@@ -796,10 +797,19 @@ def build():
   <section class="section">
     <div class="sechead"><h2>住宿</h2><span class="cap">2 STAYS</span></div>
     <div class="card">
-      <div class="brow"><span class="bt">Airbnb 札幌市中央区</span><span class="price">149,230 円</span></div>
-      <div class="chips"><span class="badge ok">已付</span><span class="badge warn">入住信息待确认</span></div>
-      <div class="bsub">12/25 – 12/28 ・ 3 晚 ・ 3 人 ・ 12/9 三菱UFJ-JCB デビット 海外利用分</div>
+      <div class="brow"><span class="bt">Airbnb 札幌市中央区 · AMS TOWER 2304</span><span class="price">149,230 円</span></div>
+      <div class="chips"><span class="badge ok">已付</span><span class="badge ok">入住信息已确认</span></div>
+      <div class="bsub">12/25 15:00 入 – 12/28 10:00 出 ・ 3 晚 ・ 3 人 ・ 12/9 三菱UFJ-JCB デビット 海外利用分</div>
+      <dl class="meta">
+        <dt>地址</dt><dd>〒064-0809 北海道札幌市中央区南9条西4丁目3-1 AMS TOWER<br><b>2304 号室（23階）</b></dd>
+        <dt>最近駅</dt><dd>中島公園駅 徒歩 4 分（264 m）</dd>
+        <dt>入室三步</dt><dd>一楼门禁 对讲机呼出 → 按 <b>0007</b><br>钥匙箱密码 <b>2304</b><br>黑色拉杆往下拉</dd>
+        <dt>预约码</dt><dd><b style="font-variant-numeric:tabular-nums">hmjbcy83tz</b></dd>
+        <dt>房东</dt><dd>Lee · <a href="tel:+81804080393">+81 80-4048-0393</a></dd>
+        <dt>步行</dt><dd>→ 大通公園（圣诞树一带）约 1.56 km ／ 24 分<br>→ 料理とワイン Teze（南4西5）约 880 m ／ 13 分</dd>
+      </dl>
       <div class="btnrows">
+        <a class="bigbtn tinted" href="https://www.google.com/maps/search/?api=1&query=AMS+TOWER+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%979%E6%9D%A1%E8%A5%BF4%E4%B8%81%E7%9B%AE3-1" target="_blank" rel="noopener">{PIN}打开地图 · AMS TOWER</a>
         <div class="btnrow2">
           <a class="bigbtn primary" href="https://www.airbnb.jp/guest/messages/2755225772" target="_blank" rel="noopener">{LINKIC}Airbnb 联系房东</a>
           <a class="bigbtn gray" href="https://www.airbnb.jp/trips/v2/upcoming" target="_blank" rel="noopener">{GLOBE}我的行程</a>
@@ -842,7 +852,6 @@ def build():
     pend_items = [
         "<b>丸駒送迎 WEB 事前预约</b>：12/28 15:27 去程 ／ 回程约 10:00 —— 表单在预订页住宿卡，还没提交",
         "<b>丸駒「湖側和室」禁煙</b>未写明 → 打 <span style=\"white-space:nowrap\">0123-25-2341</span> 确认",
-        "<b>Airbnb 入住信息</b>：地址・入住方式・退房时间都不知道 → Airbnb App 里取",
         "<b>12/25 羽田国际转国内</b>：转机时间够不够，确认一下",
         "<b>12/29 19:00 到羽田后</b>：回中国怎么接（未定）",
     ]
@@ -850,7 +859,7 @@ def build():
   <section class="section">
     <div class="card"><ol class="pendlist">{''.join(f'<li>{x}</li>' for x in pend_items)}</ol></div>
   </section>
-  <div class="footnote">待确认的 5 项在落实之前都不是事实；确认后可在滴答或备忘里处理。</div>"""
+  <div class="footnote">待确认的 4 项在落实之前都不是事实；确认后可在滴答或备忘里处理。</div>"""
 
     tr = [
         ("新千歳空港 → 札幌", "JR 快速エアポート", "约 40 分", "1,230 円／人", "12/25 14:00 ・ 每 12–15 分一班，自由席"),
@@ -897,7 +906,7 @@ def build():
   北海道 · 2026 冬 · 12月25日 – 29日<br>
   资料来源：Obsidian《202612🎯爸妈日本旅游》＋ v3 实际预订版。已订金额・航班号・预约号照抄原始记录；标「待确认」的条目尚未确认，不是事实。<br>
   图片：Wikimedia Commons（CC）／旅馆官网；封面与支笏湖图为 AI 原创。更新 {UPDATED}<br>
-  v15 · {UPDATED}
+  v16 · {UPDATED}
 </footer>"""
 
     js = r"""
@@ -962,7 +971,7 @@ def build():
   var TABMETA={
     itinerary:{t:'北海道',s:'2026 冬 · 12.25 – 12.29'},
     book:{t:'预订',s:'2 处住宿 · 2 段航班'},
-    todo:{t:'待确认',s:'5 项'},
+    todo:{t:'待确认',s:'4 项'},
     quick:{t:'速查',s:'交通 · 链接'}
   };
   var tabs=$$('.tabbtn'), pages=$$('.tabpage');
@@ -1140,7 +1149,7 @@ def build():
    navigation & index.html: network-first (2.5s timeout) -> cache
    static assets: stale-while-revalidate
 */
-const CACHE = 'trip-dec2026-v15';
+const CACHE = 'trip-dec2026-v16';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/img/hero_app.jpg',
@@ -1260,7 +1269,7 @@ self.addEventListener('fetch', function(event){
       <div class="cd-info">
         <div class="cd-title" id="cdTitle">距出发</div>
         <div class="cd-sub" id="cdSub">2026年12月25日 · 羽田 11:30 起飞</div>
-        <div class="cd-meta">住宿已订 2 处 · 待确认 5 项</div>
+        <div class="cd-meta">住宿已订 2 处 · 待确认 4 项</div>
       </div>
     </div>
 
@@ -1284,9 +1293,9 @@ self.addEventListener('fetch', function(event){
   <!-- TAB 3 · 待确认 -->
   <section class="tabpage" id="tab-todo">
     <header class="largehead">
-      <div class="eyebrow">OPEN · 5</div>
+      <div class="eyebrow">OPEN · 4</div>
       <h1>待确认</h1>
-      <p class="sub">出发前要落实的 5 件事</p>
+      <p class="sub">出发前要落实的 4 件事</p>
     </header>
     {pending_sec}
   </section>
@@ -1307,7 +1316,7 @@ self.addEventListener('fetch', function(event){
   <div class="inner" role="tablist">
     <button class="tab tabbtn on" type="button" role="tab" data-tab="itinerary" aria-selected="true">{icons["itinerary"]}<span class="tl">行程</span></button>
     <button class="tab tabbtn" type="button" role="tab" data-tab="book" aria-selected="false">{icons["book"]}<span class="tl">预订</span></button>
-    <button class="tab tabbtn" type="button" role="tab" data-tab="todo" aria-selected="false">{icons["todo"]}<span class="tl">待确认</span><span class="tbadge">5</span></button>
+    <button class="tab tabbtn" type="button" role="tab" data-tab="todo" aria-selected="false">{icons["todo"]}<span class="tl">待确认</span><span class="tbadge">4</span></button>
     <button class="tab tabbtn" type="button" role="tab" data-tab="quick" aria-selected="false">{icons["quick"]}<span class="tl">速查</span></button>
   </div>
 </nav>
