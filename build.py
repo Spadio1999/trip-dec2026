@@ -18,7 +18,7 @@ DAYS = [
              ("13:10", "到新千歳机场 → 取行李", "国际转国内的话，先在到达口会合"),
              ("14:00", "JR「快速エアポート」→ 札幌站", "约 40 分钟 / 1,230 日元／人 / 每 12–15 分一班，不用买指定席"),
              ("15:00", "到 Airbnb 办入住 · AMS TOWER 2304（23階）", "住所：" + ADDR + "（〒064-0809）· 入住 15:00 ／ 退房 12/28 10:00 · 最近駅 中島公園駅 徒歩 4 分（264 m）<br><b>入室三步</b>：一楼门禁 对讲机呼出 → 按 <b>0007</b> ／ 钥匙箱密码 <b>2304</b> ／ 黑色拉杆往下拉 · 预约码 <b>hmjbcy83tz</b> · 房东 Lee <a href=\"tel:+81804080393\">+81 80-4048-0393</a> · <a href=\"https://www.airbnb.jp/guest/messages/2755225772\" target=\"_blank\" rel=\"noopener\">Airbnb 联系房东</a>"),
-             ("18:30", "晚饭：大通・すすきの 一带", "想看灯饰就在大通公园走一圈"),
+             ("18:30", "晚饭：大通・すすきの 一带 · 汤咖喱 3 家", "想看灯饰就在大通公园走一圈<br>" + r'''<div class="currybox"><div class="curryn">今晚汤咖喱 3 家（不用预约，现场排队）</div><ol class="currylist"><li><a class="curryan" href="https://www.google.com/maps/search/?api=1&query=%E6%A5%B5%E4%B8%8A%E3%81%A0%E3%81%97%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BC%20%E3%81%8A%E3%81%A0%E3%81%97%E9%A3%9F%E5%A0%82%20%E7%8B%B8%E5%B0%8F%E8%B7%AF%E6%9C%AC%E5%BA%97%20%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE%E5%8C%BA" target="_blank" rel="noopener">極上だしスープカレー おだし食堂 狸小路本店</a><div class="currym">★ 4.5（约 940 条）· 中央区南2条西1丁目 3F · 大通站步行约 4 分</div><div class="currym">今晚 17:30 起 · ¥1,000–2,000 · 推荐首选</div></li><li><a class="curryan" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BC%E5%A5%A5%E8%8A%9D%E5%95%86%E5%BA%97%20%E5%AE%9F%E5%AE%B6%20%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE%E5%8C%BA" target="_blank" rel="noopener">スープカレー奥芝商店 実家</a><div class="currym">★ 4.8 · 中央区南1条西5丁目 B1 · 大通站步行约 7 分</div><div class="currym">今晚 17:00–20:30（中途 15:00–17:00 休）· ¥1,500–2,500</div></li><li><a class="curryan" href="https://www.google.com/maps/search/?api=1&query=SOUP%20CURRY%20%26%20Asian%20Dining%20SHANTi%20%E5%A4%A7%E9%80%9A%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE%E5%8C%BA" target="_blank" rel="noopener">SOUP CURRY & Asian Dining SHANTi 大通総本店</a><div class="currym">★ 4.4 · 中央区大通西7丁目 1F（沿公园往テレビ塔方向，步行约 8 分）</div><div class="currym">今晚 17:30 起 · ¥1,000–2,000 · 电话 011-252-7706</div></li></ol><div class="currynote">18:00 后下雪，吃完看大通公园灯与圣诞树（步行约 24 分）</div></div>'''),
          ],
          tips=["夜里零下 5 度上下，室外别久站", "第一晚不排景点，先把超市、地铁口认清"],
          pending=["12/25 羽田国际转国内时间够不够"],
@@ -400,6 +400,13 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:cu
 .brow .bt{font-size:17px;font-weight:600;letter-spacing:-.022em;line-height:1.3}
 .brow .bt a.pl{white-space:nowrap}
 .brow .price{font-size:18px;font-weight:600;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.currybox{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.curryn{font-size:13px;font-weight:700;color:var(--ink)}
+.currylist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.currylist li{padding:8px 10px;border-radius:12px;background:var(--bg);border:.5px solid var(--hair2)}
+.curryan{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+.currym{font-size:12px;color:var(--ink2);line-height:1.45;margin-top:2px}
+.currynote{font-size:12px;color:var(--ink2)}
 .addrbox{margin:8px 16px 10px;padding:12px 14px 10px;border-radius:16px;background:var(--accentSoft);border:1px solid rgba(0,113,227,.18)}
 .addrbox .al{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.01em;margin-bottom:5px}
 .addrbox .al .ap{font-weight:600;color:var(--ink2)}
@@ -919,7 +926,7 @@ def build():
   北海道 · 2026 冬 · 12月25日 – 29日<br>
   资料来源：Obsidian《202612🎯爸妈日本旅游》＋ v3 实际预订版。已订金额・航班号・预约号照抄原始记录；标「待确认」的条目尚未确认，不是事实。<br>
   图片：Wikimedia Commons（CC）／旅馆官网；封面与支笏湖图为 AI 原创。更新 {UPDATED}<br>
-  v17 · {UPDATED}
+  v18 · {UPDATED}
 </footer>"""
 
     js = r"""
@@ -1162,7 +1169,7 @@ def build():
    navigation & index.html: network-first (2.5s timeout) -> cache
    static assets: stale-while-revalidate
 */
-const CACHE = 'trip-dec2026-v17';
+const CACHE = 'trip-dec2026-v18';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/img/hero_app.jpg',
