@@ -23,32 +23,36 @@ DAYS = [
          tips=["夜里零下 5 度上下，室外别久站", "第一晚不排景点，先把超市、地铁口认清"],
          pending=["12/25 羽田国际转国内时间够不够"],
          maps=[("新千歳机场", "新千歳空港"), ("札幌站", "札幌駅"), ("大通公园", "大通公園 札幌"), ("Airbnb AMS TOWER", ADDR)],
-         next_hint="明天去小樽，只带随身包"),
-    dict(n=2, img=("assets/img/d2_otaru.jpg", "小樽運河（资料图）"), date="12/26", wd="周六",
-         title="小樽当天往返", tag="住札幌，不搬行李", key="09:30 出发，海边坐右侧",
+         next_hint="明天札幌市内，雪大，室内为主"),
+    dict(n=2, img=("assets/img/d3_clock.jpg", "札幌市時計台"), date="12/26", wd="周六",
+         title="札幌市内慢慢逛", tag="暴风雪日 · 室内为主", key="08:30 二条市場早饭，风大就进地下街",
          rows=[
-             ("09:30", "札幌站 → 小樽站，JR 快速列车", "32–40 分钟 / 800 日元／人 / 坐右边靠海"),
-             ("10:20", "小樽运河（走 10 分钟）→ 堺町通", "沿运河慢慢走，风大就进店"),
-             ("12:30", "午饭：寿司屋通り 或 堺町的海鲜丼", "人多的话往运河方向退一条街"),
-             ("14:00", "堺町通：玻璃店、LeTAO、音乐盒堂", "全在室内，暖和"),
-             ("16:30", "回札幌，晚饭在すすきの", "晚上回程车少，回站前先看时刻表"),
+             ("08:30", "二条市場 吃早饭", "海鲜丼、烤鱼；地下鉄 中島公園→大通 再走约 10 分"),
+             ("10:00", "大通公园、札幌市時計台 拍照", "室外 15–20 分钟就够；风大就进大通地下街"),
+             ("11:30", "大丸・PARCO・狸小路（地下街）", "全程室内／地下，不冷"),
+             ("14:00", "白い恋人パーク（室内）", "地下鉄東西線 大通→宮の沢 约 20 分＋徒歩 7 分；入馆要门票"),
+             ("18:00", "晚饭：汤咖喱 或 成吉思汗", "回民宿把包收拾好，明天去小樽"),
          ],
-         tips=["箱子留在民宿，只带随身包", "小樽比札幌冷、风大，帽子和手套别忘"],
-         pending=[],
-         maps=[("小樽運河", "小樽運河"), ("堺町通り", "小樽 堺町通り"), ("小樽駅", "小樽駅")],
-         next_hint="明天札幌市内，可以晚点出门"),
-    dict(n=3, img=("assets/img/d3_clock.jpg", "札幌市時計台"), date="12/27", wd="周日",
-         title="札幌市内慢慢逛", tag="缓冲日", key="08:30 二条市場早饭",
-         rows=[
-             ("08:30", "二条市場 吃早饭", "海鲜丼、烤鱼；从民宿走过去不远"),
-             ("10:00", "大通公园、札幌市時計台 拍照", "室外 20 分钟就够"),
-             ("11:30", "大丸・PARCO・狸小路", "全程室内／地下街，不冷"),
-             ("14:00", "可选：白い恋人パーク", "室内参观＋点心体验，地铁＋巴士 25 分钟"),
-             ("18:00", "晚饭：汤咖喱 或 成吉思汗", "回民宿收行李，明天要搬一次家"),
-         ],
-         tips=["这天故意留松，累了就回民宿歇着", "明天要带着箱子坐车，今晚把行李整理好"],
+         tips=["今天札幌全天大雪（气象厅「雪でふぶく」），阵风 70km/h：帽子手套围巾＋防滑鞋，室外别久站",
+               "12/27 小樽雪停风弱，比今天舒服——明天再去"],
          pending=[],
          maps=[("二条市場", "二条市場 札幌"), ("札幌市時計台", "札幌市時計台"), ("白い恋人パーク", "白い恋人パーク")],
+         next_hint="明天去小樽，雪停风弱，只带随身包"),
+    dict(n=3, img=("assets/img/d2_otaru.jpg", "小樽運河（资料图）"), date="12/27", wd="周日",
+         title="小樽当天往返", tag="雪停风弱 · 住札幌不搬行李", key="09:33 出发（10:07 到），坐右边靠海",
+         rows=[
+             ("09:33", "札幌站 → 小樽站，JR 快速エアポート31号", "34 分钟 10:07 到 ／ 800 日元／人 ／ 自由席刷 IC 卡，坐右边靠海（前一班 09:10→09:45）"),
+             ("10:10", "三角市場（小樽站旁 1 分钟）", "滝波食堂 7:00–17:00，现场取整理券；不饿就直接走运河"),
+             ("11:00", "小樽运河（走 10 分钟）→ 堺町通", "沿运河慢慢走，风大就进店"),
+             ("12:30", "午饭：寿司屋通り 或 堺町的海鲜丼", "おたる政寿司 ぜん庵（色内1-2-1 · 禁煙 · 11:00–15:00 L.O.14:30 · 0134-64-7030 · 木曜定休）／ 本店（分煙）／ すし耕"),
+             ("14:00", "堺町通：北一硝子、LeTAO、オルゴール堂", "オルゴール堂本館 9:00–18:00 ／ 北一硝子 10:00–18:00 ／ 16:00 日落"),
+             ("16:30", "小樽站 → 札幌，JR 快速", "16:31 → 约 17:05 ／ 17:00 → 约 17:34，800 日元／人；晚饭在すすきの"),
+         ],
+         tips=["箱子留在民宿，只带随身包",
+               "白天 -6℃、夜里 -10℃，比今天冷，帽子手套别忘",
+               "快速 4 号车是 u シート（指定席 +1,000 円），没买指定席别坐进去"],
+         pending=[],
+         maps=[("小樽運河", "小樽運河"), ("堺町通り", "小樽 堺町通り"), ("小樽駅", "小樽駅")],
          next_hint="明天换住处，10:00 退房"),
     dict(n=4, img=("assets/img/d4_onsen.jpg", "露天風呂（资料图）"), date="12/28", wd="周一",
          title="去支笏湖温泉", tag="唯一换住处", key="14:43 那班巴士，只有它接得上 15:30 的旅馆送迎",
@@ -146,7 +150,7 @@ DAY_LINKS = {
      L("🚉","空港 → 札幌駅 路线", gdir("新千歳空港","札幌駅")),
      L("🌐","新千歳空港 官网", SITES["cts"]),
      L("🌐","JR 北海道", SITES["jr"])],
- 2: [L("📍","小樽駅 地图", mp("小樽駅")),
+ 3: [L("📍","小樽駅 地图", mp("小樽駅")),
      L("📍","小樽運河 地图", mp("小樽運河")),
      L("📍","堺町通り 地图", mp("堺町通り")),
      L("🚉","札幌駅 → 小樽駅 路线", gdir("札幌駅","小樽駅")),
@@ -154,7 +158,7 @@ DAY_LINKS = {
      L("🌐","LeTAO 官网", SITES["letao"]),
      L("🌐","北一硝子", SITES["kitaichi"]),
      L("🌐","小樽オルゴール堂", SITES["orgel"])],
- 3: [L("📍","二条市場 地图", mp("二条市場")),
+ 2: [L("📍","二条市場 地图", mp("二条市場")),
      L("📍","札幌市時計台 地图", mp("札幌市時計台")),
      L("📍","大通公園 地图", mp("大通公園")),
      L("📍","白い恋人パーク 地图", mp("白い恋人パーク")),
@@ -209,17 +213,17 @@ LINK_GROUPS = [
    L("🚉","空港 → 札幌駅 路线", gdir("新千歳空港","札幌駅")),
  ]),
  ("12/26 用", [
+   L("📍","二条市場", mp("二条市場")),
+   L("📍","札幌市時計台", mp("札幌市時計台")),
+   L("📍","大通公園", mp("大通公園")),
+   L("📍","白い恋人パーク", mp("白い恋人パーク")),
+ ]),
+ ("12/27 用", [
    L("📍","小樽駅", mp("小樽駅")),
    L("📍","小樽運河", mp("小樽運河")),
    L("📍","堺町通り", mp("堺町通り")),
    L("🚉","札幌駅 → 小樽駅 路线", gdir("札幌駅","小樽駅")),
    L("🌐","小樽観光協会", SITES["otaru"]),
- ]),
- ("12/27 用", [
-   L("📍","二条市場", mp("二条市場")),
-   L("📍","札幌市時計台", mp("札幌市時計台")),
-   L("📍","大通公園", mp("大通公園")),
-   L("📍","白い恋人パーク", mp("白い恋人パーク")),
  ]),
  ("12/28 用", [
    L("📍","千歳駅", mp("千歳駅")),
@@ -717,8 +721,8 @@ def build():
 
     DAY_IMGS = {
         1: ("assets/img/d1_station.jpg", "雪中的札幌站（资料图）"),
-        2: ("assets/img/d2_otaru.jpg", "小樽運河（资料图）"),
-        3: ("assets/img/d3_clock.jpg", "札幌市時計台"),
+        2: ("assets/img/d3_clock.jpg", "札幌市時計台"),
+        3: ("assets/img/d2_otaru.jpg", "小樽運河（资料图）"),
         4: ("assets/img/d4_winter.jpg", "支笏湖 露天風呂（AI 原创图）"),
         5: ("assets/img/d5_jal.jpg", "新千歳空港 JAL A350（资料图）"),
     }
@@ -882,7 +886,7 @@ def build():
 
     tr = [
         ("新千歳空港 → 札幌", "JR 快速エアポート", "约 40 分", "1,230 円／人", "12/25 14:00 ・ 每 12–15 分一班，自由席"),
-        ("札幌 → 小樽", "JR 快速列车", "32–40 分", "800 円／人", "12/26 09:30 ・ 坐右侧靠海"),
+        ("札幌 → 小樽", "JR 快速列车", "34 分", "800 円／人", "12/27 09:33 発 → 10:07 着 ・ 坐右侧靠海"),
         ("札幌 → 千歳", "JR 快速列车", "约 31 分", "1,040 円／人", "12/28 13:00"),
         ("千歳駅前 → 支笏湖", "北海道中央バス 3 号站台", "44 分", "1,140 円／人", "12/28 14:43 発 → 15:27 着 ・ 一天 4 班：8:38／11:48／14:43／16:45 ・ 不用预约，IC／现金"),
         ("支笏湖 → 丸駒温泉", "旅馆免费送迎", "20 分", "免费", "15:30／17:30 发 ・ 去程已预约（受付ID 2295940）；回程入住时确认"),
@@ -925,7 +929,7 @@ def build():
   北海道 · 2026 冬 · 12月25日 – 29日<br>
   资料来源：Obsidian《202612🎯爸妈日本旅游》＋ v3 实际预订版。已订金额・航班号・预约号照抄原始记录；标「待确认」的条目尚未确认，不是事实。<br>
   图片：Wikimedia Commons（CC）／旅馆官网；封面与支笏湖图为 AI 原创。更新 {UPDATED}<br>
-  v20 · {UPDATED}
+  v21 · {UPDATED}
 </footer>"""
 
     js = r"""
@@ -1168,7 +1172,7 @@ def build():
    navigation & index.html: network-first (2.5s timeout) -> cache
    static assets: stale-while-revalidate
 */
-const CACHE = 'trip-dec2026-v20';
+const CACHE = 'trip-dec2026-v21';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/img/hero_app.jpg',
@@ -1288,7 +1292,7 @@ self.addEventListener('fetch', function(event){
       <div class="cd-info">
         <div class="cd-title" id="cdTitle">距出发</div>
         <div class="cd-sub" id="cdSub">2026年12月25日 · 羽田 11:30 起飞</div>
-        <div class="cd-meta">住宿已订 2 处 · 待确认 4 项</div>
+        <div class="cd-meta">住宿已订 2 处 · 待确认 {len(pend_items)} 项</div>
       </div>
     </div>
 
@@ -1312,9 +1316,9 @@ self.addEventListener('fetch', function(event){
   <!-- TAB 3 · 待确认 -->
   <section class="tabpage" id="tab-todo">
     <header class="largehead">
-      <div class="eyebrow">OPEN · 4</div>
+      <div class="eyebrow">OPEN · {len(pend_items)}</div>
       <h1>待确认</h1>
-      <p class="sub">出发前要落实的 4 件事</p>
+      <p class="sub">要落实的 {len(pend_items)} 件事</p>
     </header>
     {pending_sec}
   </section>
@@ -1335,7 +1339,7 @@ self.addEventListener('fetch', function(event){
   <div class="inner" role="tablist">
     <button class="tab tabbtn on" type="button" role="tab" data-tab="itinerary" aria-selected="true">{icons["itinerary"]}<span class="tl">行程</span></button>
     <button class="tab tabbtn" type="button" role="tab" data-tab="book" aria-selected="false">{icons["book"]}<span class="tl">预订</span></button>
-    <button class="tab tabbtn" type="button" role="tab" data-tab="todo" aria-selected="false">{icons["todo"]}<span class="tl">待确认</span><span class="tbadge">4</span></button>
+    <button class="tab tabbtn" type="button" role="tab" data-tab="todo" aria-selected="false">{icons["todo"]}<span class="tl">待确认</span><span class="tbadge">{len(pend_items)}</span></button>
     <button class="tab tabbtn" type="button" role="tab" data-tab="quick" aria-selected="false">{icons["quick"]}<span class="tl">速查</span></button>
   </div>
 </nav>
